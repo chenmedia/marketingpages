@@ -142,8 +142,8 @@ export const SLOTS: SlotDef[] = [
     group: "Forsiden, hero",
     label: "Polaroid 1",
     ratio: "4:5",
-    fallback: "/portfolio/oslo-business-forum-red-carpet.jpg",
-    fallbackAlt: "Den røde løperen under Oslo Business Forum",
+    fallback: "/portfolio/event/obf-2.webp",
+    fallbackAlt: "Foredragsholder på scenen under Oslo Business Forum",
     hasCaption: true,
   },
   {
@@ -151,10 +151,9 @@ export const SLOTS: SlotDef[] = [
     group: "Forsiden, hero",
     label: "Polaroid 2",
     ratio: "4:3",
-    // Oslo Proptech Summit, Glasshallen sett ovenfra
-    fallback: "/portfolio/event/obf-2.webp",
-    fallbackAlt: "Foredragsholder på hovedscenen under Oslo Business Forum",
-    fallbackFocal: [0.5, 0.55],
+    fallback: "/portfolio/event/slottsfjell-1.webp",
+    fallbackAlt: "Publikum og lysshow under en festival",
+    fallbackFocal: [0.5, 0.45],
     hasCaption: true,
   },
   {
@@ -162,8 +161,8 @@ export const SLOTS: SlotDef[] = [
     group: "Forsiden, hero",
     label: "Polaroid 3",
     ratio: "4:5",
-    fallback: "/portfolio/event/obf-3.webp",
-    fallbackAlt: "Konferansehallen under Oslo Business Forum, sett ovenfra",
+    fallback: "/portfolio/studio/ellen-aabol-1.webp",
+    fallbackAlt: "Portrett ved et vindu",
     hasCaption: true,
   },
 
@@ -173,16 +172,16 @@ export const SLOTS: SlotDef[] = [
     group: "Forsiden, tjenester",
     label: "Tjenestekort 1, Fotografering",
     ratio: "3:2",
-    ...fromImage(imageRef("obf", 1)),
+    fallback: "/portfolio/bil/hongqi-1.webp",
+    fallbackAlt: "Bil fotografert på lokasjon",
   },
   {
     slot: "tjeneste-2",
     group: "Forsiden, tjenester",
     label: "Tjenestekort 2, Videoproduksjon",
     ratio: "3:2",
-    // Bak kamera under et intervjuopptak: viser crewet i arbeid
-    fallback: "/portfolio/event/obf-4.webp",
-    fallbackAlt: "Fra Oslo Business Forum",
+    fallback: "/portfolio/video/intervju-opptak.webp",
+    fallbackAlt: "Videokamera på stativ under et intervjuopptak",
     fallbackFocal: [0.55, 0.6],
   },
   {
@@ -236,15 +235,18 @@ export const SLOTS: SlotDef[] = [
     label: `Prosjektkort ${n}`,
     ratio: "4:3",
     fallback: [
-      obfPhoto.exhibition,
-      obfPhoto.redCarpet,
-      "/portfolio/event/obf-1.webp",
-      "/portfolio/event/obf-3.webp",
+      "/portfolio/event/obf-2.webp",
+      "/portfolio/bil/hongqi-1.webp",
+      "/portfolio/event/slottsfjell-1.webp",
+      "/portfolio/studio/ellen-aabol-1.webp",
     ][n - 1],
-    fallbackAlt: "Oslo Business Forum",
+    fallbackAlt: ["Oslo Business Forum", "Bil på lokasjon", "Slottsfjell", "Portrett"][n - 1],
   })),
 
-  // Forsiden, om oss
+  /*
+    Forsiden, om oss. Ikke bruk karpeworld-karpe-vocalist.jpg her.
+    Det er en artist, ikke Kai. Bildet hører hjemme i KarpeWorld-casen.
+  */
   {
     slot: "om-portrett",
     group: "Forsiden, om oss",
@@ -265,23 +267,24 @@ export const SLOTS: SlotDef[] = [
   {
     slot: "publikum-2",
     group: "Forsiden, publikum",
-    label: "Målgruppe 2, Firmaevents og fester",
+    label: "Målgruppe 2, Bedriftsarrangementer",
     ratio: "4:3",
-    ...fromImage(imageRef("obf", 2)),
+    ...fromImage(imageRef("snap-focus", 1)),
   },
   {
     slot: "publikum-3",
     group: "Forsiden, publikum",
-    label: "Målgruppe 3, Lanseringer og merkevarer",
+    label: "Målgruppe 3, Lanseringer og presse",
     ratio: "4:3",
-    ...fromImage(imageRef("obf", 3)),
+    fallback: "/portfolio/bil/hongqi-1.webp",
+    fallbackAlt: "Bil fotografert på lokasjon",
   },
   {
     slot: "publikum-4",
     group: "Forsiden, publikum",
-    label: "Målgruppe 4, Byråer og organisasjoner",
+    label: "Målgruppe 4, Festivaler og live",
     ratio: "4:3",
-    ...fromImage(imageRef("obf", 4)),
+    ...fromImage(imageRef("slottsfjell", 1)),
   },
 
   // Fotostripen
@@ -291,24 +294,24 @@ export const SLOTS: SlotDef[] = [
     label: `Ramme ${n}`,
     ratio: "liggende",
     fallback: [
-      obfPhoto.exhibition,
-      obfPhoto.branding,
-      obfPhoto.redCarpet,
-      obfPhoto.entrance,
-      "/portfolio/event/obf-1.webp",
       "/portfolio/event/obf-2.webp",
-      "/portfolio/event/obf-3.webp",
-      "/portfolio/event/obf-4.webp",
+      "/portfolio/event/slottsfjell-1.webp",
+      "/portfolio/bil/hongqi-1.webp",
+      "/portfolio/studio/ellen-aabol-1.webp",
+      "/portfolio/karpeworld-karpe-vocalist.jpg",
+      "/portfolio/event/snap-focus-1.webp",
+      obfPhoto.exhibition,
+      "/portfolio/karpeworld-karpe-lightshow.jpg",
     ][n - 1],
     fallbackAlt: [
+      "Foredragsholder på scenen under Oslo Business Forum",
+      "Publikum og lysshow under en festival",
+      "Bil fotografert på lokasjon",
+      "Portrett ved et vindu",
+      "Vokalist på scenen under en konsert",
+      "Scene under en konferanse",
       "Messeområde under Oslo Business Forum",
-      "Penner med Oslo Business Forum-profilering",
-      "Den røde løperen under Oslo Business Forum",
-      "Inngangen til Oslo Business Forum",
-      "Oslo Business Forum",
-      "Hovedscenen under Oslo Business Forum",
-      "Konferansehallen under Oslo Business Forum",
-      "Oslo Business Forum",
+      "Lysshow over publikum under en konsert",
     ][n - 1],
   })),
 

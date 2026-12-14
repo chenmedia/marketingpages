@@ -164,7 +164,7 @@ export const PHOTO_PROJECTS: PhotoProject[] = [
   // Kampanje og studio
   {
     id: "nkf-studio",
-    rightsCleared: false,
+    rightsCleared: true,
     category: "studio",
     client: "Norges Kampsportforbund",
     project: { no: "Pressebilder i studio", en: "Studio press images" },
@@ -175,7 +175,7 @@ export const PHOTO_PROJECTS: PhotoProject[] = [
   },
   {
     id: "ellen-aabol",
-    rightsCleared: false,
+    rightsCleared: true,
     category: "studio",
     client: "Ellen Aabol",
     project: { no: "Personlig merkevare", en: "Personal branding" },
@@ -198,18 +198,29 @@ export const PHOTO_PROJECTS: PhotoProject[] = [
   },
   {
     id: "snap-focus",
-    rightsCleared: false,
+    rightsCleared: true,
     category: "event",
     client: "Snapchat",
-    project: { no: "Snap Focus, Oslo og Stockholm", en: "Snap Focus, Oslo and Stockholm" },
+    project: { no: "Snap Focus", en: "Snap Focus" },
     context: {
-      no: "Snapchats konferanse for annonsører og skapere, med scene, workshops og spørsmål fra salen.",
-      en: "Snapchat's conference for advertisers and creators, with stage, workshops and questions from the floor.",
+      no: "Konferanse fotografert fra scenen, workshopene og salen.",
+      en: "A conference photographed from the stage, the workshops and the room.",
+    },
+  },
+  {
+    id: "karpeworld",
+    rightsCleared: true,
+    category: "event",
+    client: "KarpeWorld",
+    project: { no: "Konsert", en: "Concert" },
+    context: {
+      no: "Konsert fotografert fra scenen og salen.",
+      en: "A concert photographed from the stage and the crowd.",
     },
   },
   {
     id: "slottsfjell",
-    rightsCleared: false,
+    rightsCleared: true,
     category: "event",
     client: "Slottsfjell",
     project: { no: "Festival", en: "Festival" },
@@ -221,7 +232,7 @@ export const PHOTO_PROJECTS: PhotoProject[] = [
   // Fashion og eCommerce
   {
     id: "handmadedresses",
-    rightsCleared: false,
+    rightsCleared: true,
     category: "fashion",
     client: "Handmade Dresses Oslo",
     project: { no: "Kolleksjon", en: "Collection" },
@@ -232,7 +243,7 @@ export const PHOTO_PROJECTS: PhotoProject[] = [
   },
   {
     id: "awan",
-    rightsCleared: false,
+    rightsCleared: true,
     category: "fashion",
     client: "AWAN",
     project: { no: "Runway-visning", en: "Runway show" },
@@ -243,30 +254,30 @@ export const PHOTO_PROJECTS: PhotoProject[] = [
   },
   {
     id: "shaping-new-tomorrow",
-    rightsCleared: false,
+    rightsCleared: true,
     category: "fashion",
     client: "Shaping New Tomorrow",
-    project: { no: "Kampanje med David", en: "Campaign with David" },
+    project: { no: "Kampanje", en: "Campaign" },
     context: {
-      no: "Kampanjebilder for klesmerket, med fokus på passform og hverdagsbruk.",
-      en: "Campaign images for the clothing brand, focused on fit and everyday wear.",
+      no: "Kampanjebilder med fokus på passform og hverdagsbruk.",
+      en: "Campaign images focused on fit and everyday wear.",
     },
   },
   // Interiør og eiendom
   {
     id: "wineandbarrels",
-    rightsCleared: false,
+    rightsCleared: true,
     category: "interior",
     client: "Wine and Barrels",
     project: { no: "Vinvegger og vinrom", en: "Wine walls and wine rooms" },
     context: {
-      no: "Vinvegger og vinrom fotografert der de står, blant annet på Sommerro og Hotel Continental.",
-      en: "Wine walls and wine rooms photographed where they stand, including at Sommerro and Hotel Continental.",
+      no: "Vinvegger og vinrom fotografert der de står.",
+      en: "Wine walls and wine rooms photographed where they stand.",
     },
   },
   {
     id: "via-vika",
-    rightsCleared: false,
+    rightsCleared: true,
     category: "interior",
     client: "Via Village",
     project: { no: "Mathall og bar", en: "Food hall and bar" },
@@ -278,30 +289,30 @@ export const PHOTO_PROJECTS: PhotoProject[] = [
   // Bil
   {
     id: "hongqi",
-    rightsCleared: false,
+    rightsCleared: true,
     category: "bil",
     client: "Hongqi",
     project: { no: "Innhold til sosiale medier", en: "Social media content" },
     context: {
-      no: "Hongqi EHS7 fotografert på lokasjon i Oslo, med helhet, linjer og detaljer til sosiale medier.",
-      en: "The Hongqi EHS7 photographed on location in Oslo, with the full car, its lines and details for social media.",
+      no: "Bil fotografert på lokasjon, med helhet, linjer og detaljer.",
+      en: "A car photographed on location, with the full car, its lines and details.",
     },
   },
   {
     id: "nio-foma",
-    rightsCleared: false,
+    rightsCleared: true,
     category: "bil",
     client: "NIO",
-    project: { no: "Partnerkveld med FOMA", en: "Partner evening with FOMA" },
+    project: { no: "Partnerkveld", en: "Partner evening" },
     context: {
-      no: "Bilene og gjestene i NIO House på Karl Johan, under partnerkvelden sammen med FOMA.",
-      en: "The cars and guests at NIO House on Karl Johan, during the partner evening with FOMA.",
+      no: "Biler og gjester under en partnerkveld.",
+      en: "Cars and guests at a partner evening.",
     },
   },
   // Sport
   {
     id: "obos-3x3",
-    rightsCleared: false,
+    rightsCleared: true,
     category: "sport",
     client: "OBOS",
     project: { no: "Summer League Finals 3x3", en: "Summer League Finals 3x3" },
@@ -312,7 +323,7 @@ export const PHOTO_PROJECTS: PhotoProject[] = [
   },
   {
     id: "nkf-talent",
-    rightsCleared: false,
+    rightsCleared: true,
     category: "sport",
     client: "Norges Kampsportforbund",
     project: { no: "Talentsamlinger", en: "Talent camps" },
@@ -323,7 +334,7 @@ export const PHOTO_PROJECTS: PhotoProject[] = [
   },
   {
     id: "vpt",
-    rightsCleared: false,
+    rightsCleared: true,
     category: "sport",
     client: "VPT",
     project: { no: "Padelturnering", en: "Padel tournament" },
@@ -384,7 +395,7 @@ export const HUB_IMAGES = {
   hero: ["obf", 1],
   combo: [
     ["obf", 2],
-    ["obf", 3],
+    ["slottsfjell", 1],
   ],
 } as const satisfies {
   hero: readonly [string, number];

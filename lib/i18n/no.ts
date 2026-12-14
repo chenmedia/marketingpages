@@ -118,7 +118,7 @@ export const no: Dictionary = {
     heading: "Fra store merkevarer til små frokostmøter",
     lead: "Se arbeidet etter tjeneste, eller alle prosjektene samlet.",
     cards: [
-      { title: "Fotografering", sub: "Oslo Business Forum", slug: "fotografering" },
+      { title: "Fotografering", sub: "Konferanse, festival og portrett", slug: "fotografering" },
       {
         title: "Videoproduksjon",
         sub: "Eventfilm og innhold",

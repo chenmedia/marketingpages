@@ -17,6 +17,38 @@ export interface ProjectImage {
 }
 
 export const PROJECT_IMAGES: Record<string, ProjectImage[]> = {
+  "karpeworld": [
+    {
+      "src": "/portfolio/karpeworld-karpe-vocalist.jpg",
+      "width": 2048,
+      "height": 1365,
+      "focal": [0.5, 0.4],
+      "alt": {
+        "no": "Vokalist på scenen under en konsert",
+        "en": "A vocalist on stage during a concert"
+      }
+    },
+    {
+      "src": "/portfolio/karpeworld-karpe-lightshow.jpg",
+      "width": 1365,
+      "height": 2048,
+      "focal": [0.5, 0.45],
+      "alt": {
+        "no": "Lysshow over publikum under en konsert",
+        "en": "A light show over the crowd at a concert"
+      }
+    },
+    {
+      "src": "/portfolio/karpeworld-karpe-meet-crowd.jpg",
+      "width": 2048,
+      "height": 1365,
+      "focal": [0.5, 0.45],
+      "alt": {
+        "no": "Artist møter publikum foran scenen",
+        "en": "An artist meeting the crowd in front of the stage"
+      }
+    },
+  ],
   "awan": [
     {
       "src": "/portfolio/fashion/awan-1.webp",

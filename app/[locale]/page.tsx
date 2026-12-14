@@ -39,9 +39,9 @@ export async function generateMetadata({
   Summit») ikke dekkes av kortet under.
 */
 const polaroids = [
-  { slot: "hero-1", caption: "Oslo Business Forum 2026", float: "float-a", place: "left-0 top-0 w-[62%]" },
-  { slot: "hero-2", caption: "Oslo Business Forum 2026", float: "float-b", place: "right-0 top-[22%] z-20 w-[56%]" },
-  { slot: "hero-3", caption: "Oslo Business Forum 2026", float: "float-c", place: "bottom-0 left-[14%] z-10 w-[58%]" },
+  { slot: "hero-1", caption: "Oslo Business Forum", float: "float-a", place: "left-0 top-0 w-[62%]" },
+  { slot: "hero-2", caption: "Slottsfjell", float: "float-b", place: "right-0 top-[22%] z-20 w-[56%]" },
+  { slot: "hero-3", caption: "Portrett", float: "float-c", place: "bottom-0 left-[14%] z-10 w-[58%]" },
 ] as const;
 
 export default async function HomePage({ params }: PageProps<"/[locale]">) {

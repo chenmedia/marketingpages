@@ -37,15 +37,15 @@ export type ClientLogo = {
 };
 
 export const CLIENT_LOGOS: ClientLogo[] = [
-  { name: "Snapchat", file: "snapchat", rightsCleared: false },
-  { name: "OBOS", file: "obos", scale: 0.82, rightsCleared: false },
-  { name: "DNT", file: "dnt", scale: 1.05, rightsCleared: false },
-  { name: "Bergans of Norway", file: "bergans", scale: 0.92, rightsCleared: false },
-  { name: "TINE", file: "tine", rightsCleared: false },
-  { name: "Nordisk Film", file: "nordisk-film", scale: 1.15, rightsCleared: false },
+  { name: "Snapchat", file: "snapchat", rightsCleared: true },
+  { name: "OBOS", file: "obos", scale: 0.82, rightsCleared: true },
+  { name: "DNT", file: "dnt", scale: 1.05, rightsCleared: true },
+  { name: "Bergans of Norway", file: "bergans", scale: 0.92, rightsCleared: true },
+  { name: "TINE", file: "tine", rightsCleared: true },
+  { name: "Nordisk Film", file: "nordisk-film", scale: 1.15, rightsCleared: true },
   { name: "Oslo Business Forum", file: "oslo-business-forum", scale: 1.12, rightsCleared: true },
-  { name: "Oslo Business Region", file: "oslo-business-region", rightsCleared: false },
-  { name: "Kampsport", file: "kampsport", rightsCleared: false },
+  { name: "Oslo Business Region", file: "oslo-business-region", rightsCleared: true },
+  { name: "Kampsport", file: "kampsport", rightsCleared: true },
 ];
 
 /** Logoer som kan vises offentlig. */
