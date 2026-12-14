@@ -3,7 +3,7 @@ import { Plus_Jakarta_Sans } from "next/font/google";
 import { notFound } from "next/navigation";
 import "../globals.css";
 import { getDictionary, isLocale, locales } from "@/lib/i18n";
-import { contactEmail, defaultOgImage, siteUrl, socialLinks } from "@/lib/site";
+import { contactEmail, defaultOgImage, logoPath, organisationNumber, siteUrl, socialLinks } from "@/lib/site";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import StickyBar from "@/components/StickyBar";
@@ -77,12 +77,19 @@ export default async function LocaleLayout({
               legalName: "Chen Media AS",
               url: origin,
               email: contactEmail,
+              logo: new URL(logoPath, origin).href,
+              image: new URL(defaultOgImage.path, origin).href,
+              identifier: {
+                "@type": "PropertyValue",
+                propertyID: "NO:ORGNR",
+                value: organisationNumber,
+              },
               founder: { "@type": "Person", name: "Kai Chen" },
               sameAs: socialLinks.map((social) => social.href),
               description:
                 locale === "no"
-                  ? "Eventfoto og film for bedrifter. Chen Media dokumenterer konferanser, lanseringer og firmaevents i Norge, Europa og resten av verden."
-                  : "Event photography and film for businesses. Chen Media documents conferences, launches and corporate events across Norway, Europe and beyond.",
+                  ? "Eventfoto og film for bedrifter. Chen Media dokumenterer konferanser, lanseringer og firmaevents i Norge og internasjonalt."
+                  : "Event photography and film for businesses. Chen Media documents conferences, launches and corporate events in Norway and abroad.",
               areaServed: [
                 { "@type": "Country", name: "Norway" },
                 { "@type": "City", name: "Oslo" },

@@ -164,7 +164,7 @@ export const en: Dictionary = {
         promise: "Delivery at the agreed time",
       },
     ],
-    note: "Many clients book us again, year after year.",
+    note: "Tell us what the content will be used for, and we'll take it from there.",
     cta: "Start with step 01",
   },
   about: {
@@ -235,7 +235,7 @@ export const en: Dictionary = {
       messageHint: "(date, venue and times are enough)",
       messagePh: "E.g. a kick-off in Oslo on Friday 12 March 2027, 9am to 5pm",
       points: ["No obligation", REPLY_PROMISE.en, "Photo and film together"],
-      submit: "Request a no obligation quote",
+      submit: "Request a no-obligation quote",
       sending: "Sending …",
       consent:
         "I'd like to receive emails from Chen Media about services and relevant content. You can unsubscribe at any time.",

@@ -113,7 +113,7 @@ export default function ContactForm({
 
   if (state.ok) {
     return (
-      <div className={`${card} items-center justify-center text-center`}>
+      <div role="status" className={`${card} items-center justify-center text-center`}>
         <p className="text-2xl" aria-hidden="true">
           <span className="text-green-400">✓</span>
         </p>

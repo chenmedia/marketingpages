@@ -82,8 +82,8 @@ export const PHOTO_CATEGORIES: PhotoCategory[] = [
       en: "Conferences, trade shows, kick-offs and festivals. The moments that show what it was like.",
     },
     lead: {
-      no: "Fra frokostmøter til de største scenene i Oslo. Vi jobber etter en bildeliste vi har avtalt på forhånd, beveger oss uten å forstyrre, og leverer til tiden vi har avtalt.",
-      en: "From breakfast meetings to the biggest stages in Oslo. We work from a shot list agreed in advance, move without getting in the way, and deliver at the time we agreed.",
+      no: "Fra frokostmøter til konferanser og festivaler. Vi jobber etter en bildeliste vi har avtalt på forhånd, beveger oss uten å forstyrre, og leverer til tiden vi har avtalt.",
+      en: "From breakfast meetings to conferences and festivals. We work from a shot list agreed in advance, move without getting in the way, and deliver at the time we agreed.",
     },
     points: {
       no: ["Avtalt bildeliste før dagen", "Levering til avtalt tid", "Scene, publikum, partnere og detaljer"],
@@ -317,7 +317,7 @@ export const PHOTO_PROJECTS: PhotoProject[] = [
     client: "OBOS",
     project: { no: "Summer League Finals 3x3", en: "Summer League Finals 3x3" },
     context: {
-      no: "Finalene i 3x3-basket, med drivs mot kurven, returkamper og jubel på banen.",
+      no: "Finalene i 3x3-basket, med drives mot kurven, returer og jubel på banen.",
       en: "The 3x3 basketball finals, with drives to the basket, rebounds and celebrations on court.",
     },
   },

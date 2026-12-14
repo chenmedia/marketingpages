@@ -59,7 +59,7 @@ export default async function PhotoCategoryPage({
     <>
       {/* Toppen: tekst og leveransepunkter til venstre, bilde til høyre */}
       <section className="mx-auto max-w-6xl px-4 pb-16 pt-10 sm:px-6 sm:pt-14">
-        <nav aria-label="Brødsmuler" className="meta-label text-smoke">
+        <nav aria-label={locale === "no" ? "Brødsmuler" : "Breadcrumbs"} className="meta-label text-smoke">
           <Link href={localePath(locale, PHOTO_BASE_PATH)} className="hover:text-ink hover:underline">
             {ui.breadcrumb[locale]}
           </Link>

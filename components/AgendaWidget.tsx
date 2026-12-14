@@ -1,5 +1,6 @@
 import type { Dictionary, Locale } from "@/lib/i18n";
 import { getAgenda } from "@/lib/agenda/queries";
+import { SHOW_CALENDAR } from "@/lib/public-flags";
 import { chipLabel, shortDate, yearOf } from "@/lib/agenda/date";
 import LiveDot from "./LiveDot";
 
@@ -18,6 +19,8 @@ export default async function AgendaWidget({
   dict: Dictionary;
   locale: Locale;
 }) {
+  if (!SHOW_CALENDAR) return null;
+
   const rows = await getAgenda();
   /*
     Tom kalender er ikke innhold. «0 bekreftet, ingen datoer» skal ikke

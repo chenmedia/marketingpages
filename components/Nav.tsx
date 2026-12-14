@@ -47,7 +47,10 @@ export default function Nav({
 
   return (
     <header className="sticky top-0 z-50 border-b border-ink/10 bg-cream/90 backdrop-blur">
-      <nav className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+      <nav
+        aria-label={locale === "no" ? "Hovedmeny" : "Main menu"}
+        className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6"
+      >
         <Link href={home} aria-label="Chen Media" className="text-ink">
           <Logo />
         </Link>
@@ -86,16 +89,16 @@ export default function Nav({
 
         <div className="flex items-center gap-3">
           <LocaleSwitch locale={locale} />
-          <span className="hidden sm:inline-block">
-            {/* Rent fragment med vilje, jf. kommentaren over links */}
-            <CtaButton href="#kontakt">{dict.nav.cta}</CtaButton>
-          </span>
+          <CtaButton href="#kontakt">{dict.nav.cta}</CtaButton>
         </div>
       </nav>
 
       {/* Mobil: sekundærrad med sidelenkene */}
       <div className="border-t border-ink/10 md:hidden">
-        <ul className="mx-auto flex max-w-6xl items-center gap-5 overflow-x-auto px-4 py-2 sm:px-6">
+        <ul
+          aria-label={locale === "no" ? "Hovedmeny" : "Main menu"}
+          className="mx-auto flex max-w-6xl items-center gap-5 overflow-x-auto px-4 py-2 sm:px-6"
+        >
           {[...services, ...links].map((link) => (
             <li key={link.href} className="flex shrink-0">
               <NavLink href={link.href}>{link.label}</NavLink>

@@ -33,14 +33,20 @@ export const siteUrl = resolveSiteUrl();
 /** E-post som allerede står på nettstedet. Ingen postadresse er avklart. */
 export const contactEmail = "kai@chenmedia.no";
 
+/** Organisasjonsnummer uten mellomrom, til JSON-LD. Ingen telefon. */
+export const organisationNumber = "830162232";
+
+/** Symbolmerket, generert fra komponenten Logo. */
+export const logoPath = "/chen-media-mark.png";
+
 /*
   Standardbilde for Open Graph og Twitter når en side ikke setter sitt eget.
   Eksisterende bilde fra porteføljen, ikke et generert kort.
 */
 export const defaultOgImage = {
-  path: "/portfolio/oslo-business-forum-exhibition.jpg",
-  width: 2048,
-  height: 1366,
+  path: "/og.jpg",
+  width: 1200,
+  height: 630,
   alt: {
     no: "Oslo Business Forum, fotografert av Chen Media",
     en: "Oslo Business Forum, photographed by Chen Media",

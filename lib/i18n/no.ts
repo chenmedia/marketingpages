@@ -164,7 +164,7 @@ export const no: Dictionary = {
         promise: "Levering til avtalt tid",
       },
     ],
-    note: "Mange kunder bestiller oss igjen år etter år.",
+    note: "Si fra hva innholdet skal brukes til, så tar vi det derfra.",
     cta: "Start med steg 01",
   },
   about: {

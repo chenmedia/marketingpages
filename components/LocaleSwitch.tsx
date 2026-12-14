@@ -43,11 +43,17 @@ export default function LocaleSwitch({ locale }: { locale: Locale }) {
   const rest = publicPath(usePathname() ?? "/");
 
   return (
-    <div className="meta-label flex items-center gap-1 rounded-full border border-ink/20 p-1">
+    <div
+      role="group"
+      aria-label={locale === "no" ? "Språk" : "Language"}
+      className="meta-label flex items-center gap-1 rounded-full border border-ink/20 p-1"
+    >
       {locales.map((l) => (
         <Link
           key={l}
           href={hrefFor(l, rest)}
+          hrefLang={l === "no" ? "nb" : "en"}
+          lang={l === "no" ? "nb" : "en"}
           onClick={() => rememberLocale(l)}
           aria-current={l === locale ? "true" : undefined}
           className={`rounded-full px-2.5 py-1 transition-colors ${

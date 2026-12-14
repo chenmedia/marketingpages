@@ -121,7 +121,7 @@ export default function Footer({
 
       <div className="border-t border-cream/15">
         <p className="meta-label mx-auto max-w-6xl px-4 py-4 text-sand sm:px-6">
-          © 2026 {dict.footer.orgLabel}
+          © {new Date().getFullYear()} {dict.footer.orgLabel}
           {" · "}
           {locale === "no" ? "org.nr. 830 162 232" : "organisation number 830 162 232"}
           . {dict.footer.rights}

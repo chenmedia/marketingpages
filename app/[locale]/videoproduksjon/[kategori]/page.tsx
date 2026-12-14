@@ -38,10 +38,12 @@ export async function generateMetadata({
   const { locale, kategori } = await params;
   const category = videoCategoryBySlug(kategori);
   if (!isLocale(locale) || !category) return {};
+  const hasFilm = publicVideoProjectsIn(category.key).length > 0;
   return {
     title: { absolute: `${category.title[locale]} | Chen Media` },
     description: category.teaser[locale],
     alternates: alternatesFor(locale, videoCategoryPath(category)),
+    robots: hasFilm ? undefined : { index: false, follow: true },
   };
 }
 
@@ -59,7 +61,7 @@ export default async function VideoCategoryPage({
   return (
     <>
       <section className="mx-auto max-w-6xl px-4 pb-16 pt-10 sm:px-6 sm:pt-14">
-        <nav aria-label="Brødsmuler" className="meta-label text-smoke">
+        <nav aria-label={locale === "no" ? "Brødsmuler" : "Breadcrumbs"} className="meta-label text-smoke">
           <Link href={localePath(locale, VIDEO_BASE_PATH)} className="hover:text-ink hover:underline">
             {ui.breadcrumb[locale]}
           </Link>

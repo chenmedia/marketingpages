@@ -9,6 +9,7 @@ import {
 import {
   VIDEO_BASE_PATH,
   VIDEO_CATEGORIES,
+  publicVideoProjectsIn,
   videoCategoryPath,
 } from "@/lib/video";
 
@@ -47,7 +48,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     PHOTO_BASE_PATH,
     ...PHOTO_CATEGORIES.map((category) => categoryPath(category)),
     VIDEO_BASE_PATH,
-    ...VIDEO_CATEGORIES.map((category) => videoCategoryPath(category)),
+    ...VIDEO_CATEGORIES.filter((category) => publicVideoProjectsIn(category.key).length > 0).map(
+      (category) => videoCategoryPath(category)
+    ),
     "/prosjekter",
   ];
 

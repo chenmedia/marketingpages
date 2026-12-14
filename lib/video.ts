@@ -66,8 +66,8 @@ export const VIDEO_CATEGORIES: VideoCategory[] = [
       en: "An event film should do more than prove the event happened. We capture the energy in the room, interview the right people and cut a film you can use long after the lights go down.",
     },
     points: {
-      no: ["Hovedfilm og korte klipp til SoMe", "Intervjuer og talking heads", "Lisensiert musikk, klarert for kanalene"],
-      en: ["Main film and short cuts for social", "Interviews and talking heads", "Licensed music, cleared for your channels"],
+      no: ["Hovedfilm og korte klipp til SoMe", "Intervjuer og talking heads", "Musikk og rettigheter avtales i tilbudet"],
+      en: ["Main film and short cuts for social", "Interviews and talking heads", "Music and rights are agreed in the quote"],
     },
   },
   {
