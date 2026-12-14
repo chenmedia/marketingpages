@@ -8,19 +8,20 @@ import type { Locale } from "./i18n";
     - Behandlingsansvarlig: Chen Media AS, org.nr. 830 162 232
       (kilde: Proff/Brønnøysundregistrene). Ingen postadresse.
     - Kontakt: kai@chenmedia.no
+    - Lagring: henvendelser beholdes uten fast slettefrist, som kundehistorikk.
+      IP slettes etter 30 dager. Den registrerte kan be om sletting, med mindre
+      vi er pålagt å beholde opplysningene (for eksempel bokføringsregler).
     - Databehandlere, navngitt i «Hvem som får tilgang»:
         Vercel (drift av nettstedet)
         Supabase (lagring av henvendelser)
         HubSpot (kundeoppfølging)
         Slack (internt varsel om nye henvendelser)
+        Google (Google Workspace, inkludert Gmail og Google Disk: e-post og fillagring)
+        Pixieset (levering av bilder og gallerier til kunder)
 
   TODO(kai): Fortsatt åpent. PRIVACY_POLICY_IS_DRAFT blir stående til dette
   er avklart:
-    - Lagringstid for selve henvendelsen. Teksten lover ingen konkret frist,
-      bare at den slettes når den ikke lenger trengs. IP slettes etter 30
-      dager, jf. submit_enquiry i app/[locale]/actions.ts.
     - Markedsføringssamtykket, og om avkrysningen i det hele tatt skal være på.
-    - At det ikke finnes analyse- eller annonseverktøy utover det som står her.
 
   PRIVACY_POLICY_IS_DRAFT brukes som data-attributt på siden, så utkastet
   kan finnes i koden og i DOM uten et synlig «utkast»-banner for besøkende.
@@ -74,13 +75,13 @@ export const privacyCopy: Record<Locale, PrivacyCopy> = {
       {
         heading: "Hvor lenge vi lagrer",
         paragraphs: [
-          "Vi lagrer henvendelsen så lenge det trengs for å svare og følge opp, og sletter den når den ikke lenger er nødvendig for det formålet. IP-adressen slettes etter 30 dager.",
+          "Vi lagrer henvendelsen uten en fast slettefrist, som en del av kundehistorikken og for å følge opp kundeforholdet. Du kan når som helst be oss slette henvendelsen, og det gjør vi, med mindre vi er pålagt å beholde den, for eksempel etter bokføringsreglene. IP-adressen slettes etter 30 dager.",
         ],
       },
       {
         heading: "Hvem som får tilgang",
         paragraphs: [
-          "Opplysningene brukes av Chen Media for å svare deg. Disse leverandørene behandler dem på våre vegne: Vercel drifter nettstedet, Supabase lagrer henvendelsene, HubSpot brukes til kundeoppfølging av henvendelser, og Slack varsler oss internt når en ny henvendelse kommer inn.",
+          "Opplysningene brukes av Chen Media for å svare deg. Disse leverandørene behandler dem på våre vegne: Vercel drifter nettstedet. Supabase lagrer henvendelsene. HubSpot brukes til kundeoppfølging av henvendelser. Slack varsler oss internt når en ny henvendelse kommer inn. Google (Google Workspace, med Gmail og Google Disk) brukes til e-post og fillagring. Pixieset leverer bilder og gallerier til kundene.",
           "Noen av disse leverandørene kan behandle opplysninger utenfor EU/EØS. Overføringen bygger da på EUs standardkontraktsklausuler eller et annet lovlig grunnlag for overføring.",
           "Vi selger ikke opplysningene. Vi bruker dem ikke til markedsføring med mindre du selv har bedt om å høre fra oss.",
         ],
@@ -136,13 +137,13 @@ export const privacyCopy: Record<Locale, PrivacyCopy> = {
       {
         heading: "How long we keep it",
         paragraphs: [
-          "We keep the enquiry for as long as we need to reply and follow up, and we delete it when it is no longer needed for that purpose. The IP address is deleted after 30 days.",
+          "We keep the enquiry without a fixed deletion period, as part of our customer history and to follow up the customer relationship. You can ask us to delete your enquiry at any time, and we will do so unless we are required to keep it, for example under bookkeeping rules. The IP address is deleted after 30 days.",
         ],
       },
       {
         heading: "Who can see it",
         paragraphs: [
-          "Chen Media uses the details to reply to you. These suppliers process them on our behalf: Vercel hosts the website, Supabase stores the enquiries, HubSpot is used for customer relationship management and follow-up of enquiries, and Slack sends an internal notification when a new enquiry comes in.",
+          "Chen Media uses the details to reply to you. These suppliers process them on our behalf: Vercel hosts the website. Supabase stores the enquiries. HubSpot is used for customer relationship management and follow-up of enquiries. Slack sends an internal notification when a new enquiry comes in. Google (Google Workspace, including Gmail and Google Drive) is used for email and file storage. Pixieset delivers photos and galleries to clients.",
           "Some of these suppliers may process data outside the EU/EEA. In that case, transfers are based on the EU standard contractual clauses or another lawful transfer basis.",
           "We do not sell the details. We do not use them for marketing unless you have asked to hear from us.",
         ],
