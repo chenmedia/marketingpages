@@ -1,5 +1,5 @@
 import type { Dictionary } from "./types";
-import { REPLY_PROMISE, YEARS_OF_EXPERIENCE } from "@/lib/claims";
+import { REPLY_PROMISE } from "@/lib/claims";
 
 export const en: Dictionary = {
   meta: {
@@ -52,7 +52,7 @@ export const en: Dictionary = {
     ctaPrimary: "Request a no obligation quote",
     ctaSecondary: "See the work",
     clientsLabel: "One photographer, one videographer or a full media team, as needed.",
-    polaroidBadge: `${YEARS_OF_EXPERIENCE} years of experience`,
+    polaroidBadge: "",
   },
   clients: {
     label: "Some of the clients we have worked for",
@@ -176,7 +176,6 @@ export const en: Dictionary = {
     ],
     quote: "When the event is at its busiest, I'm already in place. When everyone is waiting for the highlight, I already have it.",
     facts: [
-      { value: `${YEARS_OF_EXPERIENCE} yrs`, caption: "Experience behind the camera" },
       { value: "One team", caption: "Photo and film under one roof" },
       { value: "Oslo", caption: "Based in Oslo, working across Norway, Europe and beyond" },
     ],

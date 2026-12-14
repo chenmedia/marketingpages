@@ -152,9 +152,11 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
                   </p>
                 </div>
               ))}
-              <p className="meta-label absolute -bottom-2 right-0 z-30 rotate-3 rounded-full bg-ink px-4 py-2 text-cream shadow-lg">
-                {dict.hero.polaroidBadge}
-              </p>
+              {dict.hero.polaroidBadge ? (
+                <p className="meta-label absolute -bottom-2 right-0 z-30 rotate-3 rounded-full bg-ink px-4 py-2 text-cream shadow-lg">
+                  {dict.hero.polaroidBadge}
+                </p>
+              ) : null}
             </div>
           </div>
         </div>
@@ -444,7 +446,11 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
               </p>
             </blockquote>
 
-            <dl className="mt-10 grid max-w-xl gap-4 sm:grid-cols-3 sm:gap-6">
+            <dl
+              className={`mt-10 grid max-w-xl gap-4 sm:gap-6 ${
+                dict.about.facts.length >= 3 ? "sm:grid-cols-3" : "sm:grid-cols-2"
+              }`}
+            >
               {dict.about.facts.map((fact) => (
                 <div
                   key={fact.caption}

@@ -1,21 +1,12 @@
 /*
   Påstander som står på nettstedet, men som Kai ikke har bekreftet.
 
-  Alt som lover svartid eller oppgir års erfaring skal hentes herfra, så det
-  kan endres ett sted.
+  «10+ års erfaring» er tatt bort fra hero og fra faktafeltet under «Om oss».
+  Tallet var ikke kildebelagt. Skal det tilbake, legg inn en bekreftet verdi
+  i lib/i18n/no.ts og lib/i18n/en.ts (hero.polaroidBadge og about.facts).
 
-  TODO(kai): Bekreft begge før lansering 29. desember 2026.
+  TODO(kai): Svartid er fortsatt uten fast frist. Se REPLY_PROMISE under.
 */
-
-/*
-  Års erfaring i hero-merket («10+ års erfaring») og i faktafeltet under
-  «Om oss» («10+ år» / «10+ yrs»).
-
-  Tallet er ikke kildebelagt i repoet. Teksten rundt er beholdt. Bytt verdien
-  her når tallet er bekreftet. Tom streng skjuler ikke merket av seg selv;
-  da må setningene i lib/i18n/no.ts og lib/i18n/en.ts også endres.
-*/
-export const YEARS_OF_EXPERIENCE = "10+";
 
 /*
   Svartid uten fast frist. Brukes i skjemaet, prosessteg 01, linjen under
