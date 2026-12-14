@@ -46,13 +46,19 @@ export default function Nav({
   ];
 
   return (
-    <header className="sticky top-0 z-50 border-b border-ink/10 bg-cream/90 backdrop-blur">
+    <header className="sticky top-0 z-50 max-md:overflow-x-clip border-b border-ink/10 bg-cream/90 backdrop-blur">
       <nav
         aria-label={locale === "no" ? "Hovedmeny" : "Main menu"}
-        className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6"
+        className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 py-3 sm:gap-4 sm:px-6"
       >
-        <Link href={home} aria-label="Chen Media" className="text-ink">
-          <Logo />
+        <Link href={home} aria-label="Chen Media" className="shrink-0 text-ink">
+          {/* Ordmerket gjør raden bredere enn 320–430 px. Merket alene holder seg innenfor. */}
+          <span className="sm:hidden">
+            <Logo variant="mark" />
+          </span>
+          <span className="hidden sm:contents">
+            <Logo />
+          </span>
         </Link>
 
         <ul className="hidden items-center gap-6 md:flex">
@@ -87,17 +93,17 @@ export default function Nav({
           ))}
         </ul>
 
-        <div className="flex items-center gap-3">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-3">
           <LocaleSwitch locale={locale} />
-          <CtaButton href="#kontakt">{dict.nav.cta}</CtaButton>
+          <CtaButton href="#kontakt" size="nav">{dict.nav.cta}</CtaButton>
         </div>
       </nav>
 
-      {/* Mobil: sekundærrad med sidelenkene */}
+      {/* Mobil: sidelenkene bryter til neste linje, så siden ikke kan skyves sideveis. */}
       <div className="border-t border-ink/10 md:hidden">
         <ul
           aria-label={locale === "no" ? "Hovedmeny" : "Main menu"}
-          className="mx-auto flex max-w-6xl items-center gap-5 overflow-x-auto px-4 py-2 sm:px-6"
+          className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-4 gap-y-1 px-3 py-2 sm:gap-x-5 sm:px-6"
         >
           {[...services, ...links].map((link) => (
             <li key={link.href} className="flex shrink-0">

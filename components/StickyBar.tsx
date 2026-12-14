@@ -57,6 +57,18 @@ export default function StickyBar({
   }, []);
 
   return (
+    <>
+    <Link
+      href="#kontakt"
+      tabIndex={shown ? undefined : -1}
+      className={`meta-label fixed inset-x-4 bottom-4 z-40 flex items-center justify-center whitespace-nowrap rounded-full bg-ink px-5 py-3 text-cream shadow-lg transition-all duration-300 md:hidden ${
+        shown
+          ? "translate-y-0 opacity-100"
+          : "pointer-events-none translate-y-3 opacity-0"
+      }`}
+    >
+      {dict.sticky.cta}
+    </Link>
     <div
       className={`fixed bottom-4 right-4 z-40 hidden items-center gap-3 rounded-full border border-ink/10 bg-ink text-cream shadow-lg transition-all duration-300 md:flex ${
         showAvailability ? "py-2 pl-5 pr-2" : "p-2"
@@ -91,5 +103,6 @@ export default function StickyBar({
         {dict.sticky.cta} →
       </Link>
     </div>
+    </>
   );
 }

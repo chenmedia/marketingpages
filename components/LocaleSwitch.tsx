@@ -46,7 +46,7 @@ export default function LocaleSwitch({ locale }: { locale: Locale }) {
     <div
       role="group"
       aria-label={locale === "no" ? "Språk" : "Language"}
-      className="meta-label flex items-center gap-1 rounded-full border border-ink/20 p-1"
+      className="meta-label flex shrink-0 items-center gap-0.5 rounded-full border border-ink/20 p-0.5 sm:gap-1 sm:p-1"
     >
       {locales.map((l) => (
         <Link
@@ -56,7 +56,7 @@ export default function LocaleSwitch({ locale }: { locale: Locale }) {
           lang={l === "no" ? "nb" : "en"}
           onClick={() => rememberLocale(l)}
           aria-current={l === locale ? "true" : undefined}
-          className={`rounded-full px-2.5 py-1 transition-colors ${
+          className={`rounded-full px-1.5 py-1 transition-colors sm:px-2.5 ${
             l === locale ? "bg-ink text-cream" : "text-smoke hover:text-ink"
           }`}
         >

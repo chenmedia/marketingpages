@@ -54,6 +54,23 @@ export interface PhotoProject {
 
 export const PHOTO_CATEGORIES: PhotoCategory[] = [
   {
+    key: "event",
+    slug: "event",
+    title: { no: "Eventfotografering", en: "Event photography" },
+    teaser: {
+      no: "Konferanser, messer, kick-offs og festivaler. Øyeblikkene som forteller hvordan det var.",
+      en: "Conferences, trade shows, kick-offs and festivals. The moments that show what it was like.",
+    },
+    lead: {
+      no: "Fra frokostmøter til konferanser og festivaler. Vi jobber etter en bildeliste vi har avtalt på forhånd, beveger oss uten å forstyrre, og leverer til tiden vi har avtalt.",
+      en: "From breakfast meetings to conferences and festivals. We work from a shot list agreed in advance, move without getting in the way, and deliver at the time we agreed.",
+    },
+    points: {
+      no: ["Avtalt bildeliste før dagen", "Levering til avtalt tid", "Scene, publikum, partnere og detaljer"],
+      en: ["Shot list agreed before the day", "Delivery at the agreed time", "Stage, audience, partners and details"],
+    },
+  },
+  {
     key: "studio",
     slug: "kampanje-og-studio",
     title: {
@@ -71,23 +88,6 @@ export const PHOTO_CATEGORIES: PhotoCategory[] = [
     points: {
       no: ["Planlegging av uttrykk og bildeliste", "Mobilt studio eller på lokasjon", "Retusjerte bilder klare til bruk"],
       en: ["Planning the look and shot list", "Mobile studio or on location", "Retouched images, ready to use"],
-    },
-  },
-  {
-    key: "event",
-    slug: "event",
-    title: { no: "Eventfotografering", en: "Event photography" },
-    teaser: {
-      no: "Konferanser, messer, kick-offs og festivaler. Øyeblikkene som forteller hvordan det var.",
-      en: "Conferences, trade shows, kick-offs and festivals. The moments that show what it was like.",
-    },
-    lead: {
-      no: "Fra frokostmøter til konferanser og festivaler. Vi jobber etter en bildeliste vi har avtalt på forhånd, beveger oss uten å forstyrre, og leverer til tiden vi har avtalt.",
-      en: "From breakfast meetings to conferences and festivals. We work from a shot list agreed in advance, move without getting in the way, and deliver at the time we agreed.",
-    },
-    points: {
-      no: ["Avtalt bildeliste før dagen", "Levering til avtalt tid", "Scene, publikum, partnere og detaljer"],
-      en: ["Shot list agreed before the day", "Delivery at the agreed time", "Stage, audience, partners and details"],
     },
   },
   {
@@ -208,14 +208,14 @@ export const PHOTO_PROJECTS: PhotoProject[] = [
     },
   },
   {
-    id: "karpeworld",
+    id: "nio-foma",
     rightsCleared: true,
     category: "event",
-    client: "KarpeWorld",
-    project: { no: "Konsert", en: "Concert" },
+    client: "NIO",
+    project: { no: "Partnerkveld", en: "Partner evening" },
     context: {
-      no: "Konsert fotografert fra scenen og salen.",
-      en: "A concert photographed from the stage and the crowd.",
+      no: "Biler og gjester under en partnerkveld.",
+      en: "Cars and guests at a partner evening.",
     },
   },
   {
@@ -227,6 +227,17 @@ export const PHOTO_PROJECTS: PhotoProject[] = [
     context: {
       no: "Konserter, publikum og festivalstemning.",
       en: "Concerts, crowds and festival atmosphere.",
+    },
+  },
+  {
+    id: "karpeworld",
+    rightsCleared: true,
+    category: "event",
+    client: "KarpeWorld",
+    project: { no: "Konsert", en: "Concert" },
+    context: {
+      no: "Konsert fotografert fra scenen og salen.",
+      en: "A concert photographed from the stage and the crowd.",
     },
   },
   // Fashion og eCommerce
@@ -298,17 +309,6 @@ export const PHOTO_PROJECTS: PhotoProject[] = [
       en: "A car photographed on location, with the full car, its lines and details.",
     },
   },
-  {
-    id: "nio-foma",
-    rightsCleared: true,
-    category: "bil",
-    client: "NIO",
-    project: { no: "Partnerkveld", en: "Partner evening" },
-    context: {
-      no: "Biler og gjester under en partnerkveld.",
-      en: "Cars and guests at a partner evening.",
-    },
-  },
   // Sport
   {
     id: "obos-3x3",
@@ -367,6 +367,25 @@ export function projectsIn(key: CategoryKey): PhotoProject[] {
   return PHOTO_PROJECTS.filter((p) => p.category === key);
 }
 
+/**
+  Forsidens utvalgte caser, i denne rekkefølgen. Bildenummeret er det
+  konkrete utsnittet, ikke nødvendigvis coveret.
+*/
+export const FEATURED_CASES = [
+  { id: "obf", image: 3 },
+  { id: "snap-focus", image: 1 },
+  { id: "nio-foma", image: 2 },
+  { id: "slottsfjell", image: 3 },
+] as const;
+
+export function featuredCases(): { project: PhotoProject; image: number }[] {
+  return FEATURED_CASES.flatMap((item) => {
+    const project = PHOTO_PROJECTS.find((entry) => entry.id === item.id);
+    if (!project?.rightsCleared) return [];
+    return [{ project, image: item.image }];
+  });
+}
+
 /** Casene som kan vises offentlig. Andre blir i listen, med rightsCleared: false. */
 export function publicProjectsIn(key: CategoryKey): PhotoProject[] {
   return projectsIn(key).filter((project) => project.rightsCleared);
@@ -392,10 +411,10 @@ export function imageRef(projectId: string, n: number): ProjectImage | undefined
   /admin/bilder uten kodeendring.
 */
 export const HUB_IMAGES = {
-  hero: ["obf", 1],
+  hero: ["obf", 3],
   combo: [
-    ["obf", 2],
-    ["slottsfjell", 1],
+    ["nio-foma", 4],
+    ["snap-focus", 3],
   ],
 } as const satisfies {
   hero: readonly [string, number];

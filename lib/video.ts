@@ -401,8 +401,8 @@ export const VIDEO_UI = {
       en: "Our video production services",
     },
     categoriesBody: {
-      no: "Hver film planlegges etter hvor den skal vises og hva den skal oppnå. Velg kategorien som passer, og se filmer vi har laget.",
-      en: "Every film is planned around where it will be shown and what it needs to achieve. Pick the category that fits and see films we have made.",
+      no: "Eventfilm er tilbudet: konferansefilm, intervjuer og korte klipp. Vi planlegger, filmer og klipper når dere trenger det. Filmene vises her når de er klare.",
+      en: "Event film is the offer: conference films, interviews and short cuts. We plan, film and edit when you need it. Films appear here when they are ready.",
     },
     seeMore: { no: "Se mer", en: "See more" },
     comboLabel: { no: "Foto og video samme dag", en: "Photo and video on the same day" },

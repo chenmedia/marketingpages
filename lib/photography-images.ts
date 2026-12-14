@@ -107,6 +107,32 @@ export const PROJECT_IMAGES: Record<string, ProjectImage[]> = {
   ],
   "handmadedresses": [
     {
+      "src": "/portfolio/fashion/handmadedresses-4.webp",
+      "width": 1600,
+      "height": 2400,
+      "focal": [
+        0.5,
+        0.35
+      ],
+      "alt": {
+        "no": "Modell i lyseblå enskulderkjole i sateng lener seg mot en lys steinvegg",
+        "en": "Model in a light-blue one-shoulder satin dress leaning against a pale stone wall"
+      }
+    },
+    {
+      "src": "/portfolio/fashion/handmadedresses-3.webp",
+      "width": 1600,
+      "height": 2400,
+      "focal": [
+        0.55,
+        0.4
+      ],
+      "alt": {
+        "no": "Modell i hvit kjole med perledetaljer snakker i telefon i en rød telefonkiosk",
+        "en": "Model in a white pearl-detailed dress holding the receiver inside a red phone booth"
+      }
+    },
+    {
       "src": "/portfolio/fashion/handmadedresses-1.webp",
       "width": 1600,
       "height": 2400,
@@ -130,32 +156,6 @@ export const PROJECT_IMAGES: Record<string, ProjectImage[]> = {
       "alt": {
         "no": "Brud i voluminøs tyllkjole står på en hagetrapp foran en glassfasade",
         "en": "Bride in a voluminous tulle gown standing on a garden staircase in front of a glass building"
-      }
-    },
-    {
-      "src": "/portfolio/fashion/handmadedresses-3.webp",
-      "width": 1600,
-      "height": 2400,
-      "focal": [
-        0.55,
-        0.4
-      ],
-      "alt": {
-        "no": "Modell i hvit kjole med perledetaljer snakker i telefon i en rød telefonkiosk",
-        "en": "Model in a white pearl-detailed dress holding the receiver inside a red phone booth"
-      }
-    },
-    {
-      "src": "/portfolio/fashion/handmadedresses-4.webp",
-      "width": 1600,
-      "height": 2400,
-      "focal": [
-        0.5,
-        0.35
-      ],
-      "alt": {
-        "no": "Modell i lyseblå enskulderkjole i sateng lener seg mot en lys steinvegg",
-        "en": "Model in a light-blue one-shoulder satin dress leaning against a pale stone wall"
       }
     }
   ],

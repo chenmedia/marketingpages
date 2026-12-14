@@ -115,8 +115,8 @@ export const no: Dictionary = {
   },
   work: {
     label: "Arbeidet vårt",
-    heading: "Fra store merkevarer til små frokostmøter",
-    lead: "Se arbeidet etter tjeneste, eller alle prosjektene samlet.",
+    heading: "Fra konferanser og lanseringer til festivaler",
+    lead: "Fire oppdrag fra konferanser, lanseringer og festivaler.",
     cards: [
       { title: "Fotografering", sub: "Konferanse, festival og portrett", slug: "fotografering" },
       {
@@ -127,6 +127,7 @@ export const no: Dictionary = {
       { title: "Alle prosjekter", sub: "Foto og film på ett sted", slug: "prosjekter" },
     ],
     linkLabel: "Se arbeidet",
+    caseLink: "Se prosjektet",
   },
   process: {
     label: "Prosessen",
@@ -180,7 +181,7 @@ export const no: Dictionary = {
       { value: "Oslo", caption: "Base i Oslo, oppdrag i Norge og internasjonalt" },
       { value: "Foto og film", caption: "Samme team og samme produksjonsdag" },
     ],
-    portraitCaption: "Oslo Business Forum",
+    portraitCaption: "Fra et arrangement",
     cta: "Ta en prat med Kai",
   },
   audience: {

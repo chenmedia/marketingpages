@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { getDictionary, isLocale, localePath } from "@/lib/i18n";
 import { alternatesFor } from "@/lib/site";
 import {
@@ -56,7 +56,10 @@ export default async function VideoCategoryPage({
   const dict = getDictionary(locale);
   const ui = VIDEO_UI.category;
   const projects = publicVideoProjectsIn(category.key);
-  const others = VIDEO_CATEGORIES.filter((c) => c.key !== category.key);
+  if (projects.length === 0) redirect(localePath(locale, VIDEO_BASE_PATH));
+  const others = VIDEO_CATEGORIES.filter(
+    (entry) => entry.key !== category.key && publicVideoProjectsIn(entry.key).length > 0,
+  );
 
   return (
     <>
@@ -132,8 +135,9 @@ export default async function VideoCategoryPage({
       </section>
       )}
 
+      {others.length > 0 && (
       <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-        <SectionLabel number={projects.length > 0 ? "02" : "01"}>{ui.more[locale]}</SectionLabel>
+        <SectionLabel number="02">{ui.more[locale]}</SectionLabel>
         <div className="mt-8">
           <CategoryGrid
             tiles={videoTiles(locale, others)}
@@ -143,6 +147,7 @@ export default async function VideoCategoryPage({
           />
         </div>
       </section>
+      )}
 
       <ContactCTA
         dict={dict}

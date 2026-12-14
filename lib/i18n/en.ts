@@ -115,8 +115,8 @@ export const en: Dictionary = {
   },
   work: {
     label: "Our work",
-    heading: "From big brands to small breakfast seminars",
-    lead: "See the work by service, or every project in one place.",
+    heading: "From conferences and launches to festivals",
+    lead: "Four jobs from conferences, launches and festivals.",
     cards: [
       { title: "Photography", sub: "Conference, festival and portrait", slug: "fotografering" },
       {
@@ -127,6 +127,7 @@ export const en: Dictionary = {
       { title: "All projects", sub: "Photo and film in one place", slug: "prosjekter" },
     ],
     linkLabel: "See the work",
+    caseLink: "See the project",
   },
   process: {
     label: "The process",
@@ -180,7 +181,7 @@ export const en: Dictionary = {
       { value: "Oslo", caption: "Based in Oslo, working in Norway and abroad" },
       { value: "Photo and film", caption: "The same team, on the same production day" },
     ],
-    portraitCaption: "Oslo Business Forum",
+    portraitCaption: "From an event",
     cta: "Talk to Kai",
   },
   audience: {

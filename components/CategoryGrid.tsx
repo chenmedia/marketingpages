@@ -55,8 +55,10 @@ export default function CategoryGrid({
 
   return (
     <ul className="grid gap-x-6 gap-y-14 md:grid-cols-2">
-      {tiles.map((tile, index) => (
-        <li key={tile.key} className="min-w-0">
+      {tiles.map((tile, index) => {
+        const featured = tile.key === "event";
+        return (
+        <li key={tile.key} className={featured ? "min-w-0 md:col-span-2" : "min-w-0"}>
           <Link
             href={tile.href}
             className="group block text-center"
@@ -66,9 +68,9 @@ export default function CategoryGrid({
                 slot={tile.slot}
                 locale={locale}
                 label={tile.title}
-                sizes="(max-width: 768px) 100vw, 50vw"
+                sizes={featured ? "(max-width: 768px) 100vw, 70vw" : "(max-width: 768px) 100vw, 50vw"}
                 priority={index < 2}
-                className="aspect-[16/11] w-full transition-transform duration-500 group-hover:scale-[1.03]"
+                className={`${featured ? "aspect-[2/1]" : "aspect-[16/11]"} w-full transition-transform duration-500 group-hover:scale-[1.03]`}
               />
             </div>
             <h3 className="display mt-6 text-2xl [overflow-wrap:anywhere]">
@@ -82,7 +84,8 @@ export default function CategoryGrid({
             </span>
           </Link>
         </li>
-      ))}
+        );
+      })}
     </ul>
   );
 }
