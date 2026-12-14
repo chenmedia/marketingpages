@@ -2,7 +2,7 @@ import Link from "next/link";
 import { localeBase, localePath, type Dictionary, type Locale } from "@/lib/i18n";
 import { PHOTO_BASE_PATH, PHOTO_UI } from "@/lib/photography";
 import { VIDEO_BASE_PATH, VIDEO_UI } from "@/lib/video";
-import { socialLinks } from "@/lib/site";
+import { contactEmail, privacyPath, socialLinks } from "@/lib/site";
 import Logo from "./Logo";
 
 /* Enkle strekikoner i samme farge som teksten. Navnet står ved siden av, så ikonet er dekorativt. */
@@ -56,10 +56,10 @@ export default function Footer({
         <div className="space-y-2">
           <p className="meta-label text-sand">{dict.contact.emailLabel}</p>
           <a
-            href="mailto:kai@chenmedia.no"
+            href={`mailto:${contactEmail}`}
             className="text-sm underline decoration-sand underline-offset-4 hover:text-butter"
           >
-            kai@chenmedia.no
+            {contactEmail}
           </a>
 
           <p className="meta-label pt-4 text-sand">{dict.footer.followLabel}</p>
@@ -103,8 +103,11 @@ export default function Footer({
             {[
               { href: `${base}/prosjekter`, label: dict.nav.projects },
               { href: `${home}#om`, label: dict.nav.about },
-              { href: `${base}/nyheter`, label: dict.nav.news },
               { href: `${home}#kontakt`, label: dict.nav.contact },
+              {
+                href: privacyPath(locale),
+                label: locale === "no" ? "Personvern" : "Privacy",
+              },
             ].map((link) => (
               <li key={link.href}>
                 <Link href={link.href} className="hover:text-butter">
@@ -118,7 +121,10 @@ export default function Footer({
 
       <div className="border-t border-cream/15">
         <p className="meta-label mx-auto max-w-6xl px-4 py-4 text-sand sm:px-6">
-          © 2026 {dict.footer.orgLabel}. {dict.footer.rights}
+          © {new Date().getFullYear()} {dict.footer.orgLabel}
+          {" · "}
+          {locale === "no" ? "org.nr. 830 162 232" : "organisation number 830 162 232"}
+          . {dict.footer.rights}
         </p>
       </div>
     </footer>

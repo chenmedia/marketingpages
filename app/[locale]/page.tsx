@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { getDictionary, localeBase } from "@/lib/i18n";
+import { getDictionary, isLocale, localeBase, localePath } from "@/lib/i18n";
 import { alternatesFor } from "@/lib/site";
-import { isLocale } from "@/lib/i18n";
 import SectionLabel from "@/components/SectionLabel";
 import PhotoTicker from "@/components/PhotoTicker";
 import PlaceholderImage from "@/components/PlaceholderImage";
 import { slotCaption } from "@/components/PlaceholderImage";
 import ProcessTimeline from "@/components/ProcessTimeline";
 import ContactCTA from "@/components/ContactCTA";
+import Faq from "@/components/Faq";
+import { HOME_FAQ } from "@/lib/home-faq";
+import { categoryByKey, categoryPath, featuredCases, projectSlot } from "@/lib/photography";
 import CtaButton from "@/components/CtaButton";
 import LogoWall from "@/components/LogoWall";
 import Underline from "@/components/Underline";
@@ -37,9 +39,9 @@ export async function generateMetadata({
   Summit») ikke dekkes av kortet under.
 */
 const polaroids = [
-  { slot: "hero-1", caption: "KarpeWorld · Oslo", float: "float-a", place: "left-0 top-0 w-[62%]" },
-  { slot: "hero-2", caption: "Oslo Proptech Summit", float: "float-b", place: "right-0 top-[22%] z-20 w-[56%]" },
-  { slot: "hero-3", caption: "Red Bull · aktivering", float: "float-c", place: "bottom-0 left-[14%] z-10 w-[58%]" },
+  { slot: "hero-1", caption: "Oslo Business Forum", float: "float-a", place: "left-0 top-0 w-[72%] sm:w-[62%]" },
+  { slot: "hero-2", caption: "Slottsfjell", float: "float-b", place: "right-0 top-[48%] z-20 w-[46%] sm:top-[22%] sm:w-[56%]" },
+  { slot: "hero-3", caption: "Portrett", float: "float-c", place: "bottom-0 left-[4%] z-10 w-[50%] sm:left-[14%] sm:w-[58%]" },
 ] as const;
 
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
@@ -121,7 +123,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
               className={`${dict.hero.lead ? "mt-8" : "mt-12"} flex flex-wrap items-center gap-4`}
             >
               <CtaButton href={`${base}#kontakt`}>{dict.hero.ctaPrimary}</CtaButton>
-              <CtaButton href={`${base}/prosjekter`} variant="outline">
+              <CtaButton href={`${base}#arbeid`} variant="outline">
                 {dict.hero.ctaSecondary}
               </CtaButton>
             </div>
@@ -133,11 +135,11 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
           {/* Polaroid-klynge som TONs, også på mobil (under teksten) */}
           <div className="relative mx-auto w-full" aria-hidden>
-            <div className="relative h-[460px] lg:h-[600px]">
+            <div className="relative h-[540px] sm:h-[460px] lg:h-[600px]">
               {polaroids.map((polaroid, i) => (
                 <div
                   key={polaroid.slot}
-                  className={`absolute rounded-lg border border-ink/10 bg-cream p-2.5 pb-9 shadow-2xl shadow-ink/25 ${polaroid.place} ${polaroid.float}`}
+                  className={`absolute rounded-lg border border-ink/10 bg-cream p-2 pb-12 shadow-2xl shadow-ink/25 sm:p-2.5 sm:pb-9 ${polaroid.place} ${polaroid.float}`}
                 >
                   <PlaceholderImage
                     slot={polaroid.slot}
@@ -147,14 +149,16 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
                     priority={i === 0}
                     className="aspect-[4/3] w-full rounded-sm"
                   />
-                  <p className="meta-label absolute inset-x-3 bottom-2.5 truncate text-smoke">
+                  <p className="meta-label absolute inset-x-2 bottom-1.5 text-balance text-[0.6rem] leading-snug tracking-[0.06em] text-smoke sm:inset-x-3 sm:bottom-2.5 sm:text-[0.6875rem] sm:tracking-[0.1em]">
                     {captions[i]}
                   </p>
                 </div>
               ))}
-              <p className="meta-label absolute -bottom-2 right-0 z-30 rotate-3 rounded-full bg-ink px-4 py-2 text-cream shadow-lg">
-                {dict.hero.polaroidBadge}
-              </p>
+              {dict.hero.polaroidBadge ? (
+                <p className="meta-label absolute -bottom-2 right-0 z-30 rotate-3 rounded-full bg-ink px-4 py-2 text-cream shadow-lg">
+                  {dict.hero.polaroidBadge}
+                </p>
+              ) : null}
             </div>
           </div>
         </div>
@@ -162,7 +166,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
       <PhotoTicker alt={dict.ticker.alt} locale={locale} />
 
-      {/* Tjenester: foto, video og digital markedsføring */}
+      {/* Tjenester: foto og video. Digital markedsføring er ikke i salg ennå. */}
       <section className="mx-auto max-w-6xl px-4 pb-24 pt-20 sm:px-6">
         {/* Overskrift venstre, ingress høyre: samme venstrekant som resten av siden */}
         <div className="grid gap-x-12 gap-y-4 md:grid-cols-[1fr_1fr] md:items-end">
@@ -179,11 +183,11 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
         {/*
           Mobil: kortene under hverandre. Nettbrett: bilde til venstre, tekst til
-          høyre. Desktop: tre kolonner som deler rader med grid-rows-subgrid, så
-          tekst, liste og lenke havner på samme høyde i alle tre. Radavstanden
-          er 0 på lg, ellers ville den arves inn i hvert kort.
+          høyre. Desktop: to kolonner som deler rader med grid-rows-subgrid, så
+          tekst, liste og lenke havner på samme høyde. Radavstanden er 0 på lg,
+          ellers ville den arves inn i hvert kort.
         */}
-        <div className="mt-12 grid gap-6 lg:grid-cols-3 lg:gap-y-0">
+        <div className="mt-12 grid gap-6 lg:grid-cols-2 lg:gap-y-0">
           {dict.services.cards.map((card, i) => (
             <article
               key={card.slug}
@@ -343,7 +347,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         </div>
       </section>
 
-      {/* Arbeidet — kategorikort */}
+      {/* Utvalgte caser. Lenkene peker på ankeret i kategorisiden. */}
       <section id="arbeid" className="scroll-mt-24 mx-auto max-w-6xl px-4 py-20 sm:px-6">
         <div className="grid gap-x-12 gap-y-4 md:grid-cols-2 md:items-end">
           <div>
@@ -356,40 +360,32 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             {dict.work.lead}
           </p>
         </div>
-        <div
-          className={`mt-10 grid gap-6 sm:grid-cols-2 ${
-            dict.work.cards.length % 4 === 0 ? "lg:grid-cols-4" : "md:grid-cols-3"
-          }`}
-        >
-          {dict.work.cards.map((card, i) => (
-            <Link
-              key={card.title}
-              href={`${base}/${card.slug}`}
-              /* bg-ink er kortets grunnfarge under fotoet. Den holder teksten
-                 lesbar hvis bildet ikke laster, og gjør at kontrastverktøy
-                 finner en faktisk bakgrunnsfarge i stedet for å anta hvit. */
-              className="group relative block overflow-hidden rounded-lg bg-ink"
-            >
-              <PlaceholderImage
-                slot={`arbeid-${(i % 4) + 1}`}
-                locale={locale}
-                label={card.title}
-                sizes="(max-width: 768px) 100vw, 25vw"
-                className="aspect-[4/5] w-full transition-transform duration-300 group-hover:scale-[1.02]"
-              />
-              <span className="absolute inset-x-0 bottom-0 min-w-0 bg-gradient-to-t from-ink via-ink/90 to-transparent p-5 pt-16 text-cream">
-                <span className="display block text-xl [overflow-wrap:anywhere]">
-                  {card.title}
+        <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          {featuredCases().map(({ project, image }) => {
+            const category = categoryByKey(project.category);
+            const href = `${localePath(locale, categoryPath(category))}#${project.id}`;
+            return (
+              <Link key={project.id} href={href} className="group block min-w-0">
+                <PlaceholderImage
+                  slot={projectSlot(project, image)}
+                  locale={locale}
+                  label={`${project.client}: ${project.project[locale]}`}
+                  sizes="(max-width: 640px) 100vw, 25vw"
+                  className="aspect-[4/3] w-full rounded-lg transition-transform duration-300 group-hover:scale-[1.02]"
+                />
+                <p className="meta-label mt-4 text-smoke">{project.client}</p>
+                <h3 className="display mt-1 text-xl [overflow-wrap:anywhere]">
+                  {project.project[locale]}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-smoke">
+                  {project.context[locale]}
+                </p>
+                <span className="meta-label mt-3 inline-block border-b border-ink pb-0.5">
+                  {dict.work.caseLink} →
                 </span>
-                <span className="meta-label mt-1 block [overflow-wrap:anywhere] text-sand">
-                  {card.sub}
-                </span>
-                <span className="meta-label mt-3 inline-block max-w-full border-b border-cream pb-0.5 [overflow-wrap:anywhere]">
-                  {dict.work.linkLabel} →
-                </span>
-              </span>
-            </Link>
-          ))}
+              </Link>
+            );
+          })}
         </div>
       </section>
 
@@ -413,7 +409,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             <PlaceholderImage
               slot="om-portrett"
               locale={locale}
-              label="Kai Chen, portrett"
+              label={dict.about.portraitCaption}
               sizes="(max-width: 1024px) 28rem, 40vw"
               className="aspect-[4/5] w-full rounded-2xl"
             />
@@ -444,7 +440,11 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
               </p>
             </blockquote>
 
-            <dl className="mt-10 grid max-w-xl gap-4 sm:grid-cols-3 sm:gap-6">
+            <dl
+              className={`mt-10 grid max-w-xl gap-4 sm:gap-6 ${
+                dict.about.facts.length >= 3 ? "sm:grid-cols-3" : "sm:grid-cols-2"
+              }`}
+            >
               {dict.about.facts.map((fact) => (
                 <div
                   key={fact.caption}
@@ -531,6 +531,12 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             ))}
           </ul>
         </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+        <SectionLabel number="08">{HOME_FAQ[locale].label}</SectionLabel>
+        <h2 className="display mb-10 mt-4 text-3xl sm:text-4xl">{HOME_FAQ[locale].heading}</h2>
+        <Faq items={HOME_FAQ[locale].items} />
       </section>
 
       <ContactCTA dict={dict} locale={locale} />

@@ -3,6 +3,7 @@ import type { Locale } from "@/lib/i18n";
 import { fallbackFor } from "@/lib/images/defaults";
 import { getSiteImages } from "@/lib/images/queries";
 import { SLOT_BY_KEY } from "@/lib/images/slots";
+import { USE_SITE_IMAGES } from "@/lib/public-flags";
 
 /*
   Én bildeflate på nettsiden.
@@ -36,7 +37,7 @@ export default async function PlaceholderImage({
   priority?: boolean;
 }) {
   const def = slot ? SLOT_BY_KEY.get(slot) : undefined;
-  const images = slot ? await getSiteImages() : null;
+  const images = slot && USE_SITE_IMAGES ? await getSiteImages() : null;
   const image = slot ? images?.get(slot) : undefined;
 
   const resolvedSrc = image?.url ?? src ?? def?.fallback ?? fallbackFor(label);

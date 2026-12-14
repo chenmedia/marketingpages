@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { CLIENT_LOGOS } from "@/lib/logos/clients";
+import { publicLogos } from "@/lib/logos/clients";
 import { getLogoFiles } from "@/lib/logos/files";
 
 /*
@@ -24,6 +24,8 @@ import { getLogoFiles } from "@/lib/logos/files";
   lib/logos/clients for hvordan en logo legges til.
 */
 export default async function LogoWall({ label }: { label: string }) {
+  const logos = publicLogos();
+  if (logos.length === 0) return null;
   const files = await getLogoFiles();
 
   return (
@@ -44,7 +46,7 @@ export default async function LogoWall({ label }: { label: string }) {
         <div className="logo-ticker flex w-max">
           {[0, 1].map((copy) => (
             <ul key={copy} aria-hidden={copy === 1} className="flex">
-              {CLIENT_LOGOS.map((client) => {
+              {logos.map((client) => {
                 const src = files.get(client.file);
 
                 return (

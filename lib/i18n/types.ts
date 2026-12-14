@@ -96,6 +96,7 @@ export interface Dictionary {
     lead: string;
     cards: { title: string; sub: string; slug: "fotografering" | "videoproduksjon" | "prosjekter" }[];
     linkLabel: string;
+    caseLink: string;
   };
   process: {
     label: string;

@@ -3,7 +3,7 @@ import { Plus_Jakarta_Sans } from "next/font/google";
 import { notFound } from "next/navigation";
 import "../globals.css";
 import { getDictionary, isLocale, locales } from "@/lib/i18n";
-import { siteUrl, socialLinks } from "@/lib/site";
+import { contactEmail, defaultOgImage, logoPath, organisationNumber, siteUrl, socialLinks } from "@/lib/site";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import StickyBar from "@/components/StickyBar";
@@ -24,6 +24,12 @@ export async function generateMetadata({
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const dict = getDictionary(locale);
+  const ogImage = {
+    url: defaultOgImage.path,
+    width: defaultOgImage.width,
+    height: defaultOgImage.height,
+    alt: defaultOgImage.alt[locale],
+  };
   return {
     metadataBase: siteUrl,
     title: {
@@ -31,6 +37,16 @@ export async function generateMetadata({
       template: `%s | ${dict.meta.siteName}`,
     },
     description: dict.meta.home.description,
+    openGraph: {
+      type: "website",
+      siteName: dict.meta.siteName,
+      locale: locale === "no" ? "nb_NO" : "en_GB",
+      images: [ogImage],
+    },
+    twitter: {
+      card: "summary_large_image",
+      images: [ogImage.url],
+    },
   };
 }
 
@@ -41,6 +57,7 @@ export default async function LocaleLayout({
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const dict = getDictionary(locale);
+  const origin = siteUrl.origin;
 
   return (
     <html
@@ -55,17 +72,24 @@ export default async function LocaleLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "ProfessionalService",
-              "@id": "https://chenmedia.no/#organization",
+              "@id": `${origin}/#organization`,
               name: "Chen Media",
               legalName: "Chen Media AS",
-              url: "https://chenmedia.no",
-              email: "kai@chenmedia.no",
+              url: origin,
+              email: contactEmail,
+              logo: new URL(logoPath, origin).href,
+              image: new URL(defaultOgImage.path, origin).href,
+              identifier: {
+                "@type": "PropertyValue",
+                propertyID: "NO:ORGNR",
+                value: organisationNumber,
+              },
               founder: { "@type": "Person", name: "Kai Chen" },
               sameAs: socialLinks.map((social) => social.href),
               description:
                 locale === "no"
-                  ? "Eventfoto og film for bedrifter. Chen Media dokumenterer konferanser, lanseringer og firmaevents i Norge, Europa og resten av verden."
-                  : "Event photography and film for businesses. Chen Media documents conferences, launches and corporate events across Norway, Europe and beyond.",
+                  ? "Eventfoto og film for bedrifter. Chen Media dokumenterer konferanser, lanseringer og firmaevents i Norge og internasjonalt."
+                  : "Event photography and film for businesses. Chen Media documents conferences, launches and corporate events in Norway and abroad.",
               areaServed: [
                 { "@type": "Country", name: "Norway" },
                 { "@type": "City", name: "Oslo" },
@@ -91,7 +115,8 @@ export default async function LocaleLayout({
           {children}
         </main>
         <Footer locale={locale} dict={dict} />
-        <StickyBar dict={dict} />
+        {/* Tilgjengelighetslinjen er uten kilde, så den vises ikke. */}
+        <StickyBar dict={dict} showAvailability={false} />
       </body>
     </html>
   );

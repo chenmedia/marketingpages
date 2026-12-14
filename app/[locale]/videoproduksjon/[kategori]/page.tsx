@@ -1,17 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { getDictionary, isLocale, localePath } from "@/lib/i18n";
 import { alternatesFor } from "@/lib/site";
 import {
   VIDEO_BASE_PATH,
   VIDEO_CATEGORIES,
+  VIDEO_ENQUIRY,
   VIDEO_UI,
   parseVimeo,
   videoCategoryBySlug,
   videoCategoryPath,
   videoPosterSlot,
-  videoProjectsIn,
+  publicVideoProjectsIn,
   videoTiles,
 } from "@/lib/video";
 import SectionLabel from "@/components/SectionLabel";
@@ -19,6 +20,7 @@ import PlaceholderImage from "@/components/PlaceholderImage";
 import VideoEmbed from "@/components/VideoEmbed";
 import CategoryGrid from "@/components/CategoryGrid";
 import ContactCTA from "@/components/ContactCTA";
+import { enquiryFormFields } from "@/lib/enquiry-prompt";
 
 /*
   Én videokategori med filmene sine. Alle bygges statisk; en ukjent
@@ -36,10 +38,12 @@ export async function generateMetadata({
   const { locale, kategori } = await params;
   const category = videoCategoryBySlug(kategori);
   if (!isLocale(locale) || !category) return {};
+  const hasFilm = publicVideoProjectsIn(category.key).length > 0;
   return {
     title: { absolute: `${category.title[locale]} | Chen Media` },
     description: category.teaser[locale],
     alternates: alternatesFor(locale, videoCategoryPath(category)),
+    robots: hasFilm ? undefined : { index: false, follow: true },
   };
 }
 
@@ -51,13 +55,16 @@ export default async function VideoCategoryPage({
   if (!isLocale(locale) || !category) notFound();
   const dict = getDictionary(locale);
   const ui = VIDEO_UI.category;
-  const projects = videoProjectsIn(category.key);
-  const others = VIDEO_CATEGORIES.filter((c) => c.key !== category.key);
+  const projects = publicVideoProjectsIn(category.key);
+  if (projects.length === 0) redirect(localePath(locale, VIDEO_BASE_PATH));
+  const others = VIDEO_CATEGORIES.filter(
+    (entry) => entry.key !== category.key && publicVideoProjectsIn(entry.key).length > 0,
+  );
 
   return (
     <>
       <section className="mx-auto max-w-6xl px-4 pb-16 pt-10 sm:px-6 sm:pt-14">
-        <nav aria-label="Brødsmuler" className="meta-label text-smoke">
+        <nav aria-label={locale === "no" ? "Brødsmuler" : "Breadcrumbs"} className="meta-label text-smoke">
           <Link href={localePath(locale, VIDEO_BASE_PATH)} className="hover:text-ink hover:underline">
             {ui.breadcrumb[locale]}
           </Link>
@@ -88,7 +95,7 @@ export default async function VideoCategoryPage({
         </div>
       </section>
 
-      {/* Filmene */}
+      {projects.length > 0 && (
       <section className="bg-shell">
         <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
           <SectionLabel number="01">{ui.projects[locale]}</SectionLabel>
@@ -126,7 +133,9 @@ export default async function VideoCategoryPage({
           </div>
         </div>
       </section>
+      )}
 
+      {others.length > 0 && (
       <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
         <SectionLabel number="02">{ui.more[locale]}</SectionLabel>
         <div className="mt-8">
@@ -138,12 +147,14 @@ export default async function VideoCategoryPage({
           />
         </div>
       </section>
+      )}
 
       <ContactCTA
         dict={dict}
         locale={locale}
-        heading={ui.cta.heading[locale]}
+        heading={VIDEO_ENQUIRY[category.key].heading[locale]}
         lead={ui.cta.lead[locale]}
+        fields={enquiryFormFields(VIDEO_ENQUIRY[category.key], locale)}
       />
     </>
   );

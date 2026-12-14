@@ -17,6 +17,38 @@ export interface ProjectImage {
 }
 
 export const PROJECT_IMAGES: Record<string, ProjectImage[]> = {
+  "karpeworld": [
+    {
+      "src": "/portfolio/karpeworld-karpe-vocalist.jpg",
+      "width": 2048,
+      "height": 1365,
+      "focal": [0.5, 0.4],
+      "alt": {
+        "no": "Vokalist på scenen under en konsert",
+        "en": "A vocalist on stage during a concert"
+      }
+    },
+    {
+      "src": "/portfolio/karpeworld-karpe-lightshow.jpg",
+      "width": 1365,
+      "height": 2048,
+      "focal": [0.5, 0.45],
+      "alt": {
+        "no": "Lysshow over publikum under en konsert",
+        "en": "A light show over the crowd at a concert"
+      }
+    },
+    {
+      "src": "/portfolio/karpeworld-karpe-meet-crowd.jpg",
+      "width": 2048,
+      "height": 1365,
+      "focal": [0.5, 0.45],
+      "alt": {
+        "no": "Artist møter publikum foran scenen",
+        "en": "An artist meeting the crowd in front of the stage"
+      }
+    },
+  ],
   "awan": [
     {
       "src": "/portfolio/fashion/awan-1.webp",
@@ -75,6 +107,32 @@ export const PROJECT_IMAGES: Record<string, ProjectImage[]> = {
   ],
   "handmadedresses": [
     {
+      "src": "/portfolio/fashion/handmadedresses-4.webp",
+      "width": 1600,
+      "height": 2400,
+      "focal": [
+        0.5,
+        0.35
+      ],
+      "alt": {
+        "no": "Modell i lyseblå enskulderkjole i sateng lener seg mot en lys steinvegg",
+        "en": "Model in a light-blue one-shoulder satin dress leaning against a pale stone wall"
+      }
+    },
+    {
+      "src": "/portfolio/fashion/handmadedresses-3.webp",
+      "width": 1600,
+      "height": 2400,
+      "focal": [
+        0.55,
+        0.4
+      ],
+      "alt": {
+        "no": "Modell i hvit kjole med perledetaljer snakker i telefon i en rød telefonkiosk",
+        "en": "Model in a white pearl-detailed dress holding the receiver inside a red phone booth"
+      }
+    },
+    {
       "src": "/portfolio/fashion/handmadedresses-1.webp",
       "width": 1600,
       "height": 2400,
@@ -98,32 +156,6 @@ export const PROJECT_IMAGES: Record<string, ProjectImage[]> = {
       "alt": {
         "no": "Brud i voluminøs tyllkjole står på en hagetrapp foran en glassfasade",
         "en": "Bride in a voluminous tulle gown standing on a garden staircase in front of a glass building"
-      }
-    },
-    {
-      "src": "/portfolio/fashion/handmadedresses-3.webp",
-      "width": 1600,
-      "height": 2400,
-      "focal": [
-        0.55,
-        0.4
-      ],
-      "alt": {
-        "no": "Modell i hvit kjole med perledetaljer snakker i telefon i en rød telefonkiosk",
-        "en": "Model in a white pearl-detailed dress holding the receiver inside a red phone booth"
-      }
-    },
-    {
-      "src": "/portfolio/fashion/handmadedresses-4.webp",
-      "width": 1600,
-      "height": 2400,
-      "focal": [
-        0.5,
-        0.35
-      ],
-      "alt": {
-        "no": "Modell i lyseblå enskulderkjole i sateng lener seg mot en lys steinvegg",
-        "en": "Model in a light-blue one-shoulder satin dress leaning against a pale stone wall"
       }
     }
   ],

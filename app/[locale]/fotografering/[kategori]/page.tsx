@@ -6,18 +6,20 @@ import { alternatesFor } from "@/lib/site";
 import {
   PHOTO_BASE_PATH,
   PHOTO_CATEGORIES,
+  PHOTO_ENQUIRY,
   PHOTO_UI,
   categoryBySlug,
   categoryHeroSlot,
   categoryPath,
   photoTiles,
-  projectsIn,
+  publicProjectsIn,
 } from "@/lib/photography";
 import SectionLabel from "@/components/SectionLabel";
 import PlaceholderImage from "@/components/PlaceholderImage";
 import PhotoProject from "@/components/PhotoProject";
 import CategoryGrid from "@/components/CategoryGrid";
 import ContactCTA from "@/components/ContactCTA";
+import { enquiryFormFields } from "@/lib/enquiry-prompt";
 
 /*
   Én fotokategori med sine utvalgte prosjekter. Alle seks bygges statisk;
@@ -50,14 +52,14 @@ export default async function PhotoCategoryPage({
   if (!isLocale(locale) || !category) notFound();
   const dict = getDictionary(locale);
   const ui = PHOTO_UI.category;
-  const projects = projectsIn(category.key);
+  const projects = publicProjectsIn(category.key);
   const others = PHOTO_CATEGORIES.filter((c) => c.key !== category.key);
 
   return (
     <>
       {/* Toppen: tekst og leveransepunkter til venstre, bilde til høyre */}
       <section className="mx-auto max-w-6xl px-4 pb-16 pt-10 sm:px-6 sm:pt-14">
-        <nav aria-label="Brødsmuler" className="meta-label text-smoke">
+        <nav aria-label={locale === "no" ? "Brødsmuler" : "Breadcrumbs"} className="meta-label text-smoke">
           <Link href={localePath(locale, PHOTO_BASE_PATH)} className="hover:text-ink hover:underline">
             {ui.breadcrumb[locale]}
           </Link>
@@ -96,7 +98,7 @@ export default async function PhotoCategoryPage({
         </div>
       </section>
 
-      {/* Prosjektene */}
+      {projects.length > 0 && (
       <section className="bg-shell">
         <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
           <SectionLabel number="01">{ui.projects[locale]}</SectionLabel>
@@ -112,6 +114,7 @@ export default async function PhotoCategoryPage({
           </div>
         </div>
       </section>
+      )}
 
       {/* De andre kategoriene */}
       <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
@@ -129,8 +132,9 @@ export default async function PhotoCategoryPage({
       <ContactCTA
         dict={dict}
         locale={locale}
-        heading={ui.cta.heading[locale]}
+        heading={PHOTO_ENQUIRY[category.key].heading[locale]}
         lead={ui.cta.lead[locale]}
+        fields={enquiryFormFields(PHOTO_ENQUIRY[category.key], locale)}
       />
     </>
   );

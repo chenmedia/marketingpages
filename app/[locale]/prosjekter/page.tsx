@@ -8,7 +8,7 @@ import {
   PHOTO_UI,
   categoryPath,
   projectSlot,
-  projectsIn,
+  publicProjectsIn,
 } from "@/lib/photography";
 import SectionLabel from "@/components/SectionLabel";
 import PlaceholderImage from "@/components/PlaceholderImage";
@@ -41,7 +41,7 @@ export default async function ProjectsPage({
   const page = dict.projectsPage;
   const groups = PHOTO_CATEGORIES.map((category) => ({
     category,
-    projects: projectsIn(category.key),
+    projects: publicProjectsIn(category.key),
   })).filter((group) => group.projects.length > 0);
 
   return (

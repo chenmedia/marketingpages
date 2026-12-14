@@ -3,7 +3,15 @@ import { notFound } from "next/navigation";
 import { getDictionary, isLocale, localePath } from "@/lib/i18n";
 import { alternatesFor } from "@/lib/site";
 import { PHOTO_BASE_PATH } from "@/lib/photography";
-import { VIDEO_BASE_PATH, VIDEO_UI, videoTiles } from "@/lib/video";
+import {
+  VIDEO_BASE_PATH,
+  VIDEO_CATEGORIES,
+  VIDEO_ENQUIRY,
+  VIDEO_UI,
+  publicVideoProjectsIn,
+  videoTiles,
+} from "@/lib/video";
+import { enquiryFormFields } from "@/lib/enquiry-prompt";
 import SectionLabel from "@/components/SectionLabel";
 import PlaceholderImage from "@/components/PlaceholderImage";
 import CategoryGrid from "@/components/CategoryGrid";
@@ -36,6 +44,10 @@ export default async function VideoProductionPage({
   const dict = getDictionary(locale);
   const ui = VIDEO_UI.hub;
   const film = dict.filmPage;
+  const tiles = videoTiles(locale).filter((tile) => {
+    const category = VIDEO_CATEGORIES.find((entry) => entry.key === tile.key);
+    return category ? publicVideoProjectsIn(category.key).length > 0 : false;
+  });
 
   return (
     <>
@@ -88,9 +100,39 @@ export default async function VideoProductionPage({
         </div>
       </section>
 
-      {/* Kategoriene */}
+      {/*
+        Tomme kategorier har ingen film og ingen lånte stillbilder.
+        Siden beskriver eventfilm som tilbud til det finnes en offentlig film.
+      */}
       <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-        <CategoryGrid tiles={videoTiles(locale)} locale={locale} seeMore={ui.seeMore[locale]} />
+        {tiles.length > 0 ? (
+          <CategoryGrid tiles={tiles} locale={locale} seeMore={ui.seeMore[locale]} />
+        ) : (
+          <div className="grid gap-12">
+            <article>
+              <h3 className="display text-2xl">{VIDEO_CATEGORIES[0].title[locale]}</h3>
+              <p className="mt-4 max-w-2xl text-base leading-relaxed text-smoke">
+                {VIDEO_CATEGORIES[0].lead[locale]}
+              </p>
+              <ul className="mt-6 max-w-xl space-y-2">
+                {VIDEO_CATEGORIES[0].points[locale].map((point) => (
+                  <li key={point} className="flex gap-3 text-base">
+                    <span aria-hidden className="mt-2.5 inline-block size-1.5 shrink-0 rounded-full bg-ink" />
+                    {point}
+                  </li>
+                ))}
+              </ul>
+            </article>
+            <ul className="grid gap-8 border-t border-ink/10 pt-10 md:grid-cols-2">
+              {VIDEO_CATEGORIES.slice(1).map((category) => (
+                <li key={category.key}>
+                  <h3 className="display text-xl">{category.title[locale]}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-smoke">{category.teaser[locale]}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </section>
 
       {/* Håndverket og formatene, fra den gamle eventfilmsiden */}
@@ -179,8 +221,9 @@ export default async function VideoProductionPage({
       <ContactCTA
         dict={dict}
         locale={locale}
-        heading={VIDEO_UI.category.cta.heading[locale]}
+        heading={VIDEO_ENQUIRY.hub.heading[locale]}
         lead={VIDEO_UI.category.cta.lead[locale]}
+        fields={enquiryFormFields(VIDEO_ENQUIRY.hub, locale)}
       />
     </>
   );

@@ -354,7 +354,7 @@ export async function retryHubspotForward(form: FormData) {
   const { data: enquiry } = await supabase
     .from("enquiries")
     .select(
-      "name, email, message, org, marketing_consent, consent_text, source_path, ip, locale, form_key, referrer, landing_path, utm_source, utm_medium, utm_campaign"
+      "name, email, message, org, marketing_consent, consent_text, source_path, locale, form_key, referrer, landing_path, utm_source, utm_medium, utm_campaign"
     )
     .eq("id", id)
     .maybeSingle();
@@ -370,8 +370,6 @@ export async function retryHubspotForward(form: FormData) {
     org: enquiry.org,
     marketingConsent: enquiry.marketing_consent,
     pageUri: enquiry.source_path,
-    // Null på rader eldre enn 30 dager. Da sendes den bare ikke med.
-    ip: enquiry.ip,
     /*
       Ordlyden slik den sto da vedkommende huket av, ikke dagens tekst. Er
       teksten endret siden, skal HubSpot få det som faktisk ble samtykket i.

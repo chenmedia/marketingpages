@@ -29,7 +29,7 @@ export default function PhotoProject({
   const label = `${project.client}: ${project.project[locale]}`;
 
   return (
-    <article className="min-w-0">
+    <article id={project.id} className="min-w-0 scroll-mt-24">
       <div
         className={`grid items-end gap-6 lg:grid-cols-[1.6fr_1fr] lg:gap-10 ${
           reverse ? "lg:[&>*:first-child]:order-2" : ""

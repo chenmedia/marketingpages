@@ -1,4 +1,4 @@
-import { obfPhoto, photo } from "@/lib/images/defaults";
+import { obfPhoto } from "@/lib/images/defaults";
 import {
   HUB_IMAGES,
   PHOTO_CATEGORIES,
@@ -63,7 +63,7 @@ export type SlotDef = {
 function fromImage(ref: ReturnType<typeof imageRef>) {
   return ref
     ? { fallback: ref.src, fallbackAlt: ref.alt.no, fallbackFocal: ref.focal }
-    : { fallback: photo.lightshow, fallbackAlt: "Bilde fra et oppdrag" };
+    : { fallback: obfPhoto.exhibition, fallbackAlt: "Oslo Business Forum" };
 }
 
 /*
@@ -106,13 +106,13 @@ const PHOTO_SLOTS: SlotDef[] = [
     ...fromImage(imageRef(ref[0], ref[1])),
   })),
   ...PHOTO_CATEGORIES.map((category) => {
-    const first = projectsIn(category.key)[0];
+    const first = projectsIn(category.key).find((project) => project.rightsCleared);
     return {
       slot: categorySlot(category),
       group: "Fotografering, kategorier",
       label: category.title.no,
       ratio: "3:2",
-      ...fromImage(first ? imageRef(first.id, 1) : undefined),
+      ...fromImage(first ? imageRef(first.id, 1) : imageRef("obf", 1)),
     };
   }),
   ...PHOTO_CATEGORIES.map((category) => ({
@@ -142,8 +142,8 @@ export const SLOTS: SlotDef[] = [
     group: "Forsiden, hero",
     label: "Polaroid 1",
     ratio: "4:5",
-    fallback: photo.meetCrowd,
-    fallbackAlt: "Artist strekker hånden ut mot publikum under konsert",
+    fallback: "/portfolio/event/obf-2.webp",
+    fallbackAlt: "Foredragsholder på scenen under Oslo Business Forum",
     hasCaption: true,
   },
   {
@@ -151,10 +151,9 @@ export const SLOTS: SlotDef[] = [
     group: "Forsiden, hero",
     label: "Polaroid 2",
     ratio: "4:3",
-    // Oslo Proptech Summit, Glasshallen sett ovenfra
-    fallback: "/portfolio/event/ops-hero.webp",
-    fallbackAlt: "Fullsatt Glasshallen under Oslo Proptech Summit, sett ovenfra mot scenen",
-    fallbackFocal: [0.5, 0.55],
+    fallback: "/portfolio/event/slottsfjell-1.webp",
+    fallbackAlt: "Publikum og lysshow under en festival",
+    fallbackFocal: [0.5, 0.45],
     hasCaption: true,
   },
   {
@@ -162,8 +161,8 @@ export const SLOTS: SlotDef[] = [
     group: "Forsiden, hero",
     label: "Polaroid 3",
     ratio: "4:5",
-    fallback: photo.redbull,
-    fallbackAlt: "Merkevareaktivering med publikum rundt",
+    fallback: "/portfolio/studio/ellen-aabol-1.webp",
+    fallbackAlt: "Portrett ved et vindu",
     hasCaption: true,
   },
 
@@ -173,23 +172,22 @@ export const SLOTS: SlotDef[] = [
     group: "Forsiden, tjenester",
     label: "Tjenestekort 1, Fotografering",
     ratio: "3:2",
-    // Snap Focus i Vulkan Arena: scene, lys og publikum i ett bilde
-    ...fromImage(imageRef("snap-focus", 1)),
+    fallback: "/portfolio/bil/nio-foma-4.webp",
+    fallbackAlt: "Publikum på trappen under en NIO-partnerkveld",
   },
   {
     slot: "tjeneste-2",
     group: "Forsiden, tjenester",
     label: "Tjenestekort 2, Videoproduksjon",
     ratio: "3:2",
-    // Bak kamera under et intervjuopptak: viser crewet i arbeid
     fallback: "/portfolio/video/intervju-opptak.webp",
-    fallbackAlt: "Videokamera på stativ foran et intervju med tre personer i et opplyst studio",
+    fallbackAlt: "Videokamera på stativ under et intervjuopptak",
     fallbackFocal: [0.55, 0.6],
   },
   {
     slot: "tjeneste-3",
     group: "Forsiden, tjenester",
-    label: "Tjenestekort 3, Digital markedsføring",
+    label: "Tjenestekort 3 (vises ikke, tidligere digital markedsføring)",
     ratio: "3:2",
     // Via Vika, bentoboks ovenfra: matinnhold i reklamestil
     fallback: "/portfolio/hospitality/via-vika-bento.webp",
@@ -202,16 +200,16 @@ export const SLOTS: SlotDef[] = [
     group: "Forsiden, leveranse",
     label: "Hovedbilde",
     ratio: "4:3",
-    fallback: obfPhoto.exhibition,
-    fallbackAlt: "Lyst messeområde med Oslo Business Forum-profilering",
+    fallback: "/portfolio/event/obf-1.webp",
+    fallbackAlt: "Panelsamtale på scenen under Oslo Business Forum",
   },
   {
     slot: "leveranse-some",
     group: "Forsiden, leveranse",
     label: "Utsnitt til sosiale medier",
     ratio: "9:16",
-    fallback: obfPhoto.branding,
-    fallbackAlt: "Navnebånd med Oslo Business Forum-profilering",
+    fallback: "/portfolio/event/snap-focus-3.webp",
+    fallbackAlt: "Foredragsholder på en Snapchat-scene",
   },
   {
     slot: "leveranse-web",
@@ -236,23 +234,31 @@ export const SLOTS: SlotDef[] = [
     group: "Forsiden, arbeidet vårt",
     label: `Prosjektkort ${n}`,
     ratio: "4:3",
-    fallback: [photo.meetCrowd, photo.epicStage, photo.redbull, photo.festivalLife][n - 1],
+    fallback: [
+      "/portfolio/event/slottsfjell-4.webp",
+      "/portfolio/event/slottsfjell-2.webp",
+      "/portfolio/sport/obos-3x3-1.webp",
+      "/portfolio/studio/nkf-studio-3.webp",
+    ][n - 1],
     fallbackAlt: [
-      "Artist møter publikum foran scenen",
-      "Scenen sett bakfra med fullt publikum",
-      "Merkevareaktivering med kø av gjester",
-      "Festivalområdet med folk ved bordene",
+      "Festivalgjest med armene i været",
+      "Artist på en festivalscene",
+      "Kamp i 3x3-basket",
+      "Utøvere i studio",
     ][n - 1],
   })),
 
-  // Forsiden, om oss
+  /*
+    Forsiden, om oss. Ikke bruk karpeworld-karpe-vocalist.jpg her.
+    Det er en artist, ikke Kai. Bildet hører hjemme i KarpeWorld-casen.
+  */
   {
     slot: "om-portrett",
     group: "Forsiden, om oss",
-    label: "Portrett av Kai",
+    label: "Arbeidsbilde til Kai leverer portrett",
     ratio: "4:5",
-    fallback: photo.vocalist,
-    fallbackAlt: "Kai Chen, portrett",
+    fallback: "/portfolio/event/obf-4.webp",
+    fallbackAlt: "Deltakere i samtale på et arrangement",
   },
 
   // Forsiden, publikum: ett bilde per målgruppe, valgt så bildet viser det tittelen sier
@@ -261,29 +267,28 @@ export const SLOTS: SlotDef[] = [
     group: "Forsiden, publikum",
     label: "Målgruppe 1, Konferanser og fagdager",
     ratio: "4:3",
-    ...fromImage(imageRef("obf", 1)),
+    ...fromImage(imageRef("snap-focus", 4)),
   },
   {
     slot: "publikum-2",
     group: "Forsiden, publikum",
-    label: "Målgruppe 2, Firmaevents og fester",
+    label: "Målgruppe 2, Bedriftsarrangementer",
     ratio: "4:3",
-    ...fromImage(imageRef("via-vika", 3)),
+    ...fromImage(imageRef("nio-foma", 3)),
   },
   {
     slot: "publikum-3",
     group: "Forsiden, publikum",
-    label: "Målgruppe 3, Lanseringer og merkevarer",
+    label: "Målgruppe 3, Lanseringer og presse",
     ratio: "4:3",
     ...fromImage(imageRef("nio-foma", 1)),
   },
   {
     slot: "publikum-4",
     group: "Forsiden, publikum",
-    label: "Målgruppe 4, Byråer og organisasjoner",
+    label: "Målgruppe 4, Festivaler og live",
     ratio: "4:3",
-    // Ikke ops-hero: det bildet er allerede polaroid 2 øverst på siden
-    ...fromImage(imageRef("snap-focus", 2)),
+    ...fromImage(imageRef("slottsfjell", 4)),
   },
 
   // Fotostripen
@@ -293,24 +298,24 @@ export const SLOTS: SlotDef[] = [
     label: `Ramme ${n}`,
     ratio: "liggende",
     fallback: [
-      photo.epicStage,
-      photo.ringnesImsdal,
-      photo.vocalist,
-      photo.festivalLife,
-      photo.lightshow,
-      photo.meetCrowd,
-      photo.redbull,
-      photo.crewLogistics,
+      "/portfolio/bil/hongqi-2.webp",
+      "/portfolio/studio/nkf-studio-1.webp",
+      "/portfolio/karpeworld-karpe-vocalist.jpg",
+      "/portfolio/fashion/awan-1.webp",
+      "/portfolio/interior/via-vika-2.webp",
+      "/portfolio/sport/vpt-1.webp",
+      "/portfolio/karpeworld-redbull-shark.jpg",
+      "/portfolio/interior/wineandbarrels-1.webp",
     ][n - 1],
     fallbackAlt: [
-      "Scenen og publikum i skumring",
-      "Merkevareaktivering med produkt i hånd",
-      "Vokalist på scenen",
-      "Festivalområdet",
-      "Lysshow over publikum",
-      "Artist møter publikum",
-      "Aktivering med skumbasseng",
-      "Crew og produksjon i arbeid",
+      "Bil fotografert i et bygatemiljø",
+      "Utøvere fotografert i studio",
+      "Vokalist på scenen under en konsert",
+      "Modeller på en catwalk",
+      "Stemning i en mathall",
+      "Kamp under en padelturnering",
+      "Merkevareaktivering under en konsert",
+      "Vinrom fotografert der det står",
     ][n - 1],
   })),
 
@@ -320,7 +325,7 @@ export const SLOTS: SlotDef[] = [
     group: "Kontaktseksjonen",
     label: "Bakgrunn",
     ratio: "fri",
-    fallback: photo.epicStage,
+    fallback: obfPhoto.exhibition,
     fallbackAlt: "",
     decorative: true,
   },
@@ -329,8 +334,8 @@ export const SLOTS: SlotDef[] = [
     group: "Kontaktseksjonen",
     label: "Portrett",
     ratio: "fri",
-    fallback: photo.meetCrowd,
-    fallbackAlt: "Kai Chen bak kamera under et oppdrag",
+    fallback: obfPhoto.branding,
+    fallbackAlt: "Penner med Oslo Business Forum-profilering",
   },
 
   /*
@@ -342,8 +347,8 @@ export const SLOTS: SlotDef[] = [
     group: "Videoproduksjon, oversikt",
     label: "Toppbilde",
     ratio: "bred",
-    fallback: photo.epicStage,
-    fallbackAlt: "Stillbilde fra eventfilm, scene og publikum",
+    fallback: "/portfolio/event/obf-2.webp",
+    fallbackAlt: "Hovedscenen under Oslo Business Forum",
   },
 
   ...PHOTO_SLOTS,

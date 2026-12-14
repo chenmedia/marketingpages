@@ -1,6 +1,8 @@
 import { localePath, type Locale } from "@/lib/i18n";
 import { imageRef } from "@/lib/photography";
 import type { ProjectImage } from "@/lib/photography-images";
+import type { EnquiryPrompt } from "@/lib/enquiry-prompt";
+import { REPLY_PROMISE } from "@/lib/claims";
 
 /*
   Videoproduksjon: kategoriene og filmene som viser dem frem.
@@ -40,8 +42,12 @@ export interface VideoProject {
   client: string;
   project: Text;
   context: Text;
-  /** Vimeo-lenken. Tom til filmen er lagt inn. */
+  /** Vimeo-lenken. Tom til filmen er lagt inn. Ikke bruk andres lenker. */
   vimeo?: string;
+  /** Kunden har sagt ja til visning. false skjuler filmen. */
+  rightsCleared: boolean;
+  /** Egen plakat fra filmen, ikke et lånt stillbilde fra et annet oppdrag. */
+  ownPoster: boolean;
   /** Lånt standardbilde til plakaten: [prosjekt-id, bildenummer] i fotoutvalget */
   posterFallback: readonly [string, number];
 }
@@ -60,8 +66,8 @@ export const VIDEO_CATEGORIES: VideoCategory[] = [
       en: "An event film should do more than prove the event happened. We capture the energy in the room, interview the right people and cut a film you can use long after the lights go down.",
     },
     points: {
-      no: ["Hovedfilm og korte klipp til SoMe", "Intervjuer og talking heads", "Lisensiert musikk, klarert for kanalene"],
-      en: ["Main film and short cuts for social", "Interviews and talking heads", "Licensed music, cleared for your channels"],
+      no: ["Hovedfilm og korte klipp til SoMe", "Intervjuer og talking heads", "Musikk og rettigheter avtales i tilbudet"],
+      en: ["Main film and short cuts for social", "Interviews and talking heads", "Music and rights are agreed in the quote"],
     },
   },
   {
@@ -112,6 +118,8 @@ export const VIDEO_PROJECTS: VideoProject[] = [
       en: "A film from the event, with the atmosphere, the stage and the people who were there.",
     },
     vimeo: "",
+    rightsCleared: false,
+    ownPoster: false,
     posterFallback: ["obf", 3],
   },
   {
@@ -124,6 +132,8 @@ export const VIDEO_PROJECTS: VideoProject[] = [
       en: "A kick-off film that gathers the energy of the day into one film for the whole organisation.",
     },
     vimeo: "",
+    rightsCleared: false,
+    ownPoster: false,
     posterFallback: ["obf", 2],
   },
   {
@@ -136,6 +146,8 @@ export const VIDEO_PROJECTS: VideoProject[] = [
       en: "A film from the conference, with the talks, the hall and the message at the centre.",
     },
     vimeo: "",
+    rightsCleared: false,
+    ownPoster: false,
     posterFallback: ["snap-focus", 3],
   },
   {
@@ -148,6 +160,8 @@ export const VIDEO_PROJECTS: VideoProject[] = [
       en: "Interview films where people tell the story in their own words.",
     },
     vimeo: "",
+    rightsCleared: false,
+    ownPoster: false,
     posterFallback: ["snap-focus", 4],
   },
   {
@@ -160,6 +174,8 @@ export const VIDEO_PROJECTS: VideoProject[] = [
       en: "A film showcasing the partners in the ODA network.",
     },
     vimeo: "",
+    rightsCleared: false,
+    ownPoster: false,
     posterFallback: ["obf", 4],
   },
   {
@@ -172,6 +188,8 @@ export const VIDEO_PROJECTS: VideoProject[] = [
       en: "A film about the winner, made to be shown at the award ceremony.",
     },
     vimeo: "",
+    rightsCleared: false,
+    ownPoster: false,
     posterFallback: ["snap-focus", 1],
   },
   // Innholdsproduksjon
@@ -185,6 +203,8 @@ export const VIDEO_PROJECTS: VideoProject[] = [
       en: "Content for Bergans' shop-in-shop displays in stores.",
     },
     vimeo: "",
+    rightsCleared: false,
+    ownPoster: false,
     posterFallback: ["awan", 1],
   },
   // Mat og drikke
@@ -198,6 +218,8 @@ export const VIDEO_PROJECTS: VideoProject[] = [
       en: "A promo film for the food hall, with dishes, the bar and people around the tables.",
     },
     vimeo: "",
+    rightsCleared: false,
+    ownPoster: false,
     posterFallback: ["via-vika", 2],
   },
 ];
@@ -216,6 +238,18 @@ export function videoCategoryBySlug(slug: string): VideoCategory | undefined {
 
 export function videoProjectsIn(key: VideoCategoryKey): VideoProject[] {
   return VIDEO_PROJECTS.filter((p) => p.category === key);
+}
+
+/*
+  Offentlig film krever tre ting: klarert rett, egen plakat og en Vimeo-lenke
+  som tilhører Chen Media. Lånte stillbilder og andres lenker holder ikke.
+*/
+export function isPublicFilm(project: VideoProject): boolean {
+  return project.rightsCleared && project.ownPoster && Boolean(project.vimeo?.trim());
+}
+
+export function publicVideoProjectsIn(key: VideoCategoryKey): VideoProject[] {
+  return videoProjectsIn(key).filter(isPublicFilm);
 }
 
 /** Plakaten til en film. */
@@ -267,6 +301,73 @@ export function videoTiles(locale: Locale, categories = VIDEO_CATEGORIES) {
   }));
 }
 
+/*
+  Skjemateksten på hver videoside. Feltet skal følge tjenesten, ikke
+  standardteksten om arrangement fra forsiden.
+*/
+export const VIDEO_ENQUIRY: Record<VideoCategoryKey | "hub", EnquiryPrompt> = {
+  hub: {
+    heading: {
+      no: "Fortell oss om filmen dere trenger",
+      en: "Tell us about the film you need",
+    },
+    message: { no: "Fortell oss om filmen", en: "Tell us about the film" },
+    hint: {
+      no: "(hva filmen skal brukes til er nok)",
+      en: "(what the film is for is enough)",
+    },
+    placeholder: {
+      no: "F.eks. eventfilm eller innhold til sosiale medier",
+      en: "E.g. an event film, or content for social media",
+    },
+  },
+  event: {
+    heading: {
+      no: "Fortell oss om filmen dere trenger",
+      en: "Tell us about the film you need",
+    },
+    message: { no: "Fortell oss om filmen", en: "Tell us about the film" },
+    hint: {
+      no: "(arrangement, lengde og hvor den skal vises er nok)",
+      en: "(the event, the length and where it will be shown are enough)",
+    },
+    placeholder: {
+      no: "F.eks. konferansefilm på ett til to minutter, Oslo, til nettside og SoMe",
+      en: "E.g. a one to two minute conference film, Oslo, for the website and social",
+    },
+  },
+  innhold: {
+    heading: {
+      no: "Fortell oss om prosjektet deres",
+      en: "Tell us about your project",
+    },
+    message: { no: "Fortell oss om prosjektet", en: "Tell us about the project" },
+    hint: {
+      no: "(hva innholdet skal brukes til er nok)",
+      en: "(what the content is for is enough)",
+    },
+    placeholder: {
+      no: "F.eks. innhold til butikkskjermer og Instagram",
+      en: "E.g. content for in-store screens and Instagram",
+    },
+  },
+  mat: {
+    heading: {
+      no: "Fortell oss om prosjektet deres",
+      en: "Tell us about your project",
+    },
+    message: { no: "Fortell oss om prosjektet", en: "Tell us about the project" },
+    hint: {
+      no: "(sted og hva filmen skal brukes til er nok)",
+      en: "(the place and what the film is for is enough)",
+    },
+    placeholder: {
+      no: "F.eks. kort promofilm for en restaurant i Oslo, til SoMe",
+      en: "E.g. a short promo film for a restaurant in Oslo, for social",
+    },
+  },
+};
+
 export const VIDEO_UI = {
   nav: { no: "Videoproduksjon", en: "Video production" },
   navSub: {
@@ -300,8 +401,8 @@ export const VIDEO_UI = {
       en: "Our video production services",
     },
     categoriesBody: {
-      no: "Hver film planlegges etter hvor den skal vises og hva den skal oppnå. Velg kategorien som passer, og se filmer vi har laget.",
-      en: "Every film is planned around where it will be shown and what it needs to achieve. Pick the category that fits and see films we have made.",
+      no: "Eventfilm er tilbudet: konferansefilm, intervjuer og korte klipp. Vi planlegger, filmer og klipper når dere trenger det. Filmene vises her når de er klare.",
+      en: "Event film is the offer: conference films, interviews and short cuts. We plan, film and edit when you need it. Films appear here when they are ready.",
     },
     seeMore: { no: "Se mer", en: "See more" },
     comboLabel: { no: "Foto og video samme dag", en: "Photo and video on the same day" },
@@ -325,8 +426,8 @@ export const VIDEO_UI = {
     cta: {
       heading: { no: "Fortell oss om filmen dere trenger", en: "Tell us about the film you need" },
       lead: {
-        no: "Ta kontakt for en uforpliktende prat. Kai svarer personlig, som regel innen én virkedag, med et konkret forslag.",
-        en: "Get in touch for a no-obligation chat. Kai replies personally, usually within one working day, with a concrete proposal.",
+        no: `Ta kontakt for en uforpliktende prat. ${REPLY_PROMISE.no}, med et konkret forslag.`,
+        en: `Get in touch for a no-obligation chat. ${REPLY_PROMISE.en}, with a concrete proposal.`,
       },
     },
   },
