@@ -1,28 +1,26 @@
 import type { Locale } from "./i18n";
 
 /*
-  UTKAST — personvernerklæring. Må gjennomgås av Kai før lansering.
+  UTKAST — personvernerklæring. Ikke juridisk rådgivning, og ikke endelig
+  før det som fortsatt står åpent under er avklart.
 
-  Dette er en generell GDPR-tekst for et lite fotofirma i Oslo, ikke
-  juridisk rådgivning og ikke en ferdig erklæring. Ikke behandle den som
-  endelig uten gjennomgang.
+  Bekreftet av Kai:
+    - Behandlingsansvarlig: Chen Media AS, org.nr. 830 162 232
+      (kilde: Proff/Brønnøysundregistrene). Ingen postadresse.
+    - Kontakt: kai@chenmedia.no
+    - Databehandlere, navngitt i «Hvem som får tilgang»:
+        Vercel (drift av nettstedet)
+        Supabase (lagring av henvendelser)
+        HubSpot (kundeoppfølging)
+        Slack (internt varsel om nye henvendelser)
 
-  TODO(kai): Bekreft før 29. desember 2026:
-    - Behandlingsansvarlig (Chen Media / Chen Media AS) og om org.nr. skal med.
-      Postadresse er bevisst utelatt. Den er ikke avklart.
-    - Kontakt: kai@chenmedia.no, som allerede står på nettstedet.
+  TODO(kai): Fortsatt åpent. PRIVACY_POLICY_IS_DRAFT blir stående til dette
+  er avklart:
     - Lagringstid for selve henvendelsen. Teksten lover ingen konkret frist,
       bare at den slettes når den ikke lenger trengs. IP slettes etter 30
       dager, jf. submit_enquiry i app/[locale]/actions.ts.
-    - Databehandlere som faktisk er i bruk i produksjon:
-        Supabase (lagring av henvendelser)
-        Vercel (drift av nettstedet)
-        HubSpot, bare hvis HUBSPOT_PORTAL_ID og HUBSPOT_FORM_GUID er satt
-        Slack, bare hvis SLACK_WEBHOOK_URL er satt
-      Den offentlige teksten navngir dem ikke, så Kai kan skrive dem inn her
-      når det er avklart.
+    - Markedsføringssamtykket, og om avkrysningen i det hele tatt skal være på.
     - At det ikke finnes analyse- eller annonseverktøy utover det som står her.
-    - Markedsføringssamtykket, og om det i det hele tatt skal være på.
 
   PRIVACY_POLICY_IS_DRAFT brukes som data-attributt på siden, så utkastet
   kan finnes i koden og i DOM uten et synlig «utkast»-banner for besøkende.
@@ -54,7 +52,7 @@ export const privacyCopy: Record<Locale, PrivacyCopy> = {
       {
         heading: "Hvem som er ansvarlig",
         paragraphs: [
-          "Chen Media AS («Chen Media») er behandlingsansvarlig for personopplysningene som samles inn via dette nettstedet. Vi er et fotofirma basert i Oslo, og vi jobber med foto og film.",
+          "Chen Media AS, org.nr. 830 162 232, er behandlingsansvarlig for personopplysningene som samles inn via dette nettstedet. Vi er et fotofirma basert i Oslo, og vi jobber med foto og film.",
         ],
       },
       {
@@ -82,7 +80,8 @@ export const privacyCopy: Record<Locale, PrivacyCopy> = {
       {
         heading: "Hvem som får tilgang",
         paragraphs: [
-          "Opplysningene brukes av Chen Media for å svare deg. Leverandører som drifter nettstedet og henvendelsessystemet kan behandle opplysningene på våre vegne, og bare til det formålet.",
+          "Opplysningene brukes av Chen Media for å svare deg. Disse leverandørene behandler dem på våre vegne: Vercel drifter nettstedet, Supabase lagrer henvendelsene, HubSpot brukes til kundeoppfølging av henvendelser, og Slack varsler oss internt når en ny henvendelse kommer inn.",
+          "Noen av disse leverandørene kan behandle opplysninger utenfor EU/EØS. Overføringen bygger da på EUs standardkontraktsklausuler eller et annet lovlig grunnlag for overføring.",
           "Vi selger ikke opplysningene. Vi bruker dem ikke til markedsføring med mindre du selv har bedt om å høre fra oss.",
         ],
       },
@@ -115,7 +114,7 @@ export const privacyCopy: Record<Locale, PrivacyCopy> = {
       {
         heading: "Who is responsible",
         paragraphs: [
-          "Chen Media AS (“Chen Media”) is the controller for personal data collected through this website. We are an Oslo-based photo and film company.",
+          "Chen Media AS, organisation number 830 162 232, is the controller for personal data collected through this website. We are an Oslo-based photo and film company.",
         ],
       },
       {
@@ -143,7 +142,8 @@ export const privacyCopy: Record<Locale, PrivacyCopy> = {
       {
         heading: "Who can see it",
         paragraphs: [
-          "Chen Media uses the details to reply to you. Suppliers that host the website and the enquiry system may process the details on our behalf, and only for that purpose.",
+          "Chen Media uses the details to reply to you. These suppliers process them on our behalf: Vercel hosts the website, Supabase stores the enquiries, HubSpot is used for customer relationship management and follow-up of enquiries, and Slack sends an internal notification when a new enquiry comes in.",
+          "Some of these suppliers may process data outside the EU/EEA. In that case, transfers are based on the EU standard contractual clauses or another lawful transfer basis.",
           "We do not sell the details. We do not use them for marketing unless you have asked to hear from us.",
         ],
       },
