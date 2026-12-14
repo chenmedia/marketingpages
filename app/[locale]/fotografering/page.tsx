@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getDictionary, isLocale, localePath } from "@/lib/i18n";
 import { alternatesFor } from "@/lib/site";
-import { PHOTO_BASE_PATH, PHOTO_UI, photoTiles } from "@/lib/photography";
+import { PHOTO_BASE_PATH, PHOTO_ENQUIRY, PHOTO_UI, photoTiles } from "@/lib/photography";
+import { enquiryFormFields } from "@/lib/enquiry-prompt";
 import { VIDEO_BASE_PATH } from "@/lib/video";
 import SectionLabel from "@/components/SectionLabel";
 import PlaceholderImage from "@/components/PlaceholderImage";
@@ -140,8 +141,9 @@ export default async function PhotographyPage({
       <ContactCTA
         dict={dict}
         locale={locale}
-        heading={PHOTO_UI.category.cta.heading[locale]}
+        heading={PHOTO_ENQUIRY.hub.heading[locale]}
         lead={PHOTO_UI.category.cta.lead[locale]}
+        fields={enquiryFormFields(PHOTO_ENQUIRY.hub, locale)}
       />
     </>
   );

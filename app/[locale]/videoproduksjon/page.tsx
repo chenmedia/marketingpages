@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 import { getDictionary, isLocale, localePath } from "@/lib/i18n";
 import { alternatesFor } from "@/lib/site";
 import { PHOTO_BASE_PATH } from "@/lib/photography";
-import { VIDEO_BASE_PATH, VIDEO_UI, videoTiles } from "@/lib/video";
+import { VIDEO_BASE_PATH, VIDEO_ENQUIRY, VIDEO_UI, videoTiles } from "@/lib/video";
+import { enquiryFormFields } from "@/lib/enquiry-prompt";
 import SectionLabel from "@/components/SectionLabel";
 import PlaceholderImage from "@/components/PlaceholderImage";
 import CategoryGrid from "@/components/CategoryGrid";
@@ -179,8 +180,9 @@ export default async function VideoProductionPage({
       <ContactCTA
         dict={dict}
         locale={locale}
-        heading={VIDEO_UI.category.cta.heading[locale]}
+        heading={VIDEO_ENQUIRY.hub.heading[locale]}
         lead={VIDEO_UI.category.cta.lead[locale]}
+        fields={enquiryFormFields(VIDEO_ENQUIRY.hub, locale)}
       />
     </>
   );

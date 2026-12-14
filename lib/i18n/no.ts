@@ -1,4 +1,5 @@
 import type { Dictionary } from "./types";
+import { REPLY_PROMISE, YEARS_OF_EXPERIENCE } from "@/lib/claims";
 
 export const no: Dictionary = {
   meta: {
@@ -51,7 +52,7 @@ export const no: Dictionary = {
     ctaPrimary: "Be om et uforpliktende tilbud",
     ctaSecondary: "Se arbeidet",
     clientsLabel: "Én fotograf, én videograf eller et helt medieteam, etter behov.",
-    polaroidBadge: "10+ års erfaring",
+    polaroidBadge: `${YEARS_OF_EXPERIENCE} års erfaring`,
   },
   clients: {
     label: "Noen av kundene vi har jobbet for",
@@ -59,7 +60,7 @@ export const no: Dictionary = {
   services: {
     label: "Hva vi gjør",
     heading: "Tjenestene våre",
-    lead: "Foto, video og digital markedsføring. Innhold som får merkevaren din sett, og kanalene som når ut med det.",
+    lead: "Foto og video. Innhold som får merkevaren din sett, klart til bruk i kanalene dere faktisk publiserer i.",
     cards: [
       {
         title: "Fotografering",
@@ -89,18 +90,6 @@ export const no: Dictionary = {
         ],
         linkLabel: "Mer om videoproduksjon",
         slug: "videoproduksjon",
-      },
-      {
-        title: "Digital markedsføring",
-        body: "Innhold og kanaler som jobber sammen, fra nettside og nyhetsbrev til CRM og strategi.",
-        points: [
-          "Sosiale medier og innholdsstrategi",
-          "Nettside",
-          "Nyhetsbrev og CRM",
-          "Strategi og rådgivning",
-        ],
-        linkLabel: "Ta en prat",
-        slug: "#kontakt",
       },
     ],
   },
@@ -150,7 +139,7 @@ export const no: Dictionary = {
         when: "Når du tar kontakt",
         title: "Forespørsel",
         body: "Gi oss dato, sted og tidspunkt. Så sier vi hva vi ville gjort med det, og hva det koster.",
-        promise: "Kai svarer personlig innen én virkedag",
+        promise: REPLY_PROMISE.no,
       },
       {
         number: "02",
@@ -187,7 +176,7 @@ export const no: Dictionary = {
     ],
     quote: "Når det er som travlest, er jeg allerede på plass. Når alle venter på høydepunktet, har jeg det allerede.",
     facts: [
-      { value: "10+ år", caption: "Erfaring bak kameraet" },
+      { value: `${YEARS_OF_EXPERIENCE} år`, caption: "Erfaring bak kameraet" },
       { value: "Ett team", caption: "Foto og film under ett tak" },
       { value: "Oslo", caption: "Base i Oslo, oppdrag i Norge, Europa og resten av verden" },
     ],
@@ -245,7 +234,7 @@ export const no: Dictionary = {
       message: "Fortell oss om arrangementet",
       messageHint: "(dato, sted og tidspunkt er nok)",
       messagePh: "F.eks. årskonferanse 12. mars 2027, Oslo kongressenter, kl. 09 til 17",
-      points: ["Uforpliktende", "Svar innen én virkedag", "Foto og film samlet"],
+      points: ["Uforpliktende", REPLY_PROMISE.no, "Foto og film samlet"],
       submit: "Be om et uforpliktende tilbud",
       sending: "Sender …",
       consent:
@@ -253,8 +242,7 @@ export const no: Dictionary = {
       privacy:
         "Når du sender inn, lagrer vi opplysningene dine for å kunne svare på henvendelsen.",
       successTitle: "Takk, vi har fått henvendelsen din.",
-      successBody:
-        "Kai ser på den og svarer deg som regel innen én virkedag. Haster det, ring gjerne.",
+      successBody: `Kai ser på den. ${REPLY_PROMISE.no}. Haster det, send en e-post.`,
       errors: {
         invalid: "Sjekk at navn, e-post og melding er fylt ut riktig.",
         rate: "Du har sendt inn flere henvendelser nå nettopp. Prøv igjen om noen minutter.",
@@ -263,14 +251,14 @@ export const no: Dictionary = {
       },
     },
     direct: "Eller send e-post direkte:",
-    reply: "Kai svarer personlig, som regel innen én virkedag.",
+    reply: `Kai svarer personlig. ${REPLY_PROMISE.no}.`,
     emailLabel: "E-post",
   },
   sticky: {
     available: "Ledig for arrangementet ditt",
     cta: "Be om tilbud",
     openNow: "Vi er på kontoret nå",
-    closedNow: "Utenfor kontortid, vi svarer neste virkedag",
+    closedNow: "Utenfor kontortid",
   },
   footer: {
     tagline: "Eventfoto og film for bedrifter",

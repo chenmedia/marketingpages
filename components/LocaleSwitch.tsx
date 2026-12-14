@@ -9,6 +9,7 @@ import {
   publicPath,
   type Locale,
 } from "@/lib/i18n";
+import { privacyPath } from "@/lib/site";
 
 /*
   Bytter språk og bevarer siden man står på (/fotografering ↔ /en/fotografering).
@@ -32,6 +33,12 @@ function rememberLocale(next: Locale) {
   document.cookie = `${LOCALE_COOKIE}=${next}; path=/; max-age=31536000; samesite=lax${secure}`;
 }
 
+function hrefFor(next: Locale, rest: string) {
+  // Personvern har ulik sti per språk. localePath ville pekt på /en/personvern.
+  if (rest === "/personvern" || rest === "/privacy") return privacyPath(next);
+  return localePath(next, rest);
+}
+
 export default function LocaleSwitch({ locale }: { locale: Locale }) {
   const rest = publicPath(usePathname() ?? "/");
 
@@ -40,7 +47,7 @@ export default function LocaleSwitch({ locale }: { locale: Locale }) {
       {locales.map((l) => (
         <Link
           key={l}
-          href={localePath(l, rest)}
+          href={hrefFor(l, rest)}
           onClick={() => rememberLocale(l)}
           aria-current={l === locale ? "true" : undefined}
           className={`rounded-full px-2.5 py-1 transition-colors ${

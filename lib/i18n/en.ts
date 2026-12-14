@@ -1,4 +1,5 @@
 import type { Dictionary } from "./types";
+import { REPLY_PROMISE, YEARS_OF_EXPERIENCE } from "@/lib/claims";
 
 export const en: Dictionary = {
   meta: {
@@ -51,7 +52,7 @@ export const en: Dictionary = {
     ctaPrimary: "Request a no obligation quote",
     ctaSecondary: "See the work",
     clientsLabel: "One photographer, one videographer or a full media team, as needed.",
-    polaroidBadge: "10+ years of experience",
+    polaroidBadge: `${YEARS_OF_EXPERIENCE} years of experience`,
   },
   clients: {
     label: "Some of the clients we have worked for",
@@ -59,7 +60,7 @@ export const en: Dictionary = {
   services: {
     label: "What we do",
     heading: "Our services",
-    lead: "Photography, video and digital marketing. Content that gets your brand seen, and the channels that carry it.",
+    lead: "Photography and video. Content that gets your brand seen, ready for the channels you actually publish in.",
     cards: [
       {
         title: "Photography",
@@ -89,18 +90,6 @@ export const en: Dictionary = {
         ],
         linkLabel: "More about video production",
         slug: "videoproduksjon",
-      },
-      {
-        title: "Digital marketing",
-        body: "Content and channels that work together, from websites and newsletters to CRM and strategy.",
-        points: [
-          "Social media and content strategy",
-          "Websites",
-          "Newsletters and CRM",
-          "Strategy and consulting",
-        ],
-        linkLabel: "Let's talk",
-        slug: "#kontakt",
       },
     ],
   },
@@ -150,7 +139,7 @@ export const en: Dictionary = {
         when: "When you get in touch",
         title: "Request",
         body: "Give us the date, venue and times. Then we'll tell you what we would do with it, and what it costs.",
-        promise: "Kai replies personally within one business day",
+        promise: REPLY_PROMISE.en,
       },
       {
         number: "02",
@@ -187,7 +176,7 @@ export const en: Dictionary = {
     ],
     quote: "When the event is at its busiest, I'm already in place. When everyone is waiting for the highlight, I already have it.",
     facts: [
-      { value: "10+ yrs", caption: "Experience behind the camera" },
+      { value: `${YEARS_OF_EXPERIENCE} yrs`, caption: "Experience behind the camera" },
       { value: "One team", caption: "Photo and film under one roof" },
       { value: "Oslo", caption: "Based in Oslo, working across Norway, Europe and beyond" },
     ],
@@ -245,7 +234,7 @@ export const en: Dictionary = {
       message: "Tell us about your event",
       messageHint: "(date, venue and times are enough)",
       messagePh: "E.g. annual conference on 12 March 2027, Oslo, 9am to 5pm",
-      points: ["No obligation", "Reply within one business day", "Photo and film together"],
+      points: ["No obligation", REPLY_PROMISE.en, "Photo and film together"],
       submit: "Request a no obligation quote",
       sending: "Sending …",
       consent:
@@ -253,8 +242,7 @@ export const en: Dictionary = {
       privacy:
         "When you submit, we store your details so we can reply to your enquiry.",
       successTitle: "Thanks, we have your enquiry.",
-      successBody:
-        "Kai will look at it and usually replies within one business day. If it is urgent, feel free to call.",
+      successBody: `Kai will look at it. ${REPLY_PROMISE.en}. If it is urgent, send an email.`,
       errors: {
         invalid: "Please check that your name, email and message are filled in correctly.",
         rate: "You have sent several enquiries just now. Please try again in a few minutes.",
@@ -263,14 +251,14 @@ export const en: Dictionary = {
       },
     },
     direct: "Or email directly:",
-    reply: "Kai replies personally, usually within one business day.",
+    reply: `Kai replies personally. ${REPLY_PROMISE.en}.`,
     emailLabel: "Email",
   },
   sticky: {
     available: "Available for your event",
     cta: "Request a quote",
     openNow: "We are in the office right now",
-    closedNow: "Outside office hours, we reply the next working day",
+    closedNow: "Outside office hours",
   },
   footer: {
     tagline: "Event photography and film for businesses",

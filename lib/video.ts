@@ -1,6 +1,8 @@
 import { localePath, type Locale } from "@/lib/i18n";
 import { imageRef } from "@/lib/photography";
 import type { ProjectImage } from "@/lib/photography-images";
+import type { EnquiryPrompt } from "@/lib/enquiry-prompt";
+import { REPLY_PROMISE } from "@/lib/claims";
 
 /*
   Videoproduksjon: kategoriene og filmene som viser dem frem.
@@ -267,6 +269,73 @@ export function videoTiles(locale: Locale, categories = VIDEO_CATEGORIES) {
   }));
 }
 
+/*
+  Skjemateksten på hver videoside. Feltet skal følge tjenesten, ikke
+  standardteksten om arrangement fra forsiden.
+*/
+export const VIDEO_ENQUIRY: Record<VideoCategoryKey | "hub", EnquiryPrompt> = {
+  hub: {
+    heading: {
+      no: "Fortell oss om filmen dere trenger",
+      en: "Tell us about the film you need",
+    },
+    message: { no: "Fortell oss om filmen", en: "Tell us about the film" },
+    hint: {
+      no: "(hva filmen skal brukes til er nok)",
+      en: "(what the film is for is enough)",
+    },
+    placeholder: {
+      no: "F.eks. eventfilm eller innhold til sosiale medier",
+      en: "E.g. an event film, or content for social media",
+    },
+  },
+  event: {
+    heading: {
+      no: "Fortell oss om filmen dere trenger",
+      en: "Tell us about the film you need",
+    },
+    message: { no: "Fortell oss om filmen", en: "Tell us about the film" },
+    hint: {
+      no: "(arrangement, lengde og hvor den skal vises er nok)",
+      en: "(the event, the length and where it will be shown are enough)",
+    },
+    placeholder: {
+      no: "F.eks. konferansefilm på ett til to minutter, Oslo, til nettside og SoMe",
+      en: "E.g. a one to two minute conference film, Oslo, for the website and social",
+    },
+  },
+  innhold: {
+    heading: {
+      no: "Fortell oss om prosjektet deres",
+      en: "Tell us about your project",
+    },
+    message: { no: "Fortell oss om prosjektet", en: "Tell us about the project" },
+    hint: {
+      no: "(hva innholdet skal brukes til er nok)",
+      en: "(what the content is for is enough)",
+    },
+    placeholder: {
+      no: "F.eks. innhold til butikkskjermer og Instagram",
+      en: "E.g. content for in-store screens and Instagram",
+    },
+  },
+  mat: {
+    heading: {
+      no: "Fortell oss om prosjektet deres",
+      en: "Tell us about your project",
+    },
+    message: { no: "Fortell oss om prosjektet", en: "Tell us about the project" },
+    hint: {
+      no: "(sted og hva filmen skal brukes til er nok)",
+      en: "(the place and what the film is for is enough)",
+    },
+    placeholder: {
+      no: "F.eks. kort promofilm for en restaurant i Oslo, til SoMe",
+      en: "E.g. a short promo film for a restaurant in Oslo, for social",
+    },
+  },
+};
+
 export const VIDEO_UI = {
   nav: { no: "Videoproduksjon", en: "Video production" },
   navSub: {
@@ -325,8 +394,8 @@ export const VIDEO_UI = {
     cta: {
       heading: { no: "Fortell oss om filmen dere trenger", en: "Tell us about the film you need" },
       lead: {
-        no: "Ta kontakt for en uforpliktende prat. Kai svarer personlig, som regel innen én virkedag, med et konkret forslag.",
-        en: "Get in touch for a no-obligation chat. Kai replies personally, usually within one working day, with a concrete proposal.",
+        no: `Ta kontakt for en uforpliktende prat. ${REPLY_PROMISE.no}, med et konkret forslag.`,
+        en: `Get in touch for a no-obligation chat. ${REPLY_PROMISE.en}, with a concrete proposal.`,
       },
     },
   },

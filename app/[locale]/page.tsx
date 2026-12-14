@@ -162,7 +162,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
       <PhotoTicker alt={dict.ticker.alt} locale={locale} />
 
-      {/* Tjenester: foto, video og digital markedsføring */}
+      {/* Tjenester: foto og video. Digital markedsføring er ikke i salg ennå. */}
       <section className="mx-auto max-w-6xl px-4 pb-24 pt-20 sm:px-6">
         {/* Overskrift venstre, ingress høyre: samme venstrekant som resten av siden */}
         <div className="grid gap-x-12 gap-y-4 md:grid-cols-[1fr_1fr] md:items-end">
@@ -179,11 +179,11 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
         {/*
           Mobil: kortene under hverandre. Nettbrett: bilde til venstre, tekst til
-          høyre. Desktop: tre kolonner som deler rader med grid-rows-subgrid, så
-          tekst, liste og lenke havner på samme høyde i alle tre. Radavstanden
-          er 0 på lg, ellers ville den arves inn i hvert kort.
+          høyre. Desktop: to kolonner som deler rader med grid-rows-subgrid, så
+          tekst, liste og lenke havner på samme høyde. Radavstanden er 0 på lg,
+          ellers ville den arves inn i hvert kort.
         */}
-        <div className="mt-12 grid gap-6 lg:grid-cols-3 lg:gap-y-0">
+        <div className="mt-12 grid gap-6 lg:grid-cols-2 lg:gap-y-0">
           {dict.services.cards.map((card, i) => (
             <article
               key={card.slug}

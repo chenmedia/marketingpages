@@ -1,5 +1,7 @@
 import { localePath, type Locale } from "@/lib/i18n";
 import { PROJECT_IMAGES, type ProjectImage } from "@/lib/photography-images";
+import type { EnquiryPrompt } from "@/lib/enquiry-prompt";
+import { REPLY_PROMISE } from "@/lib/claims";
 
 /*
   Fotograferingstjenestene og prosjektene som viser dem frem.
@@ -403,6 +405,115 @@ export function photoTiles(locale: Locale, categories = PHOTO_CATEGORIES) {
   }));
 }
 
+/*
+  Skjemateksten på hver fotoside. Forsiden beholder «arrangementet», fordi
+  den siden handler om event. Her skal feltet følge tjenesten.
+*/
+export const PHOTO_ENQUIRY: Record<CategoryKey | "hub", EnquiryPrompt> = {
+  hub: {
+    heading: {
+      no: "Fortell oss om prosjektet deres",
+      en: "Tell us about your project",
+    },
+    message: { no: "Fortell oss om prosjektet", en: "Tell us about the project" },
+    hint: {
+      no: "(hva dere trenger bilder til er nok)",
+      en: "(what you need the images for is enough)",
+    },
+    placeholder: {
+      no: "F.eks. kampanjebilder eller bilder fra et arrangement i Oslo",
+      en: "E.g. campaign images, or photos from an event in Oslo",
+    },
+  },
+  studio: {
+    heading: {
+      no: "Fortell oss om prosjektet deres",
+      en: "Tell us about your project",
+    },
+    message: { no: "Fortell oss om prosjektet", en: "Tell us about the project" },
+    hint: {
+      no: "(hva bildene skal brukes til er nok)",
+      en: "(what the images are for is enough)",
+    },
+    placeholder: {
+      no: "F.eks. portrettserie til nettside og presse, en halv dag i Oslo",
+      en: "E.g. a portrait series for the website and press, half a day in Oslo",
+    },
+  },
+  event: {
+    heading: {
+      no: "Fortell oss om arrangementet",
+      en: "Tell us about the event",
+    },
+    message: { no: "Fortell oss om arrangementet", en: "Tell us about the event" },
+    hint: {
+      no: "(dato, sted og tidspunkt er nok)",
+      en: "(date, venue and times are enough)",
+    },
+    placeholder: {
+      no: "F.eks. årskonferanse 12. mars 2027, Oslo, kl. 09 til 17",
+      en: "E.g. annual conference on 12 March 2027, Oslo, 9am to 5pm",
+    },
+  },
+  fashion: {
+    heading: {
+      no: "Fortell oss om prosjektet deres",
+      en: "Tell us about your project",
+    },
+    message: { no: "Fortell oss om prosjektet", en: "Tell us about the project" },
+    hint: {
+      no: "(kolleksjon, format og tidsrom er nok)",
+      en: "(collection, format and timing are enough)",
+    },
+    placeholder: {
+      no: "F.eks. lookbook for vårkolleksjonen, studio i Oslo",
+      en: "E.g. a lookbook for the spring collection, studio in Oslo",
+    },
+  },
+  interior: {
+    heading: {
+      no: "Fortell oss om prosjektet deres",
+      en: "Tell us about your project",
+    },
+    message: { no: "Fortell oss om prosjektet", en: "Tell us about the project" },
+    hint: {
+      no: "(sted og hva bildene skal brukes til er nok)",
+      en: "(the place and what the images are for is enough)",
+    },
+    placeholder: {
+      no: "F.eks. interiørbilder av et hotell i Oslo, til nettside og prospekt",
+      en: "E.g. interior photos of a hotel in Oslo, for the website and a brochure",
+    },
+  },
+  bil: {
+    heading: {
+      no: "Fortell oss om prosjektet deres",
+      en: "Tell us about your project",
+    },
+    message: { no: "Fortell oss om prosjektet", en: "Tell us about the project" },
+    hint: {
+      no: "(modell, sted og hva bildene skal brukes til er nok)",
+      en: "(model, location and what the images are for is enough)",
+    },
+    placeholder: {
+      no: "F.eks. lanseringsbilder av en ny modell i Oslo, til SoMe og annonser",
+      en: "E.g. launch photos of a new model in Oslo, for social and ads",
+    },
+  },
+  sport: {
+    heading: {
+      no: "Fortell oss om prosjektet deres",
+      en: "Tell us about your project",
+    },
+    message: { no: "Fortell oss om prosjektet", en: "Tell us about the project" },
+    hint: { no: "(idrett, sted og dato er nok)", en: "(the sport, place and date are enough)" },
+    placeholder: {
+      no: "F.eks. bilder fra en turnering i Oslo, 12. mars",
+      en: "E.g. photos from a tournament in Oslo on 12 March",
+    },
+  },
+};
+
 /** Overskrifter og knapper som går igjen på fotosidene. */
 export const PHOTO_UI = {
   nav: { no: "Fotografering", en: "Photography" },
@@ -464,8 +575,8 @@ export const PHOTO_UI = {
         en: "Tell us about your project",
       },
       lead: {
-        no: "Ta kontakt for en uforpliktende prat. Kai svarer personlig, som regel innen én virkedag, med et konkret forslag.",
-        en: "Get in touch for a no-obligation chat. Kai replies personally, usually within one working day, with a concrete proposal.",
+        no: `Ta kontakt for en uforpliktende prat. ${REPLY_PROMISE.no}, med et konkret forslag.`,
+        en: `Get in touch for a no-obligation chat. ${REPLY_PROMISE.en}, with a concrete proposal.`,
       },
     },
   },

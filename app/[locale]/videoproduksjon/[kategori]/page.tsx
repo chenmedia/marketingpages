@@ -6,6 +6,7 @@ import { alternatesFor } from "@/lib/site";
 import {
   VIDEO_BASE_PATH,
   VIDEO_CATEGORIES,
+  VIDEO_ENQUIRY,
   VIDEO_UI,
   parseVimeo,
   videoCategoryBySlug,
@@ -19,6 +20,7 @@ import PlaceholderImage from "@/components/PlaceholderImage";
 import VideoEmbed from "@/components/VideoEmbed";
 import CategoryGrid from "@/components/CategoryGrid";
 import ContactCTA from "@/components/ContactCTA";
+import { enquiryFormFields } from "@/lib/enquiry-prompt";
 
 /*
   Én videokategori med filmene sine. Alle bygges statisk; en ukjent
@@ -142,8 +144,9 @@ export default async function VideoCategoryPage({
       <ContactCTA
         dict={dict}
         locale={locale}
-        heading={ui.cta.heading[locale]}
+        heading={VIDEO_ENQUIRY[category.key].heading[locale]}
         lead={ui.cta.lead[locale]}
+        fields={enquiryFormFields(VIDEO_ENQUIRY[category.key], locale)}
       />
     </>
   );

@@ -1,0 +1,59 @@
+import type { MetadataRoute } from "next";
+import { locales, localePath, type Locale } from "@/lib/i18n";
+import { privacyPath, siteUrl } from "@/lib/site";
+import {
+  PHOTO_BASE_PATH,
+  PHOTO_CATEGORIES,
+  categoryPath,
+} from "@/lib/photography";
+import {
+  VIDEO_BASE_PATH,
+  VIDEO_CATEGORIES,
+  videoCategoryPath,
+} from "@/lib/video";
+
+const hreflang: Record<Locale, string> = { no: "nb", en: "en" };
+
+function absolute(path: string): string {
+  return new URL(path, siteUrl).href;
+}
+
+/** Ett innslag per språk, med hreflang til begge og x-default til norsk. */
+function localized(paths: Record<Locale, string>): MetadataRoute.Sitemap {
+  const languages: Record<string, string> = {};
+  for (const locale of locales) languages[hreflang[locale]] = absolute(paths[locale]);
+  languages["x-default"] = absolute(paths.no);
+
+  return locales.map((locale) => ({
+    url: absolute(paths[locale]),
+    alternates: { languages },
+  }));
+}
+
+function neutral(path: string): MetadataRoute.Sitemap {
+  return localized({
+    no: localePath("no", path),
+    en: localePath("en", path),
+  });
+}
+
+/*
+  Alle ekte offentlige sider. Admin, innlogging og omdirigeringer er utelatt.
+  Digital markedsføring har ingen egen side.
+*/
+export default function sitemap(): MetadataRoute.Sitemap {
+  const paths = [
+    "/",
+    PHOTO_BASE_PATH,
+    ...PHOTO_CATEGORIES.map((category) => categoryPath(category)),
+    VIDEO_BASE_PATH,
+    ...VIDEO_CATEGORIES.map((category) => videoCategoryPath(category)),
+    "/prosjekter",
+    "/nyheter",
+  ];
+
+  return [
+    ...paths.flatMap((path) => neutral(path)),
+    ...localized({ no: privacyPath("no"), en: privacyPath("en") }),
+  ];
+}

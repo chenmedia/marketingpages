@@ -6,6 +6,7 @@ import { alternatesFor } from "@/lib/site";
 import {
   PHOTO_BASE_PATH,
   PHOTO_CATEGORIES,
+  PHOTO_ENQUIRY,
   PHOTO_UI,
   categoryBySlug,
   categoryHeroSlot,
@@ -18,6 +19,7 @@ import PlaceholderImage from "@/components/PlaceholderImage";
 import PhotoProject from "@/components/PhotoProject";
 import CategoryGrid from "@/components/CategoryGrid";
 import ContactCTA from "@/components/ContactCTA";
+import { enquiryFormFields } from "@/lib/enquiry-prompt";
 
 /*
   Én fotokategori med sine utvalgte prosjekter. Alle seks bygges statisk;
@@ -129,8 +131,9 @@ export default async function PhotoCategoryPage({
       <ContactCTA
         dict={dict}
         locale={locale}
-        heading={ui.cta.heading[locale]}
+        heading={PHOTO_ENQUIRY[category.key].heading[locale]}
         lead={ui.cta.lead[locale]}
+        fields={enquiryFormFields(PHOTO_ENQUIRY[category.key], locale)}
       />
     </>
   );

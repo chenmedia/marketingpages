@@ -189,7 +189,7 @@ export const SLOTS: SlotDef[] = [
   {
     slot: "tjeneste-3",
     group: "Forsiden, tjenester",
-    label: "Tjenestekort 3, Digital markedsføring",
+    label: "Tjenestekort 3 (vises ikke, tidligere digital markedsføring)",
     ratio: "3:2",
     // Via Vika, bentoboks ovenfra: matinnhold i reklamestil
     fallback: "/portfolio/hospitality/via-vika-bento.webp",

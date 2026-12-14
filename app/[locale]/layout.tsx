@@ -3,7 +3,8 @@ import { Plus_Jakarta_Sans } from "next/font/google";
 import { notFound } from "next/navigation";
 import "../globals.css";
 import { getDictionary, isLocale, locales } from "@/lib/i18n";
-import { siteUrl, socialLinks } from "@/lib/site";
+import { contactEmail, defaultOgImage, siteUrl, socialLinks } from "@/lib/site";
+import { getAgenda } from "@/lib/agenda/queries";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import StickyBar from "@/components/StickyBar";
@@ -24,6 +25,12 @@ export async function generateMetadata({
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const dict = getDictionary(locale);
+  const ogImage = {
+    url: defaultOgImage.path,
+    width: defaultOgImage.width,
+    height: defaultOgImage.height,
+    alt: defaultOgImage.alt[locale],
+  };
   return {
     metadataBase: siteUrl,
     title: {
@@ -31,6 +38,16 @@ export async function generateMetadata({
       template: `%s | ${dict.meta.siteName}`,
     },
     description: dict.meta.home.description,
+    openGraph: {
+      type: "website",
+      siteName: dict.meta.siteName,
+      locale: locale === "no" ? "nb_NO" : "en_GB",
+      images: [ogImage],
+    },
+    twitter: {
+      card: "summary_large_image",
+      images: [ogImage.url],
+    },
   };
 }
 
@@ -41,6 +58,9 @@ export default async function LocaleLayout({
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const dict = getDictionary(locale);
+  const agenda = await getAgenda();
+  const showAvailability = agenda.some((row) => row.free_min > 0);
+  const origin = siteUrl.origin;
 
   return (
     <html
@@ -55,11 +75,11 @@ export default async function LocaleLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "ProfessionalService",
-              "@id": "https://chenmedia.no/#organization",
+              "@id": `${origin}/#organization`,
               name: "Chen Media",
               legalName: "Chen Media AS",
-              url: "https://chenmedia.no",
-              email: "kai@chenmedia.no",
+              url: origin,
+              email: contactEmail,
               founder: { "@type": "Person", name: "Kai Chen" },
               sameAs: socialLinks.map((social) => social.href),
               description:
@@ -91,7 +111,7 @@ export default async function LocaleLayout({
           {children}
         </main>
         <Footer locale={locale} dict={dict} />
-        <StickyBar dict={dict} />
+        <StickyBar dict={dict} showAvailability={showAvailability} />
       </body>
     </html>
   );

@@ -82,11 +82,29 @@ const nextConfig: NextConfig = {
     kjøres før proxy.ts, så språk-rewriten ser bare den nye adressen.
   */
   async redirects() {
+    /*
+      Kategori-nøkler som ikke er URL-en. /fotografering/interior er den
+      kjente 404-en. De andre er samme type avvik (nøkkel eller kortnavn
+      mot ekte slug). Interne lenker bruker slug-en fra lib/photography.ts
+      og lib/video.ts.
+    */
+    const alias = (source: string, destination: string) => [
+      { source, destination, permanent: true as const },
+      { source: `/en${source}`, destination: `/en${destination}`, permanent: true as const },
+    ];
+
     return [
       { source: "/eventfoto", destination: "/fotografering/event", permanent: true },
       { source: "/en/eventfoto", destination: "/en/fotografering/event", permanent: true },
       { source: "/eventfilm", destination: "/videoproduksjon", permanent: true },
       { source: "/en/eventfilm", destination: "/en/videoproduksjon", permanent: true },
+      ...alias("/fotografering/interior", "/fotografering/interior-og-eiendom"),
+      ...alias("/fotografering/fashion", "/fotografering/fashion-og-ecommerce"),
+      ...alias("/fotografering/studio", "/fotografering/kampanje-og-studio"),
+      ...alias("/videoproduksjon/innhold", "/videoproduksjon/innholdsproduksjon"),
+      ...alias("/videoproduksjon/mat", "/videoproduksjon/mat-og-drikke"),
+      { source: "/privacy", destination: "/personvern", permanent: true },
+      { source: "/en/personvern", destination: "/en/privacy", permanent: true },
     ];
   },
 };

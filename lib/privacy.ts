@@ -1,0 +1,169 @@
+import type { Locale } from "./i18n";
+
+/*
+  UTKAST — personvernerklæring. Må gjennomgås av Kai før lansering.
+
+  Dette er en generell GDPR-tekst for et lite fotofirma i Oslo, ikke
+  juridisk rådgivning og ikke en ferdig erklæring. Ikke behandle den som
+  endelig uten gjennomgang.
+
+  TODO(kai): Bekreft før 29. desember 2026:
+    - Behandlingsansvarlig (Chen Media / Chen Media AS) og om org.nr. skal med.
+      Postadresse er bevisst utelatt. Den er ikke avklart.
+    - Kontakt: kai@chenmedia.no, som allerede står på nettstedet.
+    - Lagringstid for selve henvendelsen. Teksten lover ingen konkret frist,
+      bare at den slettes når den ikke lenger trengs. IP slettes etter 30
+      dager, jf. submit_enquiry i app/[locale]/actions.ts.
+    - Databehandlere som faktisk er i bruk i produksjon:
+        Supabase (lagring av henvendelser)
+        Vercel (drift av nettstedet)
+        HubSpot, bare hvis HUBSPOT_PORTAL_ID og HUBSPOT_FORM_GUID er satt
+        Slack, bare hvis SLACK_WEBHOOK_URL er satt
+      Den offentlige teksten navngir dem ikke, så Kai kan skrive dem inn her
+      når det er avklart.
+    - At det ikke finnes analyse- eller annonseverktøy utover det som står her.
+    - Markedsføringssamtykket, og om det i det hele tatt skal være på.
+
+  PRIVACY_POLICY_IS_DRAFT brukes som data-attributt på siden, så utkastet
+  kan finnes i koden og i DOM uten et synlig «utkast»-banner for besøkende.
+*/
+export const PRIVACY_POLICY_IS_DRAFT = true;
+
+export type PrivacySection = {
+  heading: string;
+  paragraphs: string[];
+};
+
+export type PrivacyCopy = {
+  title: string;
+  description: string;
+  intro: string;
+  sections: PrivacySection[];
+  contactHeading: string;
+  contactBody: string;
+};
+
+export const privacyCopy: Record<Locale, PrivacyCopy> = {
+  no: {
+    title: "Personvernerklæring",
+    description:
+      "Slik behandler Chen Media personopplysninger som sendes inn via kontaktskjemaet på nettstedet.",
+    intro:
+      "Her står det hvordan Chen Media behandler personopplysninger når du bruker nettstedet og kontaktskjemaet. Erklæringen gjelder deg som besøker siden, og deg som tar kontakt med oss.",
+    sections: [
+      {
+        heading: "Hvem som er ansvarlig",
+        paragraphs: [
+          "Chen Media AS («Chen Media») er behandlingsansvarlig for personopplysningene som samles inn via dette nettstedet. Vi er et fotofirma basert i Oslo, og vi jobber med foto og film.",
+        ],
+      },
+      {
+        heading: "Hva vi samler inn",
+        paragraphs: [
+          "Når du sender inn kontaktskjemaet, ber vi om navn, organisasjon, e-postadresse og en melding om oppdraget. Hvis du krysser av for det, lagrer vi også at du vil motta e-post fra oss om tjenester og relevant innhold. Avkrysningen er frivillig. Du kan sende inn skjemaet uten å krysse av.",
+          "Vi lagrer også tidspunkt, språk og hvilken side henvendelsen kom fra. Fulgte det med en henvisningsadresse eller kampanjekoder i lenken du kom fra, kan de bli lagret sammen med henvendelsen.",
+          "For å begrense misbruk lagrer vi IP-adressen din. Den slettes etter 30 dager. Vi ber ikke om fødselsnummer, betalingsinformasjon eller andre særlige kategorier av personopplysninger i skjemaet.",
+        ],
+      },
+      {
+        heading: "Hvorfor vi gjør det",
+        paragraphs: [
+          "Vi bruker opplysningene for å svare på henvendelsen din og følge opp forespørselen, for eksempel med et tilbud.",
+          "Rettslig grunnlag for å behandle henvendelsen er personvernforordningen artikkel 6 nr. 1 bokstav b, fordi du ber oss om noe før en eventuell avtale. Der det passer bedre, bruker vi artikkel 6 nr. 1 bokstav f, berettiget interesse i å svare på henvendelser til virksomheten.",
+          "E-post du selv har samtykket til, sender vi med grunnlag i samtykke, artikkel 6 nr. 1 bokstav a. Du kan trekke samtykket tilbake når som helst. Det påvirker ikke svaret på henvendelsen du allerede har sendt.",
+        ],
+      },
+      {
+        heading: "Hvor lenge vi lagrer",
+        paragraphs: [
+          "Vi lagrer henvendelsen så lenge det trengs for å svare og følge opp, og sletter den når den ikke lenger er nødvendig for det formålet. IP-adressen slettes etter 30 dager.",
+        ],
+      },
+      {
+        heading: "Hvem som får tilgang",
+        paragraphs: [
+          "Opplysningene brukes av Chen Media for å svare deg. Leverandører som drifter nettstedet og henvendelsessystemet kan behandle opplysningene på våre vegne, og bare til det formålet.",
+          "Vi selger ikke opplysningene. Vi bruker dem ikke til markedsføring med mindre du selv har bedt om å høre fra oss.",
+        ],
+      },
+      {
+        heading: "Informasjonskapsler",
+        paragraphs: [
+          "Vi setter én informasjonskapsel, chenmedia_locale, som husker språkvalget ditt i nettleseren. Den brukes ikke til annonsering.",
+          "Når du fyller ut skjemaet, kan nettleseren midlertidig huske hvilken side du kom fra, i denne fanen, slik at vi kan se hvor henvendelsen startet. Det slettes når fanen lukkes, og det sendes bare med hvis du selv sender inn skjemaet.",
+          "Slik nettstedet er bygget nå, setter vi ikke informasjonskapsler for analyse eller annonsering.",
+        ],
+      },
+      {
+        heading: "Rettighetene dine",
+        paragraphs: [
+          "Du kan be om innsyn i opplysningene vi har om deg, og du kan be oss rette eller slette dem. Du kan også be om begrensning av behandlingen, protestere mot behandling som bygger på berettiget interesse, og be om å få utlevert opplysninger du selv har gitt oss.",
+          "Du kan klage til Datatilsynet hvis du mener vi behandler opplysningene dine feil.",
+        ],
+      },
+    ],
+    contactHeading: "Kontakt",
+    contactBody: "Vil du bruke rettighetene dine, eller har du spørsmål om personvern, skriv til oss på",
+  },
+  en: {
+    title: "Privacy policy",
+    description:
+      "How Chen Media handles personal data submitted through the contact form on this website.",
+    intro:
+      "This page explains how Chen Media handles personal data when you use the website and the contact form. It applies to people who visit the site and to people who get in touch.",
+    sections: [
+      {
+        heading: "Who is responsible",
+        paragraphs: [
+          "Chen Media AS (“Chen Media”) is the controller for personal data collected through this website. We are an Oslo-based photo and film company.",
+        ],
+      },
+      {
+        heading: "What we collect",
+        paragraphs: [
+          "When you submit the contact form, we ask for your name, organisation, email address and a message about the job. If you tick the box, we also store that you would like emails from us about services and relevant content. The box is optional. You can submit the form without ticking it.",
+          "We also store the time, the language and the page the enquiry came from. If the link you arrived from included a referrer or campaign parameters, those can be stored with the enquiry.",
+          "To limit abuse we store your IP address. It is deleted after 30 days. The form does not ask for a national identity number, payment details or other special categories of personal data.",
+        ],
+      },
+      {
+        heading: "Why we do it",
+        paragraphs: [
+          "We use the details to reply to your enquiry and follow it up, for example with a quote.",
+          "The legal basis for handling the enquiry is GDPR Article 6(1)(b), because you are asking us to do something before a possible contract. Where that fits less well, we rely on Article 6(1)(f), a legitimate interest in replying to enquiries sent to the business.",
+          "Emails you have agreed to receive are sent on the basis of consent, Article 6(1)(a). You can withdraw that consent at any time. Withdrawing it does not affect the reply to the enquiry you already sent.",
+        ],
+      },
+      {
+        heading: "How long we keep it",
+        paragraphs: [
+          "We keep the enquiry for as long as we need to reply and follow up, and we delete it when it is no longer needed for that purpose. The IP address is deleted after 30 days.",
+        ],
+      },
+      {
+        heading: "Who can see it",
+        paragraphs: [
+          "Chen Media uses the details to reply to you. Suppliers that host the website and the enquiry system may process the details on our behalf, and only for that purpose.",
+          "We do not sell the details. We do not use them for marketing unless you have asked to hear from us.",
+        ],
+      },
+      {
+        heading: "Cookies",
+        paragraphs: [
+          "We set one cookie, chenmedia_locale, which remembers your language choice in the browser. It is not used for advertising.",
+          "While you fill in the form, the browser can temporarily remember which page you came from, in this tab, so we can see where the enquiry started. That is cleared when the tab closes, and it is only sent if you submit the form yourself.",
+          "As the site is built today, we do not set cookies for analytics or advertising.",
+        ],
+      },
+      {
+        heading: "Your rights",
+        paragraphs: [
+          "You can ask for a copy of the personal data we hold about you, and you can ask us to correct or delete it. You can also ask us to restrict the processing, object to processing based on legitimate interest, and ask for a copy of the information you gave us.",
+          "You can complain to the Norwegian Data Protection Authority (Datatilsynet) if you believe we are handling your data wrongly.",
+        ],
+      },
+    ],
+    contactHeading: "Contact",
+    contactBody: "To use your rights, or if you have a question about privacy, email us at",
+  },
+};

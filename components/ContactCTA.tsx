@@ -1,6 +1,6 @@
 import type { Dictionary, Locale } from "@/lib/i18n";
 import PlaceholderImage from "./PlaceholderImage";
-import ContactForm from "./ContactForm";
+import ContactForm, { type ContactFormFields } from "./ContactForm";
 import { Suspense } from "react";
 import AgendaWidget, { AgendaSkeleton } from "./AgendaWidget";
 import StatTiles, { StatTilesSkeleton } from "./StatTiles";
@@ -14,11 +14,13 @@ export default function ContactCTA({
   locale,
   heading,
   lead,
+  fields,
 }: {
   dict: Dictionary;
   locale: Locale;
   heading?: string;
   lead?: string;
+  fields?: ContactFormFields;
 }) {
   const { contact } = dict;
 
@@ -81,7 +83,7 @@ export default function ContactCTA({
 
           {/* Høyre: skjema */}
           <div className="h-full min-w-0">
-            <ContactForm dict={dict} locale={locale} />
+            <ContactForm dict={dict} locale={locale} fields={fields} />
           </div>
         </div>
       </div>
