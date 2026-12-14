@@ -1,8 +1,8 @@
 import type { Locale } from "./i18n";
 
 /*
-  UTKAST — personvernerklæring. Ikke juridisk rådgivning, og ikke endelig
-  før det som fortsatt står åpent under er avklart.
+  Personvernerklæring. Kai har bekreftet innholdet. Dette er ikke juridisk
+  rådgivning, men det er teksten som skal stå.
 
   Bekreftet av Kai:
     - Behandlingsansvarlig: Chen Media AS, org.nr. 830 162 232
@@ -18,15 +18,13 @@ import type { Locale } from "./i18n";
         Slack (internt varsel om nye henvendelser)
         Google (Google Workspace, inkludert Gmail og Google Disk: e-post og fillagring)
         Pixieset (levering av bilder og gallerier til kunder)
+    - Markedsføringssamtykke: den valgfrie avkrysningen i kontaktskjemaet
+      beholdes slik den er.
 
-  TODO(kai): Fortsatt åpent. PRIVACY_POLICY_IS_DRAFT blir stående til dette
-  er avklart:
-    - Markedsføringssamtykket, og om avkrysningen i det hele tatt skal være på.
-
-  PRIVACY_POLICY_IS_DRAFT brukes som data-attributt på siden, så utkastet
-  kan finnes i koden og i DOM uten et synlig «utkast»-banner for besøkende.
+  Ingen åpne punkter. PRIVACY_POLICY_IS_DRAFT er false, så siden ikke lenger
+  merkes som utkast.
 */
-export const PRIVACY_POLICY_IS_DRAFT = true;
+export const PRIVACY_POLICY_IS_DRAFT = false;
 
 export type PrivacySection = {
   heading: string;

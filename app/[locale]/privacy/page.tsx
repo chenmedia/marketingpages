@@ -6,8 +6,8 @@ import { privacyCopy } from "@/lib/privacy";
 import PrivacyPolicy from "@/components/PrivacyPolicy";
 
 /*
-  DRAFT — privacy policy, English. Kai needs to review the text before launch.
-  See the comments at the top of lib/privacy.ts. Norwegian lives at /personvern.
+  Privacy policy, English. Kai has confirmed the text in lib/privacy.ts.
+  Norwegian lives at /personvern.
 
   Only the English page is built here. /privacy and /en/personvern are
   redirected in next.config.ts.

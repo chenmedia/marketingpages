@@ -3,8 +3,8 @@ import { contactEmail } from "@/lib/site";
 import type { Locale } from "@/lib/i18n";
 
 /*
-  UTKAST. Teksten ligger i lib/privacy.ts og må gjennomgås av Kai før
-  lansering. data-privacy-draft gjør utkastet synlig i DOM uten et banner.
+  Teksten ligger i lib/privacy.ts. Kai har bekreftet den.
+  data-privacy-draft settes bare mens PRIVACY_POLICY_IS_DRAFT er true.
 */
 export default function PrivacyPolicy({ locale }: { locale: Locale }) {
   const copy = privacyCopy[locale];

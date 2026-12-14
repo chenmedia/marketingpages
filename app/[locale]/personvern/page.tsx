@@ -6,8 +6,8 @@ import { privacyCopy } from "@/lib/privacy";
 import PrivacyPolicy from "@/components/PrivacyPolicy";
 
 /*
-  UTKAST — personvernerklæring, norsk. Teksten må gjennomgås av Kai.
-  Se kommentarene øverst i lib/privacy.ts. Engelsk ligger på /en/privacy.
+  Personvernerklæring, norsk. Kai har bekreftet teksten i lib/privacy.ts.
+  Engelsk ligger på /en/privacy.
 
   Bare norsk bygges her. /en/personvern og /privacy sendes videre i
   next.config.ts, så klientruteren ikke tror «personvern» er et språk.
