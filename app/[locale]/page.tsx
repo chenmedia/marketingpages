@@ -10,6 +10,8 @@ import PlaceholderImage from "@/components/PlaceholderImage";
 import { slotCaption } from "@/components/PlaceholderImage";
 import ProcessTimeline from "@/components/ProcessTimeline";
 import ContactCTA from "@/components/ContactCTA";
+import Faq from "@/components/Faq";
+import { HOME_FAQ } from "@/lib/home-faq";
 import CtaButton from "@/components/CtaButton";
 import LogoWall from "@/components/LogoWall";
 import Underline from "@/components/Underline";
@@ -37,9 +39,9 @@ export async function generateMetadata({
   Summit») ikke dekkes av kortet under.
 */
 const polaroids = [
-  { slot: "hero-1", caption: "KarpeWorld · Oslo", float: "float-a", place: "left-0 top-0 w-[62%]" },
-  { slot: "hero-2", caption: "Oslo Proptech Summit", float: "float-b", place: "right-0 top-[22%] z-20 w-[56%]" },
-  { slot: "hero-3", caption: "Red Bull · aktivering", float: "float-c", place: "bottom-0 left-[14%] z-10 w-[58%]" },
+  { slot: "hero-1", caption: "Oslo Business Forum 2026", float: "float-a", place: "left-0 top-0 w-[62%]" },
+  { slot: "hero-2", caption: "Oslo Business Forum 2026", float: "float-b", place: "right-0 top-[22%] z-20 w-[56%]" },
+  { slot: "hero-3", caption: "Oslo Business Forum 2026", float: "float-c", place: "bottom-0 left-[14%] z-10 w-[58%]" },
 ] as const;
 
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
@@ -415,7 +417,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             <PlaceholderImage
               slot="om-portrett"
               locale={locale}
-              label="Kai Chen, portrett"
+              label="Oslo Business Forum"
               sizes="(max-width: 1024px) 28rem, 40vw"
               className="aspect-[4/5] w-full rounded-2xl"
             />
@@ -537,6 +539,12 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             ))}
           </ul>
         </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+        <SectionLabel number="08">{HOME_FAQ[locale].label}</SectionLabel>
+        <h2 className="display mb-10 mt-4 text-3xl sm:text-4xl">{HOME_FAQ[locale].heading}</h2>
+        <Faq items={HOME_FAQ[locale].items} />
       </section>
 
       <ContactCTA dict={dict} locale={locale} />

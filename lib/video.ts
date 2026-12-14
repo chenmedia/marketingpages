@@ -42,8 +42,12 @@ export interface VideoProject {
   client: string;
   project: Text;
   context: Text;
-  /** Vimeo-lenken. Tom til filmen er lagt inn. */
+  /** Vimeo-lenken. Tom til filmen er lagt inn. Ikke bruk andres lenker. */
   vimeo?: string;
+  /** Kunden har sagt ja til visning. false skjuler filmen. */
+  rightsCleared: boolean;
+  /** Egen plakat fra filmen, ikke et lånt stillbilde fra et annet oppdrag. */
+  ownPoster: boolean;
   /** Lånt standardbilde til plakaten: [prosjekt-id, bildenummer] i fotoutvalget */
   posterFallback: readonly [string, number];
 }
@@ -114,6 +118,8 @@ export const VIDEO_PROJECTS: VideoProject[] = [
       en: "A film from the event, with the atmosphere, the stage and the people who were there.",
     },
     vimeo: "",
+    rightsCleared: false,
+    ownPoster: false,
     posterFallback: ["obf", 3],
   },
   {
@@ -126,6 +132,8 @@ export const VIDEO_PROJECTS: VideoProject[] = [
       en: "A kick-off film that gathers the energy of the day into one film for the whole organisation.",
     },
     vimeo: "",
+    rightsCleared: false,
+    ownPoster: false,
     posterFallback: ["obf", 2],
   },
   {
@@ -138,6 +146,8 @@ export const VIDEO_PROJECTS: VideoProject[] = [
       en: "A film from the conference, with the talks, the hall and the message at the centre.",
     },
     vimeo: "",
+    rightsCleared: false,
+    ownPoster: false,
     posterFallback: ["snap-focus", 3],
   },
   {
@@ -150,6 +160,8 @@ export const VIDEO_PROJECTS: VideoProject[] = [
       en: "Interview films where people tell the story in their own words.",
     },
     vimeo: "",
+    rightsCleared: false,
+    ownPoster: false,
     posterFallback: ["snap-focus", 4],
   },
   {
@@ -162,6 +174,8 @@ export const VIDEO_PROJECTS: VideoProject[] = [
       en: "A film showcasing the partners in the ODA network.",
     },
     vimeo: "",
+    rightsCleared: false,
+    ownPoster: false,
     posterFallback: ["obf", 4],
   },
   {
@@ -174,6 +188,8 @@ export const VIDEO_PROJECTS: VideoProject[] = [
       en: "A film about the winner, made to be shown at the award ceremony.",
     },
     vimeo: "",
+    rightsCleared: false,
+    ownPoster: false,
     posterFallback: ["snap-focus", 1],
   },
   // Innholdsproduksjon
@@ -187,6 +203,8 @@ export const VIDEO_PROJECTS: VideoProject[] = [
       en: "Content for Bergans' shop-in-shop displays in stores.",
     },
     vimeo: "",
+    rightsCleared: false,
+    ownPoster: false,
     posterFallback: ["awan", 1],
   },
   // Mat og drikke
@@ -200,6 +218,8 @@ export const VIDEO_PROJECTS: VideoProject[] = [
       en: "A promo film for the food hall, with dishes, the bar and people around the tables.",
     },
     vimeo: "",
+    rightsCleared: false,
+    ownPoster: false,
     posterFallback: ["via-vika", 2],
   },
 ];
@@ -218,6 +238,18 @@ export function videoCategoryBySlug(slug: string): VideoCategory | undefined {
 
 export function videoProjectsIn(key: VideoCategoryKey): VideoProject[] {
   return VIDEO_PROJECTS.filter((p) => p.category === key);
+}
+
+/*
+  Offentlig film krever tre ting: klarert rett, egen plakat og en Vimeo-lenke
+  som tilhører Chen Media. Lånte stillbilder og andres lenker holder ikke.
+*/
+export function isPublicFilm(project: VideoProject): boolean {
+  return project.rightsCleared && project.ownPoster && Boolean(project.vimeo?.trim());
+}
+
+export function publicVideoProjectsIn(key: VideoCategoryKey): VideoProject[] {
+  return videoProjectsIn(key).filter(isPublicFilm);
 }
 
 /** Plakaten til en film. */

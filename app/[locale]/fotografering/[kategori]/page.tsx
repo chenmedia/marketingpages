@@ -12,7 +12,7 @@ import {
   categoryHeroSlot,
   categoryPath,
   photoTiles,
-  projectsIn,
+  publicProjectsIn,
 } from "@/lib/photography";
 import SectionLabel from "@/components/SectionLabel";
 import PlaceholderImage from "@/components/PlaceholderImage";
@@ -52,7 +52,7 @@ export default async function PhotoCategoryPage({
   if (!isLocale(locale) || !category) notFound();
   const dict = getDictionary(locale);
   const ui = PHOTO_UI.category;
-  const projects = projectsIn(category.key);
+  const projects = publicProjectsIn(category.key);
   const others = PHOTO_CATEGORIES.filter((c) => c.key !== category.key);
 
   return (
@@ -98,7 +98,7 @@ export default async function PhotoCategoryPage({
         </div>
       </section>
 
-      {/* Prosjektene */}
+      {projects.length > 0 && (
       <section className="bg-shell">
         <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
           <SectionLabel number="01">{ui.projects[locale]}</SectionLabel>
@@ -114,6 +114,7 @@ export default async function PhotoCategoryPage({
           </div>
         </div>
       </section>
+      )}
 
       {/* De andre kategoriene */}
       <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">

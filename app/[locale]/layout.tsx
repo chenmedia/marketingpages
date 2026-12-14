@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import "../globals.css";
 import { getDictionary, isLocale, locales } from "@/lib/i18n";
 import { contactEmail, defaultOgImage, siteUrl, socialLinks } from "@/lib/site";
-import { getAgenda } from "@/lib/agenda/queries";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import StickyBar from "@/components/StickyBar";
@@ -58,8 +57,6 @@ export default async function LocaleLayout({
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const dict = getDictionary(locale);
-  const agenda = await getAgenda();
-  const showAvailability = agenda.some((row) => row.free_min > 0);
   const origin = siteUrl.origin;
 
   return (
@@ -111,7 +108,8 @@ export default async function LocaleLayout({
           {children}
         </main>
         <Footer locale={locale} dict={dict} />
-        <StickyBar dict={dict} showAvailability={showAvailability} />
+        {/* Tilgjengelighetslinjen er uten kilde, så den vises ikke. */}
+        <StickyBar dict={dict} showAvailability={false} />
       </body>
     </html>
   );

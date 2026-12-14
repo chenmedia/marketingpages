@@ -3,7 +3,6 @@ import PlaceholderImage from "./PlaceholderImage";
 import ContactForm, { type ContactFormFields } from "./ContactForm";
 import { Suspense } from "react";
 import AgendaWidget, { AgendaSkeleton } from "./AgendaWidget";
-import StatTiles, { StatTilesSkeleton } from "./StatTiles";
 
 /*
   Booking-seksjonen à la TON: portrettkort + stats + kommende kalender til
@@ -53,28 +52,10 @@ export default function ContactCTA({
         <div className="grid items-stretch gap-8 md:grid-cols-2">
           {/* Venstre: portrett, stats, agenda */}
           <div className="flex min-w-0 flex-col gap-4">
-            <div className="relative h-52 overflow-hidden rounded-2xl sm:h-56">
-              <PlaceholderImage
-                slot="kontakt-portrett"
-                locale={locale}
-                label="Kai Chen bak kamera"
-                sizes="(max-width: 768px) 100vw, 50vw"
-                className="h-full w-full"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 min-w-0 p-5">
-                <p className="text-lg font-bold leading-tight [overflow-wrap:anywhere]">
-                  Kai Chen
-                </p>
-                <p className="text-sm [overflow-wrap:anywhere] text-sand">
-                  {contact.photographerRole}
-                </p>
-              </div>
+            <div className="rounded-2xl border border-cream/15 bg-cream/5 p-5">
+              <p className="text-lg font-bold leading-tight">Kai Chen</p>
+              <p className="text-sm text-sand">{contact.photographerRole}</p>
             </div>
-
-            <Suspense fallback={<StatTilesSkeleton />}>
-              <StatTiles locale={locale} />
-            </Suspense>
 
             <Suspense fallback={<AgendaSkeleton />}>
               <AgendaWidget dict={dict} locale={locale} />

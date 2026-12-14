@@ -45,6 +45,11 @@ export interface PhotoProject {
   client: string;
   project: Text;
   context: Text;
+  /**
+   * Om kunden har gitt Chen Media rett til å vise oppdraget i egen
+   * markedsføring. false skjuler casen. Ikke slett oppdraget.
+   */
+  rightsCleared: boolean;
 }
 
 export const PHOTO_CATEGORIES: PhotoCategory[] = [
@@ -159,6 +164,7 @@ export const PHOTO_PROJECTS: PhotoProject[] = [
   // Kampanje og studio
   {
     id: "nkf-studio",
+    rightsCleared: false,
     category: "studio",
     client: "Norges Kampsportforbund",
     project: { no: "Pressebilder i studio", en: "Studio press images" },
@@ -169,6 +175,7 @@ export const PHOTO_PROJECTS: PhotoProject[] = [
   },
   {
     id: "ellen-aabol",
+    rightsCleared: false,
     category: "studio",
     client: "Ellen Aabol",
     project: { no: "Personlig merkevare", en: "Personal branding" },
@@ -180,16 +187,18 @@ export const PHOTO_PROJECTS: PhotoProject[] = [
   // Event
   {
     id: "obf",
+    rightsCleared: true,
     category: "event",
     client: "Oslo Business Forum",
     project: { no: "Konferanse og expo", en: "Conference and expo" },
     context: {
-      no: "En av Nordens største lederkonferanser. Scene, sal, expo og partnere gjennom hele dagen.",
-      en: "One of the largest leadership conferences in the Nordics. Stage, hall, expo and partners all day.",
+      no: "Fotografi fra konferansen: scene, sal, utstillere og partnere.",
+      en: "Photography from the conference: stage, hall, exhibitors and partners.",
     },
   },
   {
     id: "snap-focus",
+    rightsCleared: false,
     category: "event",
     client: "Snapchat",
     project: { no: "Snap Focus, Oslo og Stockholm", en: "Snap Focus, Oslo and Stockholm" },
@@ -200,17 +209,19 @@ export const PHOTO_PROJECTS: PhotoProject[] = [
   },
   {
     id: "slottsfjell",
+    rightsCleared: false,
     category: "event",
     client: "Slottsfjell",
     project: { no: "Festival", en: "Festival" },
     context: {
-      no: "Konserter, publikum og festivalstemning på en av Norges største musikkfestivaler.",
-      en: "Concerts, crowds and festival atmosphere at one of Norway's biggest music festivals.",
+      no: "Konserter, publikum og festivalstemning.",
+      en: "Concerts, crowds and festival atmosphere.",
     },
   },
   // Fashion og eCommerce
   {
     id: "handmadedresses",
+    rightsCleared: false,
     category: "fashion",
     client: "Handmade Dresses Oslo",
     project: { no: "Kolleksjon", en: "Collection" },
@@ -221,6 +232,7 @@ export const PHOTO_PROJECTS: PhotoProject[] = [
   },
   {
     id: "awan",
+    rightsCleared: false,
     category: "fashion",
     client: "AWAN",
     project: { no: "Runway-visning", en: "Runway show" },
@@ -231,6 +243,7 @@ export const PHOTO_PROJECTS: PhotoProject[] = [
   },
   {
     id: "shaping-new-tomorrow",
+    rightsCleared: false,
     category: "fashion",
     client: "Shaping New Tomorrow",
     project: { no: "Kampanje med David", en: "Campaign with David" },
@@ -242,6 +255,7 @@ export const PHOTO_PROJECTS: PhotoProject[] = [
   // Interiør og eiendom
   {
     id: "wineandbarrels",
+    rightsCleared: false,
     category: "interior",
     client: "Wine and Barrels",
     project: { no: "Vinvegger og vinrom", en: "Wine walls and wine rooms" },
@@ -252,6 +266,7 @@ export const PHOTO_PROJECTS: PhotoProject[] = [
   },
   {
     id: "via-vika",
+    rightsCleared: false,
     category: "interior",
     client: "Via Village",
     project: { no: "Mathall og bar", en: "Food hall and bar" },
@@ -263,6 +278,7 @@ export const PHOTO_PROJECTS: PhotoProject[] = [
   // Bil
   {
     id: "hongqi",
+    rightsCleared: false,
     category: "bil",
     client: "Hongqi",
     project: { no: "Innhold til sosiale medier", en: "Social media content" },
@@ -273,6 +289,7 @@ export const PHOTO_PROJECTS: PhotoProject[] = [
   },
   {
     id: "nio-foma",
+    rightsCleared: false,
     category: "bil",
     client: "NIO",
     project: { no: "Partnerkveld med FOMA", en: "Partner evening with FOMA" },
@@ -284,6 +301,7 @@ export const PHOTO_PROJECTS: PhotoProject[] = [
   // Sport
   {
     id: "obos-3x3",
+    rightsCleared: false,
     category: "sport",
     client: "OBOS",
     project: { no: "Summer League Finals 3x3", en: "Summer League Finals 3x3" },
@@ -294,6 +312,7 @@ export const PHOTO_PROJECTS: PhotoProject[] = [
   },
   {
     id: "nkf-talent",
+    rightsCleared: false,
     category: "sport",
     client: "Norges Kampsportforbund",
     project: { no: "Talentsamlinger", en: "Talent camps" },
@@ -304,6 +323,7 @@ export const PHOTO_PROJECTS: PhotoProject[] = [
   },
   {
     id: "vpt",
+    rightsCleared: false,
     category: "sport",
     client: "VPT",
     project: { no: "Padelturnering", en: "Padel tournament" },
@@ -336,6 +356,11 @@ export function projectsIn(key: CategoryKey): PhotoProject[] {
   return PHOTO_PROJECTS.filter((p) => p.category === key);
 }
 
+/** Casene som kan vises offentlig. Andre blir i listen, med rightsCleared: false. */
+export function publicProjectsIn(key: CategoryKey): PhotoProject[] {
+  return projectsIn(key).filter((project) => project.rightsCleared);
+}
+
 /** Bildene til et prosjekt, med første bilde som cover. */
 export function projectImages(project: PhotoProject): ProjectImage[] {
   return PROJECT_IMAGES[project.id] ?? [];
@@ -358,8 +383,8 @@ export function imageRef(projectId: string, n: number): ProjectImage | undefined
 export const HUB_IMAGES = {
   hero: ["obf", 1],
   combo: [
-    ["slottsfjell", 2],
-    ["snap-focus", 3],
+    ["obf", 2],
+    ["obf", 3],
   ],
 } as const satisfies {
   hero: readonly [string, number];
@@ -382,9 +407,11 @@ export function categoryHeroSlot(category: PhotoCategory): string {
   rett under. Finnes ikke det, tas første stående bilde, ellers bilde to.
 */
 export function categoryHeroImage(key: CategoryKey): ProjectImage | undefined {
-  const all = projectsIn(key).flatMap((p) =>
+  const cleared = publicProjectsIn(key);
+  const all = (cleared.length > 0 ? cleared : []).flatMap((p) =>
     projectImages(p).map((image, i) => ({ image, isCover: i === 0 }))
   );
+  if (all.length === 0) return imageRef("obf", 1);
   const portrait = (x: { image: ProjectImage }) => x.image.height > x.image.width;
   return (
     all.find((x) => portrait(x) && !x.isCover) ??

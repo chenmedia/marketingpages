@@ -12,7 +12,7 @@ import {
   videoCategoryBySlug,
   videoCategoryPath,
   videoPosterSlot,
-  videoProjectsIn,
+  publicVideoProjectsIn,
   videoTiles,
 } from "@/lib/video";
 import SectionLabel from "@/components/SectionLabel";
@@ -53,7 +53,7 @@ export default async function VideoCategoryPage({
   if (!isLocale(locale) || !category) notFound();
   const dict = getDictionary(locale);
   const ui = VIDEO_UI.category;
-  const projects = videoProjectsIn(category.key);
+  const projects = publicVideoProjectsIn(category.key);
   const others = VIDEO_CATEGORIES.filter((c) => c.key !== category.key);
 
   return (
@@ -90,7 +90,7 @@ export default async function VideoCategoryPage({
         </div>
       </section>
 
-      {/* Filmene */}
+      {projects.length > 0 && (
       <section className="bg-shell">
         <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
           <SectionLabel number="01">{ui.projects[locale]}</SectionLabel>
@@ -128,9 +128,10 @@ export default async function VideoCategoryPage({
           </div>
         </div>
       </section>
+      )}
 
       <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-        <SectionLabel number="02">{ui.more[locale]}</SectionLabel>
+        <SectionLabel number={projects.length > 0 ? "02" : "01"}>{ui.more[locale]}</SectionLabel>
         <div className="mt-8">
           <CategoryGrid
             tiles={videoTiles(locale, others)}

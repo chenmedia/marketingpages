@@ -29,16 +29,26 @@ export type ClientLogo = {
    * Tallene under er øyemål mot de faktiske filene, ikke en formel.
    */
   scale?: number;
+  /**
+   * Om kunden har klarert at logoen vises. false skjuler den.
+   * Ikke slett logoen.
+   */
+  rightsCleared: boolean;
 };
 
 export const CLIENT_LOGOS: ClientLogo[] = [
-  { name: "Snapchat", file: "snapchat" },
-  { name: "OBOS", file: "obos", scale: 0.82 },
-  { name: "DNT", file: "dnt", scale: 1.05 },
-  { name: "Bergans of Norway", file: "bergans", scale: 0.92 },
-  { name: "TINE", file: "tine" },
-  { name: "Nordisk Film", file: "nordisk-film", scale: 1.15 },
-  { name: "Oslo Business Forum", file: "oslo-business-forum", scale: 1.12 },
-  { name: "Oslo Business Region", file: "oslo-business-region" },
-  { name: "Kampsport", file: "kampsport" },
+  { name: "Snapchat", file: "snapchat", rightsCleared: false },
+  { name: "OBOS", file: "obos", scale: 0.82, rightsCleared: false },
+  { name: "DNT", file: "dnt", scale: 1.05, rightsCleared: false },
+  { name: "Bergans of Norway", file: "bergans", scale: 0.92, rightsCleared: false },
+  { name: "TINE", file: "tine", rightsCleared: false },
+  { name: "Nordisk Film", file: "nordisk-film", scale: 1.15, rightsCleared: false },
+  { name: "Oslo Business Forum", file: "oslo-business-forum", scale: 1.12, rightsCleared: true },
+  { name: "Oslo Business Region", file: "oslo-business-region", rightsCleared: false },
+  { name: "Kampsport", file: "kampsport", rightsCleared: false },
 ];
+
+/** Logoer som kan vises offentlig. */
+export function publicLogos() {
+  return CLIENT_LOGOS.filter((logo) => logo.rightsCleared);
+}

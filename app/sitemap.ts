@@ -49,7 +49,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     VIDEO_BASE_PATH,
     ...VIDEO_CATEGORIES.map((category) => videoCategoryPath(category)),
     "/prosjekter",
-    "/nyheter",
   ];
 
   return [

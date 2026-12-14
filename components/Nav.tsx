@@ -43,7 +43,6 @@ export default function Nav({
   const links = [
     { href: localePath(locale, "/prosjekter"), label: dict.nav.projects },
     { href: `${home}#om`, label: dict.nav.about },
-    { href: localePath(locale, "/nyheter"), label: dict.nav.news },
   ];
 
   return (
