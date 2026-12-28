@@ -179,96 +179,26 @@ test("valgfrie nøkler i DESCRIPTION", () => {
   assert.equal(events[0].crew, 3);
 });
 
-test("FOTO, VIDEO og TEAM leses fra beskrivelsen", () => {
+test("TEAM leses fra beskrivelsen", () => {
   const events = parseIcs(
     calendar(
       vevent([
         "UID:crew@chenmedia.no",
         "SUMMARY:Pitchevent",
         "DTSTART;VALUE=DATE:20260402",
-        "DESCRIPTION:FOTO: 2\\nVIDEO: 1\\nTEAM: KC, TW",
+        "DESCRIPTION:CREW: 3\\nTEAM: KC, TW, NP",
       ])
     )
   );
-  assert.equal(events[0].photoCount, 2);
-  assert.equal(events[0].videoCount, 1);
   assert.equal(events[0].crew, 3);
   assert.deepEqual(events[0].assigned, [
     { initials: "KC", name: "KC" },
     { initials: "TW", name: "TW" },
+    { initials: "NP", name: "NP" },
   ]);
 });
 
-test("PHOTO og FILM er samme felt som FOTO og VIDEO", () => {
-  const events = parseIcs(
-    calendar(
-      vevent([
-        "UID:alias@chenmedia.no",
-        "SUMMARY:Alias",
-        "DTSTART;VALUE=DATE:20260403",
-        "DESCRIPTION:PHOTO: 1\\nFILM: 2",
-      ])
-    )
-  );
-  assert.equal(events[0].photoCount, 1);
-  assert.equal(events[0].videoCount, 2);
-});
-
-test("naturlig korttekst gir foto og video bare uten eksplisitte nøkler", () => {
-  const prose = parseIcs(
-    calendar(
-      vevent([
-        "UID:prose@chenmedia.no",
-        "SUMMARY:Korttekst",
-        "DTSTART;VALUE=DATE:20260404",
-        "DESCRIPTION:2 foto, 1 video",
-      ])
-    )
-  );
-  assert.equal(prose[0].photoCount, 2);
-  assert.equal(prose[0].videoCount, 1);
-
-  const plus = parseIcs(
-    calendar(
-      vevent([
-        "UID:plus@chenmedia.no",
-        "SUMMARY:Pluss",
-        "DTSTART;VALUE=DATE:20260405",
-        "DESCRIPTION:2 foto + 1 video",
-      ])
-    )
-  );
-  assert.equal(plus[0].photoCount, 2);
-  assert.equal(plus[0].videoCount, 1);
-
-  const english = parseIcs(
-    calendar(
-      vevent([
-        "UID:en-prose@chenmedia.no",
-        "SUMMARY:English",
-        "DTSTART;VALUE=DATE:20260406",
-        "DESCRIPTION:1 photo\\n2 film",
-      ])
-    )
-  );
-  assert.equal(english[0].photoCount, 1);
-  assert.equal(english[0].videoCount, 2);
-
-  const explicit = parseIcs(
-    calendar(
-      vevent([
-        "UID:wins@chenmedia.no",
-        "SUMMARY:Nøkkel vinner",
-        "DTSTART;VALUE=DATE:20260407",
-        "DESCRIPTION:FOTO: 2\\n4 foto og 3 video",
-      ])
-    )
-  );
-  assert.equal(explicit[0].photoCount, 2);
-  assert.equal(explicit[0].videoCount, 3);
-});
-
-test("uten foto, video eller team mangler feltene", () => {
+test("uten TEAM er assigned tom", () => {
   const events = parseIcs(
     calendar(
       vevent([
@@ -279,8 +209,6 @@ test("uten foto, video eller team mangler feltene", () => {
       ])
     )
   );
-  assert.equal(events[0].photoCount, undefined);
-  assert.equal(events[0].videoCount, undefined);
   assert.equal(events[0].crew, null);
   assert.deepEqual(events[0].assigned, []);
 });
@@ -300,20 +228,6 @@ test("TEAM med fulle navn blir to-bokstavers initialer", () => {
     { initials: "KC", name: "Kai Chen" },
     { initials: "TW", name: "Tim Werner" },
   ]);
-});
-
-test("CREW vinner over summen av foto og video", () => {
-  const events = parseIcs(
-    calendar(
-      vevent([
-        "UID:crew-wins@chenmedia.no",
-        "SUMMARY:Crew",
-        "DTSTART;VALUE=DATE:20260410",
-        "DESCRIPTION:CREW: 4\\nFOTO: 2\\nVIDEO: 1",
-      ])
-    )
-  );
-  assert.equal(events[0].crew, 4);
 });
 
 test("VALARM inne i VEVENT forstyrrer ikke", () => {

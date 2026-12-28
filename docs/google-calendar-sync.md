@@ -49,24 +49,17 @@ inn når de trengs:
 EN: English title
 LOCATION_EN: English location
 CREW: 2
-FOTO: 2
-VIDEO: 1
 TEAM: KC, TW
 STATUS: pending
 ```
 
-`PHOTO` er det samme som `FOTO`, og `FILM` er det samme som `VIDEO`.
-Korttekst som `2 foto, 1 video` eller `2 foto + 1 video` virker også, når de
-eksplisitte linjene ikke står der. Uten et oppgitt antall vises ingenting.
-Det står aldri «0 foto».
-
 `TEAM: KC, TW` viser initialene. `TEAM: Kai Chen, Tim Werner` blir `KC` og
-`TW`, og navnet vises når man holder over initialene.
+`TW`, og navnet vises når man holder over initialene. Uten `TEAM` står raden
+uten initialer.
 
 `CREW` brukes bare sammen med `AGENDA_TEAM_SIZE`. Da viser raden hvor mange
-som fortsatt er ledige. Mangler `CREW`, men foto eller video er oppgitt,
-brukes summen av dem. Uten begge deler vises status, også når teamstørrelsen
-er satt.
+som fortsatt er ledige. Uten `CREW` vises status, også når teamstørrelsen er
+satt.
 
 ## Når feeden mangler
 

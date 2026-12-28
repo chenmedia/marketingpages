@@ -38,9 +38,6 @@ export type AgendaEvent = {
    */
   crew: number | null;
   assigned: { initials: string; name: string }[];
-  /** Bare satt når kalenderen faktisk oppgir antallet. */
-  photo_count?: number;
-  video_count?: number;
 };
 
 export type AgendaSource = "ics" | "supabase" | "none";

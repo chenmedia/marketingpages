@@ -339,76 +339,100 @@ function EventRow({
       : null;
 
   return (
-    <div className="flex items-center gap-3 rounded-xl px-1 py-2 transition-colors hover:bg-cream/[0.04]">
-      <div
-        className="w-12 shrink-0 rounded-lg border border-cream/10 bg-cream/[0.07] py-1 text-center tabular-nums"
-        aria-label={`${row.starts_on} til ${row.ends_on}`}
-      >
+    <div className="rounded-xl px-1 py-2 transition-colors hover:bg-cream/[0.04]">
+      <div className="flex items-start gap-3">
         <div
-          className={`font-extrabold leading-none ${
-            chip.day.length > 2 ? "text-[13px]" : "text-sm"
+          className="w-12 shrink-0 rounded-lg border border-cream/10 bg-cream/[0.07] py-1 text-center tabular-nums"
+          aria-label={`${row.starts_on} til ${row.ends_on}`}
+        >
+          <div
+            className={`font-extrabold leading-none ${
+              chip.day.length > 2 ? "text-[13px]" : "text-sm"
+            }`}
+          >
+            {chip.day}
+          </div>
+          <div className="mt-0.5 text-[9px] uppercase tracking-wider text-sand">
+            {chip.month}
+          </div>
+        </div>
+
+        <div className="min-w-0 flex-1">
+          <p className="line-clamp-2 text-sm font-semibold leading-snug">{title}</p>
+          <div className="mt-0.5 flex items-center gap-2">
+            <p className="min-w-0 flex-1 truncate text-xs text-sand">
+              {place}
+              {chip.spansMonths && ` · ${shortDate(row.ends_on, locale)}`}
+              {eventYear !== year && ` · ${eventYear}`}
+            </p>
+            <div className="flex shrink-0 items-center gap-2 sm:hidden">
+              <TeamMarks assigned={row.assigned} />
+              <RowStatus copy={copy} delivered={delivered} free={free} status={row.status} />
+            </div>
+          </div>
+        </div>
+
+        <div className="hidden shrink-0 items-center gap-2 sm:flex">
+          <TeamMarks assigned={row.assigned} />
+          <RowStatus copy={copy} delivered={delivered} free={free} status={row.status} />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function TeamMarks({
+  assigned,
+}: {
+  assigned: { initials: string; name: string }[];
+}) {
+  if (assigned.length === 0) return null;
+  return (
+    <span className="inline-flex shrink-0 items-center -space-x-1">
+      {assigned.map((person, index) => (
+        <span
+          key={person.initials + person.name}
+          title={person.name}
+          className={`inline-flex size-5 items-center justify-center rounded-full text-[9px] font-bold text-ink ring-1 ring-ink ${
+            index % 2 === 0 ? "bg-bone" : "bg-sand"
           }`}
         >
-          {chip.day}
-        </div>
-        <div className="mt-0.5 text-[9px] uppercase tracking-wider text-sand">
-          {chip.month}
-        </div>
-      </div>
-
-      <div className="min-w-0 flex-1">
-        <p className="truncate text-sm font-semibold leading-tight">{title}</p>
-        <p className="mt-0.5 flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-1 text-xs text-sand">
-          {place && <span className="min-w-0 truncate">{place}</span>}
-          {chip.spansMonths && <span className="shrink-0">· {shortDate(row.ends_on, locale)}</span>}
-          {eventYear !== year && <span className="shrink-0">· {eventYear}</span>}
-          {row.photo_count ? (
-            <span className="shrink-0 rounded-full border border-cream/10 bg-cream/[0.07] px-1.5 py-px text-[10px] text-bone">
-              {row.photo_count} {row.photo_count === 1 ? copy.photoLabelOne : copy.photoLabel}
-            </span>
-          ) : null}
-          {row.video_count ? (
-            <span className="shrink-0 rounded-full border border-cream/10 bg-cream/[0.07] px-1.5 py-px text-[10px] text-bone">
-              {row.video_count} {row.video_count === 1 ? copy.videoLabelOne : copy.videoLabel}
-            </span>
-          ) : null}
-        </p>
-      </div>
-
-      {row.assigned.length > 0 && (
-        <span className="inline-flex shrink-0 items-center -space-x-1">
-          {row.assigned.map((person, index) => (
-            <span
-              key={person.initials + person.name}
-              title={person.name}
-              className={`inline-flex size-5 items-center justify-center rounded-full text-[9px] font-bold text-ink ring-1 ring-ink ${
-                index % 2 === 0 ? "bg-bone" : "bg-sand"
-              }`}
-            >
-              {person.initials}
-            </span>
-          ))}
+          {person.initials}
         </span>
-      )}
+      ))}
+    </span>
+  );
+}
 
-      {delivered ? (
-        <StatusMark label={copy.statusDelivered} tone="muted" />
-      ) : free !== null ? (
-        <StatusMark
-          label={
-            free === 0
-              ? copy.fullLabel
-              : `${free} ${free === 1 ? copy.freeOneLabel : copy.freeLabel}`
-          }
-          tone={free >= 3 ? "ok" : free >= 1 ? "wait" : "muted"}
-        />
-      ) : (
-        <StatusMark
-          label={row.status === "confirmed" ? copy.statusConfirmed : copy.statusPending}
-          tone={row.status === "confirmed" ? "ok" : "wait"}
-        />
-      )}
-    </div>
+function RowStatus({
+  copy,
+  delivered,
+  free,
+  status,
+}: {
+  copy: AgendaCopy;
+  delivered: boolean;
+  free: number | null;
+  status: AgendaEvent["status"];
+}) {
+  if (delivered) return <StatusMark label={copy.statusDelivered} tone="muted" />;
+  if (free !== null) {
+    return (
+      <StatusMark
+        label={
+          free === 0
+            ? copy.fullLabel
+            : `${free} ${free === 1 ? copy.freeOneLabel : copy.freeLabel}`
+        }
+        tone={free >= 3 ? "ok" : free >= 1 ? "wait" : "muted"}
+      />
+    );
+  }
+  return (
+    <StatusMark
+      label={status === "confirmed" ? copy.statusConfirmed : copy.statusPending}
+      tone={status === "confirmed" ? "ok" : "wait"}
+    />
   );
 }
 

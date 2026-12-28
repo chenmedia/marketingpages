@@ -145,8 +145,6 @@ function fromIcs(event: IcsEvent): AgendaEvent {
     status: event.status,
     crew: event.crew,
     assigned: event.assigned,
-    ...(event.photoCount !== undefined ? { photo_count: event.photoCount } : {}),
-    ...(event.videoCount !== undefined ? { video_count: event.videoCount } : {}),
   };
 }
 

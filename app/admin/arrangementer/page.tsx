@@ -75,10 +75,10 @@ function CalendarSyncStatus({
         </li>
       </ol>
       <p className="mt-3 text-sm text-smoke">
-        Valgfritt i beskrivelsen på hendelsen: <code>FOTO: 2</code>,{" "}
-        <code>VIDEO: 1</code> eller <code>2 foto, 1 video</code>, og{" "}
-        <code>TEAM: KC, TW</code>. Uten disse linjene vises raden uten antall
-        og uten initialer.
+        Valgfritt i beskrivelsen på hendelsen: <code>TEAM: KC, TW</code> viser
+        initialene. <code>CREW: 2</code> brukes bare når AGENDA_TEAM_SIZE er
+        satt. <code>STATUS: pending</code> viser raden som reservert. Uten
+        TEAM står raden uten initialer.
       </p>
     </section>
   );
