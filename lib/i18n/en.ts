@@ -164,8 +164,8 @@ export const en: Dictionary = {
   },
   about: {
     label: "Who is Chen Media",
-    heading: "Led by Kai Chen.",
-    headingAccent: "A handpicked team behind every production.",
+    heading: "Every production.",
+    headingAccent: "A handpicked team of specialists.",
     body: "Chen Media is led by Kai Chen with his experience up front, backed by a broad extended network of photographers, filmmakers, and specialists — each an expert in their craft. Together we deliver from start to finish, from planning and production to final delivery.",
     workLabel: "How we work",
     workLead:
