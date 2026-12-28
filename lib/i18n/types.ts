@@ -160,6 +160,10 @@ export interface Dictionary {
       statusConfirmed: string;
       statusPending: string;
       statusDelivered: string;
+      photoLabel: string;
+      photoLabelOne: string;
+      videoLabel: string;
+      videoLabelOne: string;
       scrollHint: string;
     };
     form: {

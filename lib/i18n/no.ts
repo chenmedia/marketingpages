@@ -233,6 +233,10 @@ export const no: Dictionary = {
       statusConfirmed: "Bekreftet",
       statusPending: "Reservert",
       statusDelivered: "Levert",
+      photoLabel: "foto",
+      photoLabelOne: "foto",
+      videoLabel: "video",
+      videoLabelOne: "video",
       scrollHint: "scroll ▾",
     },
     form: {

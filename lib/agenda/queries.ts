@@ -144,7 +144,9 @@ function fromIcs(event: IcsEvent): AgendaEvent {
     location_en: event.locationEn,
     status: event.status,
     crew: event.crew,
-    assigned: [],
+    assigned: event.assigned,
+    ...(event.photoCount !== undefined ? { photo_count: event.photoCount } : {}),
+    ...(event.videoCount !== undefined ? { video_count: event.videoCount } : {}),
   };
 }
 

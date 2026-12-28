@@ -74,6 +74,12 @@ function CalendarSyncStatus({
           er aktive. Deretter oppdateres kalenderen automatisk hvert 15. minutt.
         </li>
       </ol>
+      <p className="mt-3 text-sm text-smoke">
+        Valgfritt i beskrivelsen på hendelsen: <code>FOTO: 2</code>,{" "}
+        <code>VIDEO: 1</code> eller <code>2 foto, 1 video</code>, og{" "}
+        <code>TEAM: KC, TW</code>. Uten disse linjene vises raden uten antall
+        og uten initialer.
+      </p>
     </section>
   );
 }

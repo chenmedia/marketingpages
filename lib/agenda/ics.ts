@@ -19,8 +19,12 @@ export type IcsEvent = {
   status: IcsStatus;
   titleEn: string | null;
   locationEn: string | null;
-  /** Antall bookede når DESCRIPTION har CREW. null når feltet mangler. */
+  /** Antall bookede når DESCRIPTION har CREW, eller summen av foto og video. */
   crew: number | null;
+  /** Utelates når beskrivelsen ikke oppgir antallet. Aldri et gjettet tall. */
+  photoCount?: number;
+  videoCount?: number;
+  assigned: { initials: string; name: string }[];
 };
 
 export type ParseIcsOptions = {
@@ -290,6 +294,9 @@ function materialize(event: RawEvent): IcsEvent | null {
     titleEn: keys.titleEn,
     locationEn: keys.locationEn,
     crew: keys.crew,
+    ...(keys.photoCount !== undefined ? { photoCount: keys.photoCount } : {}),
+    ...(keys.videoCount !== undefined ? { videoCount: keys.videoCount } : {}),
+    assigned: keys.assigned,
   };
 }
 
@@ -302,29 +309,104 @@ function readDescriptionKeys(description: string): {
   titleEn: string | null;
   locationEn: string | null;
   crew: number | null;
+  photoCount?: number;
+  videoCount?: number;
+  assigned: { initials: string; name: string }[];
   pending: boolean;
 } {
   let titleEn: string | null = null;
   let locationEn: string | null = null;
   let crew: number | null = null;
+  let photoCount: number | undefined;
+  let videoCount: number | undefined;
+  let photoExplicit = false;
+  let videoExplicit = false;
+  let assigned: { initials: string; name: string }[] = [];
   let pending = false;
 
   for (const raw of description.split("\n")) {
-    const match = /^(EN|LOCATION_EN|CREW|STATUS)\s*:\s*(.*)$/i.exec(raw.trim());
+    const line = raw.trim();
+    const match = /^(EN|LOCATION_EN|CREW|STATUS|FOTO|PHOTO|VIDEO|FILM|TEAM)\s*:\s*(.*)$/i.exec(
+      line
+    );
     if (!match) continue;
     const key = match[1].toUpperCase();
     const value = match[2].trim();
     if (key === "EN" && value) titleEn = value;
     else if (key === "LOCATION_EN" && value) locationEn = value;
     else if (key === "CREW") {
-      const n = /^(\d+)/.exec(value);
-      if (n) crew = Number(n[1]);
+      const n = positiveCount(value);
+      if (n !== undefined) crew = n;
+    } else if (key === "FOTO" || key === "PHOTO") {
+      photoExplicit = true;
+      photoCount = positiveCount(value);
+    } else if (key === "VIDEO" || key === "FILM") {
+      videoExplicit = true;
+      videoCount = positiveCount(value);
+    } else if (key === "TEAM") {
+      assigned = parseTeam(value);
     } else if (key === "STATUS" && /^pending$/i.test(value)) {
       pending = true;
     }
   }
 
-  return { titleEn, locationEn, crew, pending };
+  // Korttekst som «2 foto, 1 video» brukes bare når den eksplisitte nøkkelen mangler.
+  if (!photoExplicit) photoCount = proseCount(description, "foto|photos?|bilder");
+  if (!videoExplicit) videoCount = proseCount(description, "video(?:er)?|film(?:er)?");
+
+  if (crew === null && (photoCount !== undefined || videoCount !== undefined)) {
+    crew = (photoCount ?? 0) + (videoCount ?? 0);
+  }
+
+  return {
+    titleEn,
+    locationEn,
+    crew,
+    photoCount,
+    videoCount,
+    assigned,
+    pending,
+  };
+}
+
+function positiveCount(value: string): number | undefined {
+  const match = /^(\d+)/.exec(value.trim());
+  if (!match) return undefined;
+  const n = Number(match[1]);
+  return n > 0 ? n : undefined;
+}
+
+function proseCount(description: string, words: string): number | undefined {
+  const match = new RegExp(`(?:^|[^\\d])(\\d+)\\s*(?:${words})\\b`, "i").exec(description);
+  if (!match) return undefined;
+  const n = Number(match[1]);
+  return n > 0 ? n : undefined;
+}
+
+function parseTeam(value: string): { initials: string; name: string }[] {
+  return value
+    .split(",")
+    .map((part) => personFromToken(part))
+    .filter((person): person is { initials: string; name: string } => person !== null);
+}
+
+function personFromToken(token: string): { initials: string; name: string } | null {
+  const name = token.trim();
+  if (!name) return null;
+  if (/^\p{L}{1,3}$/u.test(name)) {
+    const initials = name.toLocaleUpperCase("nb-NO");
+    return { initials, name: initials };
+  }
+  const parts = name.split(/\s+/).filter(Boolean);
+  const first = parts[0] ?? "";
+  const last = parts.length > 1 ? parts[parts.length - 1] : first;
+  const initials = (
+    parts.length > 1
+      ? `${first[0] ?? ""}${last[0] ?? ""}`
+      : first.slice(0, 2)
+  ).toLocaleUpperCase("nb-NO");
+  if (!initials) return null;
+  return { initials, name };
 }
 
 function parseContentLine(line: string): ContentLine | null {
