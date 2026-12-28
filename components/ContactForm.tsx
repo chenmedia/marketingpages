@@ -113,7 +113,7 @@ export default function ContactForm({
 
   if (state.ok) {
     return (
-      <div role="status" className={`${card} items-center justify-center text-center`}>
+      <div id="kontaktskjema" role="status" className={`${card} items-center justify-center text-center`}>
         <p className="text-2xl" aria-hidden="true">
           <span className="text-green-400">✓</span>
         </p>
@@ -124,7 +124,7 @@ export default function ContactForm({
   }
 
   return (
-    <form action={action} className={card}>
+    <form id="kontaktskjema" action={action} className={card}>
       <input type="hidden" name="locale" value={locale} />
       <input type="hidden" name="sourcePath" value={sourcePath} />
       <input type="hidden" name="renderedAt" ref={renderedAt} defaultValue="" />

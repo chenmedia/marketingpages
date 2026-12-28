@@ -35,6 +35,18 @@ function refreshAgenda() {
   revalidatePath("/admin");
 }
 
+/*
+  Manuell synk. updateTag tømmer cachen med én gang, så statusboksen viser
+  det nye tallet. revalidateTag med «max» er den offentlige profilen: sidene
+  får ferske data ved neste visning, uten å blokkere på hentingen.
+*/
+export async function syncAgendaNow() {
+  await requireAdmin();
+  updateTag(AGENDA_TAG);
+  revalidateTag(AGENDA_TAG, "max");
+  revalidatePath("/admin/arrangementer");
+}
+
 export async function saveEvent(
   _prev: FormState,
   form: FormData

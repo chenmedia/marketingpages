@@ -97,7 +97,13 @@ Statistikkflisene ligger i `site_stats` med hans egne tall og redigeres på
 ## Offentlig visning
 
 Kalenderen på nettstedet styres av `SHOW_CALENDAR` i `lib/public-flags.ts`.
-Den er `false`, så widgeten rendres ikke selv om `agenda_public()` har rader.
+Den er av som standard, og slås på med `SHOW_CALENDAR=true` eller
+`NEXT_PUBLIC_SHOW_CALENDAR=true`. Uten bryteren rendres ikke widgeten, selv om
+`agenda_public()` eller iCal-feeden har rader.
+
+Når `AGENDA_ICS_URL` er satt, leser widgeten den offentlige Google-kalenderen.
+Se `docs/google-calendar-sync.md`. Uten den adressen brukes `agenda_public()`
+for kommende oppdrag.
 Bildene i repoet vinner over `site_images` så lenge `USE_SITE_IMAGES` i samme
 fil er `false`.
 
@@ -112,7 +118,8 @@ fra repoet.
 
 1. **Fravær.** `kind = 'internal'` gjør at ferie allerede kan registreres uten
    skjemaendring. Uten det teller kapasiteten bare bookinger, og lyver.
-2. **ICS-feed** så Kai abonnerer på kalenderen i Google Calendar.
+2. **ICS-feed ut** så Kai kan abonnere på Supabase-kalenderen i Google Calendar.
+   Innlesing fra Google er beskrevet i `docs/google-calendar-sync.md`.
 3. **Hent migrasjonene** med `supabase db pull` når det finnes tilgang, så
    `submit_enquiry` og IP-nullingen kan leses i repoet. Ikke gjør det uten
    tilgang, og ikke endre Supabase herfra.

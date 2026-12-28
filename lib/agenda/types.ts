@@ -22,6 +22,42 @@ export type AgendaRow = {
   */
 };
 
+/** Offentlig oppdrag slik widgeten viser det, fra iCal eller Supabase. */
+export type AgendaEvent = {
+  id: string;
+  starts_on: string;
+  ends_on: string;
+  title_no: string;
+  title_en: string;
+  location_no: string;
+  location_en: string | null;
+  status: "confirmed" | "pending";
+  /**
+   * Bookede personer når kilden faktisk oppgir det (CREW eller tildelte
+   * fotografer). null betyr at vi ikke vet, og da vises ingen ledig-telling.
+   */
+  crew: number | null;
+  assigned: { initials: string; name: string }[];
+};
+
+export type AgendaSource = "ics" | "supabase" | "none";
+
+export type AgendaError =
+  | "invalid-url"
+  | "timeout"
+  | "http"
+  | "parse"
+  | "unavailable";
+
+export type AgendaData = {
+  source: AgendaSource;
+  upcoming: AgendaEvent[];
+  completedThisYear: AgendaEvent[];
+  /** Kun satt når AGENDA_TEAM_SIZE er et positivt heltall. */
+  teamSize: number | null;
+  error: AgendaError | null;
+};
+
 export type Photographer = {
   id: string;
   display_name: string;
