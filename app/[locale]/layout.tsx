@@ -12,6 +12,7 @@ import StickyBar from "@/components/StickyBar";
 const jakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
   subsets: ["latin", "latin-ext"],
+  style: ["normal", "italic"],
 });
 
 export function generateStaticParams() {

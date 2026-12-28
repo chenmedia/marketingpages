@@ -264,10 +264,11 @@ export const SLOTS: SlotDef[] = [
   {
     slot: "om-portrett",
     group: "Forsiden, om oss",
-    label: "Arbeidsbilde til Kai leverer portrett",
-    ratio: "4:5",
-    fallback: "/portfolio/event/obf-4.webp",
-    fallbackAlt: "Deltakere i samtale på et arrangement",
+    label: "Stående scenebilde i «Hvem er Chen Media»",
+    ratio: "3:4",
+    fallback: "/portfolio/event/snap-focus-3.webp",
+    fallbackAlt: "Foredragsholder presenterer en skaperprofil på Snapchat under Snap School",
+    fallbackFocal: [0.52, 0.34],
   },
 
   // Forsiden, publikum: ett bilde per målgruppe, valgt så bildet viser det tittelen sier

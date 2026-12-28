@@ -77,9 +77,6 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
   if (!isLocale(locale)) notFound();
   const dict = getDictionary(locale);
   const base = localeBase(locale);
-  const steps = [dict.process.steps[0], dict.process.steps[2], dict.process.steps[3]].filter(
-    (step) => step !== undefined,
-  );
 
   return (
     <>
@@ -186,38 +183,57 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         </div>
       </section>
 
-      <section id="om" className="scroll-mt-24 bg-shell">
-        <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-12">
-          <figure className="relative mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none">
+      <section id="om" className="scroll-mt-24 bg-ink text-cream">
+        <div className="mx-auto grid max-w-6xl items-stretch gap-10 px-4 py-20 sm:px-6 sm:py-24 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-16 lg:py-28">
+          <figure className="relative min-w-0 lg:min-h-[34rem]">
             <PlaceholderImage
               slot="om-portrett"
               locale={locale}
-              label={dict.about.portraitCaption}
-              sizes="(max-width: 1024px) 28rem, 40vw"
-              className="aspect-[4/5] w-full rounded-2xl"
+              label={dict.about.portraitAlt}
+              sizes="(max-width: 1024px) 100vw, 42vw"
+              className="aspect-[3/4] w-full lg:absolute lg:inset-0 lg:aspect-auto lg:h-full"
             />
-            <figcaption className="meta-label absolute bottom-3 left-3 rounded-full bg-ink/75 px-3 py-1.5 text-cream">
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-ink/80 to-transparent"
+            />
+            <figcaption className="meta-label absolute bottom-4 left-4 max-w-[85%] text-cream/90">
               {dict.about.portraitCaption}
             </figcaption>
           </figure>
-          <div className="lg:col-span-7">
-            <SectionLabel number="04">{dict.about.label}</SectionLabel>
-            <h2 className="display mt-4 text-4xl text-balance sm:text-5xl">{dict.about.heading}</h2>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-pretty">{dict.about.body[0]}</p>
-            <ol className="mt-8 max-w-xl border-t border-ink/15">
-              {steps.map((step) => (
-                <li key={step.number} className="border-b border-ink/15 py-4">
-                  <p className="meta-label text-smoke">{step.title}</p>
-                  <p className="mt-1 text-base leading-relaxed text-smoke">{step.body}</p>
-                </li>
-              ))}
-            </ol>
-            <Link
-              href={`${base}#kontakt`}
-              className="meta-label mt-8 inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-cream"
-            >
-              {dict.about.cta}
-            </Link>
+          <div className="flex min-w-0 flex-col justify-center lg:py-4">
+            <p className="meta-label tracking-[0.18em] text-sand">{dict.about.label}</p>
+            <h2 className="mt-5 text-4xl font-medium leading-[1.12] tracking-[-0.03em] text-balance sm:text-5xl">
+              {dict.about.heading}
+              <span className="mt-2 block font-normal italic text-sand">{dict.about.headingAccent}</span>
+            </h2>
+            <div aria-hidden className="mt-8 h-px w-10 bg-cream/35" />
+            <p className="mt-8 max-w-xl text-base leading-relaxed text-pretty text-cream/85 sm:text-lg">
+              {dict.about.body}
+            </p>
+            <p className="meta-label mt-10 tracking-[0.18em] text-sand">{dict.about.workLabel}</p>
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-pretty text-cream/80">
+              {dict.about.workLead}
+              <Link
+                href={localePath(locale, "/prosjekter")}
+                className="underline decoration-cream/50 underline-offset-4 hover:decoration-cream"
+              >
+                {dict.about.projectsLink}
+              </Link>
+              {dict.about.workJoin}
+              <Link
+                href={`${base}#kontakt`}
+                className="underline decoration-cream/50 underline-offset-4 hover:decoration-cream"
+              >
+                {dict.about.contactLink}
+              </Link>
+              {dict.about.workEnd}
+            </p>
+            <div aria-hidden className="mt-12 h-px w-full bg-cream/15" />
+            <p className="meta-label mt-5 tracking-[0.16em] text-sand">
+              {dict.about.footnote[0]}
+              <span className="mt-2 block">{dict.about.footnote[1]}</span>
+            </p>
           </div>
         </div>
       </section>

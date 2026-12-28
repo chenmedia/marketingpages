@@ -110,14 +110,20 @@ export interface Dictionary {
   about: {
     label: string;
     heading: string;
-    body: string[];
-    /** Den sterkeste setningen, vist som sitat under brødteksten */
-    quote: string;
-    facts: { value: string; caption: string }[];
-    /** Bildetekst på portrettet */
+    /** Kursiv andrelinje under hovedoverskriften */
+    headingAccent: string;
+    body: string;
+    workLabel: string;
+    /** Teksten før de to lenkene i «slik jobber vi» */
+    workLead: string;
+    projectsLink: string;
+    workJoin: string;
+    contactLink: string;
+    workEnd: string;
+    /** Faktabasert bildetekst, motivet i bildet */
     portraitCaption: string;
-    /** Lenke til kontaktskjemaet */
-    cta: string;
+    portraitAlt: string;
+    footnote: readonly [string, string];
   };
   audience: {
     label: string;

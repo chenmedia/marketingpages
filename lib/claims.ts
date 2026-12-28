@@ -3,7 +3,7 @@
 
   «10+ års erfaring» er tatt bort fra hero og fra faktafeltet under «Om oss».
   Tallet var ikke kildebelagt. Skal det tilbake, legg inn en bekreftet verdi
-  i lib/i18n/no.ts og lib/i18n/en.ts (hero.polaroidBadge og about.facts).
+  i lib/i18n/no.ts og lib/i18n/en.ts (hero.polaroidBadge).
 
   TODO(kai): Svartid er fortsatt uten fast frist. Se REPLY_PROMISE under.
 */
