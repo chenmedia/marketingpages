@@ -513,8 +513,8 @@ export function projectsIn(key: CategoryKey): PhotoProject[] {
 */
 export const FEATURED_CASES = [
   { id: "obf", image: 3 },
-  { id: "snap-session-carls", image: 1 },
-  { id: "startuplab-oiw", image: 1 },
+  { id: "snap-session-carls", image: 6 },
+  { id: "startuplab-oiw", image: 2 },
 ] as const;
 
 export function featuredCases(): { project: PhotoProject; image: number }[] {

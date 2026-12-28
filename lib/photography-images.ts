@@ -800,12 +800,12 @@ export const PROJECT_IMAGES: Record<string, ProjectImage[]> = {
       "width": 1800,
       "height": 1200,
       "focal": [
-        0.5,
-        0.45
+        0.48,
+        0.5
       ],
       "alt": {
-        "no": "Åpning av et arrangement under Oslo Innovation Week",
-        "en": "Opening of an event during Oslo Innovation Week"
+        "no": "To foredragsholdere på den røde scenen, sett bakfra mot balkongene",
+        "en": "Two speakers on the red stage, seen from behind toward the balconies"
       }
     },
     {
@@ -1050,7 +1050,7 @@ export const PROJECT_IMAGES: Record<string, ProjectImage[]> = {
       "src": "/portfolio/snap-session-carls/snap-session-carls-6.webp",
       "width": 1800,
       "height": 1199,
-      "focal": [0.55, 0.4],
+      "focal": [0.42, 0.35],
       "alt": {
         "no": "Foredragsholder på scenen under Snap Session",
         "en": "A speaker on stage at Snap Session"
