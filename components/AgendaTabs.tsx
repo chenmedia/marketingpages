@@ -11,6 +11,9 @@ type TabId = "upcoming" | "year" | "availability";
 
 const CONTACT_FORM_ID = "kontaktskjema";
 
+export const AGENDA_CARD =
+  "rounded-2xl border border-cream/[0.12] bg-ink/80 p-5 shadow-2xl shadow-black/40 backdrop-blur-md";
+
 export default function AgendaTabs({
   copy,
   locale,
@@ -46,15 +49,12 @@ export default function AgendaTabs({
   }
 
   return (
-    <div
-      data-testid="agenda-widget"
-      className="rounded-2xl border border-cream/15 bg-cream/5 p-5"
-    >
+    <div data-testid="agenda-widget" className={AGENDA_CARD}>
       <div
         role="tablist"
         aria-label={copy.tabsLabel}
         onKeyDown={onTabKey}
-        className="mb-4 grid grid-cols-3 gap-1 rounded-full border border-cream/15 bg-ink/40 p-1"
+        className="mb-4 grid grid-cols-3 gap-1 rounded-full border border-cream/10 bg-cream/[0.06] p-1"
       >
         {tabs.map((item) => {
           const selected = item.id === tab;
@@ -68,8 +68,10 @@ export default function AgendaTabs({
               aria-controls={`${baseId}-panel-${item.id}`}
               tabIndex={selected ? 0 : -1}
               onClick={() => setTab(item.id)}
-              className={`rounded-full px-1 py-1.5 text-center text-[11px] font-semibold leading-tight transition-colors ${
-                selected ? "bg-cream text-ink" : "text-sand hover:text-cream"
+              className={`rounded-full px-1 py-1.5 text-center text-[11px] font-semibold leading-tight transition-all duration-200 ${
+                selected
+                  ? "bg-cream text-ink shadow-sm"
+                  : "text-sand hover:text-cream"
               }`}
             >
               {item.label}
@@ -82,6 +84,7 @@ export default function AgendaTabs({
         role="tabpanel"
         id={`${baseId}-panel-${tab}`}
         aria-labelledby={`${baseId}-${tab}`}
+        className="flex min-h-[22.5rem] flex-col"
       >
         {tab === "upcoming" && (
           <UpcomingPanel
@@ -128,13 +131,15 @@ function UpcomingPanel({
         </div>
         <div className="flex items-center gap-1.5">
           {confirmed > 0 && (
-            <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-green-500/25 bg-green-500/15 px-2 py-0.5 text-[10px] font-semibold text-green-400">
-              ✓ {confirmed} {copy.confirmedLabel}
+            <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-emerald-400/20 bg-emerald-400/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">
+              <span className="size-1.5 rounded-full bg-emerald-300" />
+              {confirmed} {copy.confirmedLabel}
             </span>
           )}
           {pending > 0 && (
-            <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-amber-500/25 bg-amber-500/15 px-2 py-0.5 text-[10px] font-semibold text-amber-400">
-              ◔ {pending} {copy.pendingLabel}
+            <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-amber-300/20 bg-amber-300/10 px-2 py-0.5 text-[10px] font-semibold text-amber-200">
+              <span className="size-1.5 rounded-full bg-amber-200" />
+              {pending} {copy.pendingLabel}
             </span>
           )}
         </div>
@@ -149,7 +154,7 @@ function UpcomingPanel({
         empty={copy.emptyLabel}
       />
 
-      <p className="mt-1 border-t border-cream/10 pt-3 text-[11px] leading-relaxed text-sand">
+      <p className="mt-auto border-t border-cream/10 pt-3 text-[11px] leading-relaxed text-sand">
         {copy.autoNote}
       </p>
       {teamSize !== null && (
@@ -172,31 +177,31 @@ function YearPanel({
   year: number;
   rows: AgendaEvent[];
 }) {
-  const delivered = rows.filter((row) => row.status === "confirmed").length;
+  const delivered = rows.filter((row) => row.status === "confirmed");
 
   return (
     <>
-      {delivered > 0 && (
-        <div className="mb-3">
-          <p className="text-3xl font-extrabold leading-none">{delivered}</p>
-          <p className="mt-1 text-sm text-sand">
-            {(delivered === 1 ? copy.yearCountOne : copy.yearCount)
-              .replace("{count}", String(delivered))
-              .replace("{year}", String(year))}
+      {delivered.length > 0 && (
+        <div className="mb-3 flex items-end gap-3 border-b border-cream/10 pb-3">
+          <p className="text-4xl font-extrabold leading-none tabular-nums">
+            {delivered.length}
+          </p>
+          <p className="pb-0.5 text-sm leading-snug text-sand">
+            {(delivered.length === 1 ? copy.yearSummaryOne : copy.yearSummary).replace(
+              "{year}",
+              String(year)
+            )}
           </p>
         </div>
       )}
-      <p className="mb-2 text-[11px] font-bold uppercase tracking-widest text-bone">
-        {copy.yearIntro.replace("{year}", String(year))}
-      </p>
       <EventList
         copy={copy}
         locale={locale}
         year={year}
         teamSize={null}
-        rows={rows}
+        rows={delivered}
         empty={copy.yearEmpty}
-        showStatus
+        delivered
       />
     </>
   );
@@ -218,17 +223,35 @@ function AvailabilityPanel({ copy }: { copy: AgendaCopy }) {
   }
 
   return (
-    <div className="py-4 text-center">
-      <p className="text-lg font-bold leading-tight">{copy.availTitle}</p>
+    <div className="flex flex-1 flex-col items-center justify-center px-2 py-4 text-center">
+      <p className="mb-4 flex items-center gap-2 text-[11px] font-bold uppercase tracking-widest text-bone">
+        <LiveDot />
+        {copy.availEyebrow}
+      </p>
+      <p className="text-xl font-bold leading-tight tracking-tight">{copy.availTitle}</p>
       <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-sand">
         {copy.availBody}
       </p>
       <button
         type="button"
         onClick={checkDate}
-        className="mt-5 rounded-full bg-cream px-5 py-2.5 text-sm font-bold text-ink transition-colors hover:bg-bone"
+        className="group mt-6 inline-flex items-center gap-3 rounded-full bg-cream py-2 pl-5 pr-2 text-sm font-semibold text-ink transition-colors hover:bg-bone"
       >
         {copy.availCta}
+        <span
+          aria-hidden
+          className="flex size-7 items-center justify-center rounded-full bg-ink text-cream transition-transform group-hover:translate-y-0.5"
+        >
+          <svg viewBox="0 0 16 16" fill="none" className="size-3">
+            <path
+              d="M8 3v10M8 13l-4-4M8 13l4-4"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </span>
       </button>
     </div>
   );
@@ -241,7 +264,7 @@ function EventList({
   teamSize,
   rows,
   empty,
-  showStatus = false,
+  delivered = false,
 }: {
   copy: AgendaCopy;
   locale: Locale;
@@ -249,11 +272,13 @@ function EventList({
   teamSize: number | null;
   rows: AgendaEvent[];
   empty: string;
-  showStatus?: boolean;
+  delivered?: boolean;
 }) {
+  const canScroll = rows.length > 4;
+
   return (
     <div className="relative">
-      <div className="max-h-[236px] divide-y divide-cream/5 overflow-y-auto pr-1.5 [scrollbar-width:thin]">
+      <div className="max-h-[236px] overflow-y-auto pr-1.5 [scrollbar-width:thin]">
         {rows.length === 0 ? (
           <p className="py-10 text-center text-sm text-sand">{empty}</p>
         ) : (
@@ -265,21 +290,24 @@ function EventList({
               year={year}
               teamSize={teamSize}
               row={row}
-              showStatus={showStatus}
+              delivered={delivered}
             />
           ))
         )}
       </div>
-      {rows.length > 0 && (
-        <div
-          aria-hidden
-          className="pointer-events-none absolute bottom-0 left-0 right-1.5 h-8 bg-gradient-to-t from-ink to-transparent"
-        />
-      )}
-      {rows.length > 4 && (
-        <div aria-hidden className="pointer-events-none absolute bottom-1 right-3 text-[10px] text-sand">
-          {copy.scrollHint}
-        </div>
+      {canScroll && (
+        <>
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-x-0 bottom-5 h-10 bg-gradient-to-t from-ink/80 to-transparent"
+          />
+          <p
+            aria-hidden
+            className="mt-1 text-right text-[10px] tracking-wide text-sand/70"
+          >
+            {copy.scrollHint}
+          </p>
+        </>
       )}
     </div>
   );
@@ -291,14 +319,14 @@ function EventRow({
   year,
   teamSize,
   row,
-  showStatus,
+  delivered,
 }: {
   copy: AgendaCopy;
   locale: Locale;
   year: number;
   teamSize: number | null;
   row: AgendaEvent;
-  showStatus: boolean;
+  delivered: boolean;
 }) {
   const chip = chipLabel(row.starts_on, row.ends_on, locale);
   const title = locale === "no" ? row.title_no : row.title_en || row.title_no;
@@ -311,9 +339,9 @@ function EventRow({
       : null;
 
   return (
-    <div className="flex items-center gap-3 py-2">
+    <div className="flex items-center gap-3 rounded-xl px-1 py-2 transition-colors hover:bg-cream/[0.04]">
       <div
-        className="w-11 shrink-0 rounded-lg border border-cream/10 bg-cream/10 py-1 text-center"
+        className="w-12 shrink-0 rounded-lg border border-cream/10 bg-cream/[0.07] py-1 text-center tabular-nums"
         aria-label={`${row.starts_on} til ${row.ends_on}`}
       >
         <div
@@ -351,30 +379,46 @@ function EventRow({
         </span>
       )}
 
-      {free !== null && !showStatus ? (
-        <span
-          className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-[11px] font-semibold ${
-            free >= 3 ? "text-green-400" : free >= 1 ? "text-amber-400" : "text-sand"
-          }`}
-        >
-          <span
-            className={`size-1.5 rounded-full ${
-              free >= 3 ? "bg-green-400" : free >= 1 ? "bg-amber-400" : "bg-sand"
-            }`}
-          />
-          {free === 0
-            ? copy.fullLabel
-            : `${free} ${free === 1 ? copy.freeOneLabel : copy.freeLabel}`}
-        </span>
+      {delivered ? (
+        <StatusMark label={copy.statusDelivered} tone="muted" />
+      ) : free !== null ? (
+        <StatusMark
+          label={
+            free === 0
+              ? copy.fullLabel
+              : `${free} ${free === 1 ? copy.freeOneLabel : copy.freeLabel}`
+          }
+          tone={free >= 3 ? "ok" : free >= 1 ? "wait" : "muted"}
+        />
       ) : (
-        <span
-          className={`shrink-0 whitespace-nowrap text-[11px] font-semibold ${
-            row.status === "confirmed" ? "text-green-400" : "text-amber-400"
-          }`}
-        >
-          {row.status === "confirmed" ? copy.statusConfirmed : copy.statusPending}
-        </span>
+        <StatusMark
+          label={row.status === "confirmed" ? copy.statusConfirmed : copy.statusPending}
+          tone={row.status === "confirmed" ? "ok" : "wait"}
+        />
       )}
     </div>
+  );
+}
+
+function StatusMark({
+  label,
+  tone,
+}: {
+  label: string;
+  tone: "ok" | "wait" | "muted";
+}) {
+  const dot =
+    tone === "ok"
+      ? "bg-emerald-300/80"
+      : tone === "wait"
+        ? "bg-amber-200/80"
+        : "bg-sand";
+  const text = tone === "muted" ? "text-sand" : "text-bone";
+
+  return (
+    <span className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-[11px] font-medium ${text}`}>
+      <span className={`size-1.5 rounded-full ${dot}`} />
+      {label}
+    </span>
   );
 }

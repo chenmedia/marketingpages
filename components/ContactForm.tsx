@@ -106,7 +106,7 @@ export default function ContactForm({
   const sourcePath = publicPath(usePathname());
 
   const card =
-    "flex h-full flex-col gap-4 rounded-2xl border border-cream/15 bg-cream/5 p-8 shadow-2xl shadow-black/40";
+    "flex h-full flex-col gap-4 rounded-2xl border border-cream/[0.12] bg-ink/80 p-8 shadow-2xl shadow-black/40 backdrop-blur-md";
 
   const field =
     "w-full rounded-lg border border-cream/20 bg-cream/10 px-4 py-3 text-sm text-cream placeholder:text-sand focus:border-transparent focus:outline-none focus:ring-2 focus:ring-cream";

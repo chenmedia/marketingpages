@@ -2,7 +2,7 @@ import type { Dictionary, Locale } from "@/lib/i18n";
 import { getAgendaData } from "@/lib/agenda/queries";
 import { SHOW_CALENDAR } from "@/lib/public-flags";
 import { todayInOslo, yearOf } from "@/lib/agenda/date";
-import AgendaTabs from "./AgendaTabs";
+import AgendaTabs, { AGENDA_CARD } from "./AgendaTabs";
 
 /*
   Kalenderwidgeten. Async Server Component som henter selv, slik at ingen av
@@ -43,7 +43,7 @@ export default async function AgendaWidget({
 /** Samme høyde som listen, så det ikke hopper når dataen lander. */
 export function AgendaSkeleton() {
   return (
-    <div className="rounded-2xl border border-cream/15 bg-cream/5 p-5">
+    <div className={AGENDA_CARD}>
       <div className="mb-3 h-4 w-40 animate-pulse rounded bg-cream/10" />
       <div className="space-y-2">
         {[0, 1, 2, 3, 4].map((i) => (

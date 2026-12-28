@@ -150,15 +150,16 @@ export interface Dictionary {
       tabUpcoming: string;
       tabYear: string;
       tabAvailability: string;
-      yearIntro: string;
-      yearCount: string;
-      yearCountOne: string;
+      yearSummary: string;
+      yearSummaryOne: string;
       yearEmpty: string;
+      availEyebrow: string;
       availTitle: string;
       availBody: string;
       availCta: string;
       statusConfirmed: string;
       statusPending: string;
+      statusDelivered: string;
       scrollHint: string;
     };
     form: {
