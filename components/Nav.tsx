@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { localePath, type Dictionary, type Locale } from "@/lib/i18n";
 import { PHOTO_BASE_PATH, PHOTO_UI } from "@/lib/photography";
+import { newsPath } from "@/lib/site";
 import { VIDEO_BASE_PATH, VIDEO_UI } from "@/lib/video";
 import LocaleSwitch from "./LocaleSwitch";
 import CtaButton from "./CtaButton";
@@ -42,6 +43,7 @@ export default function Nav({
   */
   const links = [
     { href: localePath(locale, "/prosjekter"), label: dict.nav.projects },
+    { href: newsPath(locale), label: dict.nav.news },
     { href: `${home}#om`, label: dict.nav.about },
   ];
 

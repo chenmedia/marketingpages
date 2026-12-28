@@ -375,7 +375,6 @@ export const FEATURED_CASES = [
   { id: "obf", image: 3 },
   { id: "snap-focus", image: 1 },
   { id: "nio-foma", image: 2 },
-  { id: "slottsfjell", image: 3 },
 ] as const;
 
 export function featuredCases(): { project: PhotoProject; image: number }[] {

@@ -136,7 +136,16 @@ const PHOTO_SLOTS: SlotDef[] = [
 ];
 
 export const SLOTS: SlotDef[] = [
-  // Forsiden, hero
+  // Forsiden, åpningsbilde. Mennesker og rom i samme utsnitt.
+  {
+    slot: "hero-wide",
+    group: "Forsiden, hero",
+    label: "Åpningsbilde",
+    ratio: "bred",
+    fallback: "/portfolio/event/obf-1.webp",
+    fallbackAlt: "Panelsamtale på scenen under Oslo Business Forum foran en fullsatt sal",
+    fallbackFocal: [0.45, 0.55],
+  },
   {
     slot: "hero-1",
     group: "Forsiden, hero",

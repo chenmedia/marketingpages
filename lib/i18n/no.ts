@@ -40,15 +40,9 @@ export const no: Dictionary = {
   },
   hero: {
     badge: "Oslo · oppdrag i Norge og internasjonalt",
-    title: "Gjør mer ut av",
-    titleAccent: [
-      "arrangementet ditt.",
-      "konferansen.",
-      "lanseringen.",
-      "kick-offen.",
-      "festivalen.",
-    ],
-    lead: "Foto og film som fanger menneskene, stemningen og det dere vil formidle.\nInnholdet kan brukes lenge etter at arrangementet er over.",
+    title: "Foto og film for bedrifter og arrangementer",
+    titleAccent: "",
+    lead: "Vi fotograferer konferansen, filmer foredraget og klipper høydepunktene dere vil dele etterpå. Kai setter sammen teamet etter hva dere trenger.",
     ctaPrimary: "Fortell om prosjektet",
     ctaSecondary: "Se utvalgte prosjekter",
     clientsLabel: "Én fotograf, én videograf eller et helt medieteam, etter behov.",
@@ -115,8 +109,8 @@ export const no: Dictionary = {
   },
   work: {
     label: "Arbeidet vårt",
-    heading: "Fra konferanser og lanseringer til festivaler",
-    lead: "Fire oppdrag fra konferanser, lanseringer og festivaler.",
+    heading: "Utvalgte prosjekter",
+    lead: "Tre oppdrag: Oslo Business Forum, Snap Focus og NIO.",
     cards: [
       { title: "Fotografering", sub: "Konferanse, festival og portrett", slug: "fotografering" },
       {
@@ -340,7 +334,23 @@ export const no: Dictionary = {
     title: "Notater fra arbeidet.",
     lead: "Nytt fra Chen Media: prosjekter, erfaringer og ting vi har lært underveis.",
     readLabel: "Fra oppdraget",
-    entries: [],
+    entries: [
+      {
+        tag: "Eventfoto",
+        title: "Snap Focus: konferansen fra scenen, workshopene og salen",
+        body: "På Snap Focus fotograferte vi scenen, workshopene og salen. Bildene viser foredraget og folkene i rommet.",
+      },
+      {
+        tag: "Eventfilm",
+        title: "Eventfilm: stemningen i rommet, ikke bare programmet",
+        body: "En eventfilm skal vise hvordan det var å være der. Vi filmer foredrag, folk og rom, og klipper høydepunkter som kan deles etterpå.",
+      },
+      {
+        tag: "Bak kamera",
+        title: "Shot list før arrangementet",
+        body: "Før arrangementet går vi gjennom kjøreplanen og lager en shot list over øyeblikkene, personene og detaljene som må sikres.",
+      },
+    ],
   },
   ticker: { alt: "Utvalg fra arbeidet vårt" },
 };

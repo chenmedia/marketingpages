@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   LOCALE_COOKIE,
@@ -9,7 +8,7 @@ import {
   publicPath,
   type Locale,
 } from "@/lib/i18n";
-import { privacyPath } from "@/lib/site";
+import { newsPath, privacyPath } from "@/lib/site";
 
 /*
   Bytter språk og bevarer siden man står på (/fotografering ↔ /en/fotografering).
@@ -36,6 +35,7 @@ function rememberLocale(next: Locale) {
 function hrefFor(next: Locale, rest: string) {
   // Personvern har ulik sti per språk. localePath ville pekt på /en/personvern.
   if (rest === "/personvern" || rest === "/privacy") return privacyPath(next);
+  if (rest === "/nyheter" || rest === "/news") return newsPath(next);
   return localePath(next, rest);
 }
 
@@ -49,19 +49,29 @@ export default function LocaleSwitch({ locale }: { locale: Locale }) {
       className="meta-label flex shrink-0 items-center gap-0.5 rounded-full border border-ink/20 p-0.5 sm:gap-1 sm:p-1"
     >
       {locales.map((l) => (
-        <Link
+        <a
           key={l}
           href={hrefFor(l, rest)}
           hrefLang={l === "no" ? "nb" : "en"}
           lang={l === "no" ? "nb" : "en"}
-          onClick={() => rememberLocale(l)}
+          onClick={(event) => {
+            /*
+              Full sidelasting, ikke klientnavigasjon. Uten cookien sender
+              proxy.ts en engelsk nettleser fra den norske URL-en tilbake
+              til /en. En forhåndshentet omdirigering kan ellers vinne over
+              cookien som nettopp ble satt.
+            */
+            event.preventDefault();
+            rememberLocale(l);
+            window.location.assign(hrefFor(l, rest));
+          }}
           aria-current={l === locale ? "true" : undefined}
           className={`rounded-full px-1.5 py-1 transition-colors sm:px-2.5 ${
             l === locale ? "bg-ink text-cream" : "text-smoke hover:text-ink"
           }`}
         >
           {l.toUpperCase()}
-        </Link>
+        </a>
       ))}
     </div>
   );

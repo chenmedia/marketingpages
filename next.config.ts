@@ -108,6 +108,8 @@ const nextConfig: NextConfig = {
       ...alias("/videoproduksjon/mat", "/videoproduksjon/mat-og-drikke"),
       { source: "/privacy", destination: "/personvern", permanent: true },
       { source: "/en/personvern", destination: "/en/privacy", permanent: true },
+      { source: "/news", destination: "/nyheter", permanent: true },
+      { source: "/en/nyheter", destination: "/en/news", permanent: true },
     ];
   },
 };

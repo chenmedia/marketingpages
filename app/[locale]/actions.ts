@@ -139,7 +139,7 @@ export async function submitEnquiry(
     rettigheter her; et vanlig update feilet stille og lot enhver ekte
     henvendelse stå som «pending» selv når HubSpot hadde fått den.
   */
-  await supabase.rpc("mark_enquiry_delivery", {
+  const { error: markError } = await supabase.rpc("mark_enquiry_delivery", {
     p_id: id,
     p_hubspot_state: forwarded.ok ? "sent" : "failed",
     p_hubspot_error: forwarded.ok
@@ -147,6 +147,9 @@ export async function submitEnquiry(
       : forwarded.error,
     p_notified: notified.ok,
   });
+  if (markError) {
+    console.error("Kunne ikke merke videresendingen:", markError.message);
+  }
 
   revalidatePath("/admin/henvendelser");
   revalidatePath("/admin");
@@ -162,8 +165,8 @@ export async function submitEnquiry(
   SHA-256 kan reverseres med en full tabell, så uten ENQUIRY_IP_PEPPER er
   den obfuskering og ikke beskyttelse.
 
-  Den rå adressen lagres på raden og sendes til HubSpot som
-  context.ipAddress. Begge nulles etter 30 dager av submit_enquiry.
+  Den rå adressen lagres på raden i Supabase og sendes ikke til HubSpot
+  eller Slack. Den skal nulles etter 30 dager der.
 
   x-forwarded-for er en liste der klienten står først og hver proxy legger
   seg bakerst. På Vercel settes den av plattformen, så første ledd er den

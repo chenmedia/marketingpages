@@ -40,17 +40,11 @@ export const en: Dictionary = {
   },
   hero: {
     badge: "Oslo · assignments in Norway and abroad",
-    title: "Get more from",
-    titleAccent: [
-      "your event.",
-      "your conference.",
-      "your launch.",
-      "your kick-off.",
-      "your festival.",
-    ],
-    lead: "Photography and film that capture the people, the atmosphere and what you want to say.\nThe content can be used long after the event is over.",
-    ctaPrimary: "Tell us about the project",
-    ctaSecondary: "See selected projects",
+    title: "Photography and film for businesses and events",
+    titleAccent: "",
+    lead: "We photograph conferences, film talks and edit the highlights your team wants to share. Kai brings together the right crew for each project.",
+    ctaPrimary: "Tell us about your project",
+    ctaSecondary: "Explore our work",
     clientsLabel: "One photographer, one videographer or a full media team, as needed.",
     polaroidBadge: "",
   },
@@ -115,8 +109,8 @@ export const en: Dictionary = {
   },
   work: {
     label: "Our work",
-    heading: "From conferences and launches to festivals",
-    lead: "Four jobs from conferences, launches and festivals.",
+    heading: "Selected projects",
+    lead: "Three jobs: Oslo Business Forum, Snap Focus and NIO.",
     cards: [
       { title: "Photography", sub: "Conference, festival and portrait", slug: "fotografering" },
       {
@@ -340,7 +334,23 @@ export const en: Dictionary = {
     title: "Notes from the work.",
     lead: "News from Chen Media: projects, lessons and things we picked up along the way.",
     readLabel: "From the assignment",
-    entries: [],
+    entries: [
+      {
+        tag: "Event photo",
+        title: "Snap Focus: the conference from the stage, the workshops and the room",
+        body: "At Snap Focus we photographed the stage, the workshops and the room. The images show the talk and the people in the room.",
+      },
+      {
+        tag: "Event film",
+        title: "Event film: the feeling in the room, not only the programme",
+        body: "An event film should show what it was like to be there. We film talks, people and the room, and edit highlights that can be shared afterwards.",
+      },
+      {
+        tag: "Behind the camera",
+        title: "A shot list before the event",
+        body: "Before the event we go through the schedule and make a shot list of the moments, people and details that need to be secured.",
+      },
+    ],
   },
   ticker: { alt: "A selection of our work" },
 };

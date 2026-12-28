@@ -61,6 +61,11 @@ export function privacyPath(locale: Locale): string {
   return locale === "en" ? "/en/privacy" : "/personvern";
 }
 
+/** Nyheter har ulik sti per språk: /nyheter og /en/news. */
+export function newsPath(locale: Locale): string {
+  return locale === "en" ? "/en/news" : "/nyheter";
+}
+
 /*
   Bygger canonical + hreflang når de to språkene har ulike stier.
   `paths` er offentlige stier, allerede med eventuelt /en-prefiks.

@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { locales, localePath, type Locale } from "@/lib/i18n";
-import { privacyPath, siteUrl } from "@/lib/site";
+import { newsPath, privacyPath, siteUrl } from "@/lib/site";
 import {
   PHOTO_BASE_PATH,
   PHOTO_CATEGORIES,
@@ -57,5 +57,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...paths.flatMap((path) => neutral(path)),
     ...localized({ no: privacyPath("no"), en: privacyPath("en") }),
+    ...localized({ no: newsPath("no"), en: newsPath("en") }),
   ];
 }
