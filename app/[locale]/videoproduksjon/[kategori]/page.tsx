@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound, redirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import { getDictionary, isLocale, localePath } from "@/lib/i18n";
 import { alternatesFor } from "@/lib/site";
 import {
@@ -8,16 +8,14 @@ import {
   VIDEO_CATEGORIES,
   VIDEO_ENQUIRY,
   VIDEO_UI,
-  parseVimeo,
   videoCategoryBySlug,
   videoCategoryPath,
-  videoPosterSlot,
   publicVideoProjectsIn,
+  videoPosterSlot,
   videoTiles,
 } from "@/lib/video";
 import SectionLabel from "@/components/SectionLabel";
 import PlaceholderImage from "@/components/PlaceholderImage";
-import VideoEmbed from "@/components/VideoEmbed";
 import CategoryGrid from "@/components/CategoryGrid";
 import ContactCTA from "@/components/ContactCTA";
 import { enquiryFormFields } from "@/lib/enquiry-prompt";
@@ -40,7 +38,12 @@ export async function generateMetadata({
   if (!isLocale(locale) || !category) return {};
   const hasFilm = publicVideoProjectsIn(category.key).length > 0;
   return {
-    title: { absolute: `${category.title[locale]} | Chen Media` },
+    title: {
+      absolute:
+        locale === "no"
+          ? `${category.title[locale]} i Oslo | Chen Media`
+          : `${category.title[locale]} in Oslo | Chen Media`,
+    },
     description: category.teaser[locale],
     alternates: alternatesFor(locale, videoCategoryPath(category)),
     robots: hasFilm ? undefined : { index: false, follow: true },
@@ -56,7 +59,6 @@ export default async function VideoCategoryPage({
   const dict = getDictionary(locale);
   const ui = VIDEO_UI.category;
   const projects = publicVideoProjectsIn(category.key);
-  if (projects.length === 0) redirect(localePath(locale, VIDEO_BASE_PATH));
   const others = VIDEO_CATEGORIES.filter(
     (entry) => entry.key !== category.key && publicVideoProjectsIn(entry.key).length > 0,
   );
@@ -99,25 +101,19 @@ export default async function VideoCategoryPage({
       <section className="bg-shell">
         <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
           <SectionLabel number="01">{ui.projects[locale]}</SectionLabel>
-          <div className={`mt-12 grid gap-x-8 gap-y-14 ${projects.length > 1 ? "md:grid-cols-2" : ""}`}>
-            {projects.map((project, index) => {
-              const label = `${project.client}: ${project.project[locale]}`;
+          <div className="mt-12 grid gap-y-14">
+            {projects.map((project) => {
               return (
                 <article key={project.id} className="min-w-0">
-                  <VideoEmbed
-                    video={parseVimeo(project.vimeo)}
-                    title={label}
-                    playLabel={ui.play[locale]}
-                  >
+                  {project.poster && (
                     <PlaceholderImage
                       slot={videoPosterSlot(project)}
                       locale={locale}
-                      label={label}
+                      label={project.poster.alt[locale]}
                       sizes={projects.length > 1 ? "(max-width: 768px) 100vw, 50vw" : "100vw"}
-                      priority={index === 0}
-                      className="h-full w-full"
+                      className="aspect-[3/2] w-full rounded-lg"
                     />
-                  </VideoEmbed>
+                  )}
                   <div className="mt-5 space-y-2">
                     <h2 className="display text-2xl [overflow-wrap:anywhere]">
                       {project.client}
@@ -126,6 +122,19 @@ export default async function VideoCategoryPage({
                     <p className="max-w-xl text-base leading-relaxed text-smoke">
                       {project.context[locale]}
                     </p>
+                    {project.credit && (
+                      <p className="meta-label text-smoke">{project.credit[locale]}</p>
+                    )}
+                    {project.clientUrl && (
+                      <a
+                        href={project.clientUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="meta-label mt-3 inline-flex items-center rounded-full bg-ink px-5 py-2 text-cream"
+                      >
+                        {locale === "no" ? "Se filmen hos kunden" : "Watch on client's site"}
+                      </a>
+                    )}
                   </div>
                 </article>
               );

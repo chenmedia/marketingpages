@@ -15,9 +15,9 @@ export const en: Dictionary = {
         "Event film for conferences, kick-offs and award shows. A main film and short cuts for social media, from Chen Media in Oslo.",
     },
     projects: {
-      title: "Projects | Chen Media",
+      title: "Photography and film projects | Chen Media",
       description:
-        "A selection of our work in event photography and film.",
+        "Selected photography and film assignments for businesses and events, from Chen Media in Oslo.",
     },
     news: {
       title: "News | Chen Media",
@@ -110,7 +110,7 @@ export const en: Dictionary = {
   work: {
     label: "Our work",
     heading: "Selected projects",
-    lead: "Three jobs: Oslo Business Forum, Snap Focus and NIO.",
+    lead: "Startuplab, Oslo&Co and MFO.",
     cards: [
       { title: "Photography", sub: "Conference, festival and portrait", slug: "fotografering" },
       {

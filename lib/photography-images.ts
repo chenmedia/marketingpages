@@ -780,5 +780,461 @@ export const PROJECT_IMAGES: Record<string, ProjectImage[]> = {
         "en": "Close-up of a lit black metal wine rack with bottles lying on their sides and a wooden case"
       }
     }
+  ],
+  "startuplab-oiw": [
+    {
+      "src": "/portfolio/startuplab-oiw/startuplab-oiw-1.webp",
+      "width": 1800,
+      "height": 1200,
+      "focal": [
+        0.5,
+        0.45
+      ],
+      "alt": {
+        "no": "Fullsatt sal og balkong under et arrangement i Oslo Innovation Week",
+        "en": "A full hall and balcony during an event at Oslo Innovation Week"
+      }
+    },
+    {
+      "src": "/portfolio/startuplab-oiw/startuplab-oiw-2.webp",
+      "width": 1800,
+      "height": 1200,
+      "focal": [
+        0.5,
+        0.45
+      ],
+      "alt": {
+        "no": "Åpning av et arrangement under Oslo Innovation Week",
+        "en": "Opening of an event during Oslo Innovation Week"
+      }
+    },
+    {
+      "src": "/portfolio/startuplab-oiw/startuplab-oiw-3.webp",
+      "width": 1800,
+      "height": 1200,
+      "focal": [
+        0.5,
+        0.45
+      ],
+      "alt": {
+        "no": "Pitch på scenen under Oslo Innovation Week",
+        "en": "A pitch on stage during Oslo Innovation Week"
+      }
+    },
+    {
+      "src": "/portfolio/startuplab-oiw/startuplab-oiw-4.webp",
+      "width": 1800,
+      "height": 1200,
+      "focal": [
+        0.5,
+        0.45
+      ],
+      "alt": {
+        "no": "Mingling i expo-området under Oslo Innovation Week",
+        "en": "Networking in the expo area during Oslo Innovation Week"
+      }
+    },
+    {
+      "src": "/portfolio/startuplab-oiw/startuplab-oiw-5.webp",
+      "width": 1800,
+      "height": 1200,
+      "focal": [
+        0.5,
+        0.45
+      ],
+      "alt": {
+        "no": "Deltakere i samtale under Oslo Innovation Week",
+        "en": "Attendees talking during Oslo Innovation Week"
+      }
+    }
+  ],
+  "osloco-careerd": [
+    {
+      "src": "/portfolio/osloco-careerd/osloco-careerd-2.webp",
+      "width": 1800,
+      "height": 1200,
+      "focal": [
+        0.5,
+        0.45
+      ],
+      "alt": {
+        "no": "Velkomst og sal under Oslo&Co Career Day",
+        "en": "Welcome and audience at Oslo&Co Career Day"
+      }
+    },
+    {
+      "src": "/portfolio/osloco-careerd/osloco-careerd-1.webp",
+      "width": 1800,
+      "height": 1200,
+      "focal": [
+        0.5,
+        0.45
+      ],
+      "alt": {
+        "no": "Velkomst under Oslo&Co Career Day",
+        "en": "Welcome at Oslo&Co Career Day"
+      }
+    },
+    {
+      "src": "/portfolio/osloco-careerd/osloco-careerd-3.webp",
+      "width": 1800,
+      "height": 1012,
+      "focal": [
+        0.5,
+        0.45
+      ],
+      "alt": {
+        "no": "Panelsamtale under Oslo&Co Career Day",
+        "en": "Panel discussion at Oslo&Co Career Day"
+      }
+    },
+    {
+      "src": "/portfolio/osloco-careerd/osloco-careerd-4.webp",
+      "width": 1600,
+      "height": 900,
+      "focal": [
+        0.5,
+        0.45
+      ],
+      "alt": {
+        "no": "Mingling under Oslo&Co Career Day",
+        "en": "Networking at Oslo&Co Career Day"
+      }
+    },
+    {
+      "src": "/portfolio/osloco-careerd/osloco-careerd-5.webp",
+      "width": 1600,
+      "height": 900,
+      "focal": [
+        0.5,
+        0.45
+      ],
+      "alt": {
+        "no": "Salen under Oslo&Co Career Day",
+        "en": "The room at Oslo&Co Career Day"
+      }
+    }
+  ],
+  "mfo-styret-2026": [
+    {
+      "src": "/portfolio/mfo-styret-2026/mfo-styret-2026-2.webp",
+      "width": 1800,
+      "height": 2404,
+      "focal": [
+        0.5,
+        0.32
+      ],
+      "alt": {
+        "no": "Portrett av et styremedlem i MFO",
+        "en": "Portrait of an MFO board member"
+      }
+    },
+    {
+      "src": "/portfolio/mfo-styret-2026/mfo-styret-2026-1.webp",
+      "width": 1686,
+      "height": 1161,
+      "focal": [
+        0.5,
+        0.45
+      ],
+      "alt": {
+        "no": "Gruppebilde av MFOs styre",
+        "en": "Group portrait of the MFO board"
+      }
+    },
+    {
+      "src": "/portfolio/mfo-styret-2026/mfo-styret-2026-3.webp",
+      "width": 1800,
+      "height": 2700,
+      "focal": [
+        0.5,
+        0.3
+      ],
+      "alt": {
+        "no": "Portrett av et styremedlem i MFO",
+        "en": "Portrait of an MFO board member"
+      }
+    },
+    {
+      "src": "/portfolio/mfo-styret-2026/mfo-styret-2026-4.webp",
+      "width": 1800,
+      "height": 2700,
+      "focal": [
+        0.5,
+        0.3
+      ],
+      "alt": {
+        "no": "Portrett av et styremedlem i MFO",
+        "en": "Portrait of an MFO board member"
+      }
+    },
+    {
+      "src": "/portfolio/mfo-styret-2026/mfo-styret-2026-5.webp",
+      "width": 1800,
+      "height": 2700,
+      "focal": [
+        0.5,
+        0.3
+      ],
+      "alt": {
+        "no": "Portrett av et styremedlem i MFO",
+        "en": "Portrait of an MFO board member"
+      }
+    },
+    {
+      "src": "/portfolio/mfo-styret-2026/mfo-styret-2026-6.webp",
+      "width": 1800,
+      "height": 1200,
+      "focal": [
+        0.5,
+        0.45
+      ],
+      "alt": {
+        "no": "Gruppebilde av MFOs styre",
+        "en": "Group portrait of the MFO board"
+      }
+    }
+  ],
+  "obr-laiout": [
+    {
+      "src": "/portfolio/obr-laiout/obr-laiout-1.webp",
+      "width": 1800,
+      "height": 1200,
+      "focal": [
+        0.5,
+        0.45
+      ],
+      "alt": {
+        "no": "Portrett av Wouter fra Laiout på en takterrasse",
+        "en": "Portrait of Wouter from Laiout on a roof terrace"
+      }
+    },
+    {
+      "src": "/portfolio/obr-laiout/obr-laiout-2.webp",
+      "width": 1800,
+      "height": 1200,
+      "focal": [
+        0.5,
+        0.45
+      ],
+      "alt": {
+        "no": "Portrett av Wouter fra Laiout i miljø",
+        "en": "Portrait of Wouter from Laiout on location"
+      }
+    },
+    {
+      "src": "/portfolio/obr-laiout/obr-laiout-3.webp",
+      "width": 1800,
+      "height": 1200,
+      "focal": [
+        0.5,
+        0.45
+      ],
+      "alt": {
+        "no": "Portrett av Wouter fra Laiout i miljø",
+        "en": "Portrait of Wouter from Laiout on location"
+      }
+    },
+    {
+      "src": "/portfolio/obr-laiout/obr-laiout-4.webp",
+      "width": 1365,
+      "height": 2048,
+      "focal": [
+        0.5,
+        0.35
+      ],
+      "alt": {
+        "no": "Stående portrett av Wouter fra Laiout",
+        "en": "Standing portrait of Wouter from Laiout"
+      }
+    }
+  ],
+  "rebus": [
+    {
+      "src": "/portfolio/rebus/rebus-1.webp",
+      "width": 1800,
+      "height": 1200,
+      "focal": [
+        0.5,
+        0.45
+      ],
+      "alt": {
+        "no": "Eksteriør av en REBUS-eiendom på Bjølsen",
+        "en": "Exterior of a REBUS property at Bjølsen"
+      }
+    },
+    {
+      "src": "/portfolio/rebus/rebus-2.webp",
+      "width": 1800,
+      "height": 1200,
+      "focal": [
+        0.5,
+        0.45
+      ],
+      "alt": {
+        "no": "Eksteriør av en REBUS-eiendom på Bjølsen",
+        "en": "Exterior of a REBUS property at Bjølsen"
+      }
+    },
+    {
+      "src": "/portfolio/rebus/rebus-3.webp",
+      "width": 1800,
+      "height": 1200,
+      "focal": [
+        0.5,
+        0.45
+      ],
+      "alt": {
+        "no": "Eksteriør av en REBUS-eiendom på Sørenga",
+        "en": "Exterior of a REBUS property at Sørenga"
+      }
+    },
+    {
+      "src": "/portfolio/rebus/rebus-4.webp",
+      "width": 1800,
+      "height": 1200,
+      "focal": [
+        0.5,
+        0.45
+      ],
+      "alt": {
+        "no": "Eksteriør av en REBUS-eiendom på Sørenga",
+        "en": "Exterior of a REBUS property at Sørenga"
+      }
+    }
+  ],
+  "obos-storoykilen-2": [
+    {
+      "src": "/portfolio/obos-storoykilen-2/obos-storoykilen-2-1.webp",
+      "width": 1800,
+      "height": 1200,
+      "focal": [
+        0.5,
+        0.45
+      ],
+      "alt": {
+        "no": "Boligbygg og uteområde i Storøykilen 2 på Fornebu",
+        "en": "Apartment buildings and outdoor area at Storøykilen 2 in Fornebu"
+      }
+    },
+    {
+      "src": "/portfolio/obos-storoykilen-2/obos-storoykilen-2-2.webp",
+      "width": 1800,
+      "height": 1200,
+      "focal": [
+        0.5,
+        0.45
+      ],
+      "alt": {
+        "no": "Eksteriør fra Storøykilen 2 på Fornebu",
+        "en": "Exterior at Storøykilen 2 in Fornebu"
+      }
+    },
+    {
+      "src": "/portfolio/obos-storoykilen-2/obos-storoykilen-2-3.webp",
+      "width": 1800,
+      "height": 1200,
+      "focal": [
+        0.5,
+        0.45
+      ],
+      "alt": {
+        "no": "Eksteriør fra Storøykilen 2 på Fornebu",
+        "en": "Exterior at Storøykilen 2 in Fornebu"
+      }
+    },
+    {
+      "src": "/portfolio/obos-storoykilen-2/obos-storoykilen-2-4.webp",
+      "width": 1800,
+      "height": 1200,
+      "focal": [
+        0.5,
+        0.45
+      ],
+      "alt": {
+        "no": "Eksteriør fra Storøykilen 2 på Fornebu",
+        "en": "Exterior at Storøykilen 2 in Fornebu"
+      }
+    },
+    {
+      "src": "/portfolio/obos-storoykilen-2/obos-storoykilen-2-5.webp",
+      "width": 1800,
+      "height": 1200,
+      "focal": [
+        0.5,
+        0.45
+      ],
+      "alt": {
+        "no": "Eksteriør fra Storøykilen 2 på Fornebu",
+        "en": "Exterior at Storøykilen 2 in Fornebu"
+      }
+    }
+  ],
+  "voyah-forde": [
+    {
+      "src": "/portfolio/voyah-forde/voyah-forde-1.webp",
+      "width": 1800,
+      "height": 1200,
+      "focal": [
+        0.5,
+        0.45
+      ],
+      "alt": {
+        "no": "Svart Voyah parkert foran hus og fjell",
+        "en": "A black Voyah parked in front of houses and mountains"
+      }
+    },
+    {
+      "src": "/portfolio/voyah-forde/voyah-forde-2.webp",
+      "width": 1800,
+      "height": 1200,
+      "focal": [
+        0.5,
+        0.45
+      ],
+      "alt": {
+        "no": "Voyah fotografert på turen til Førde",
+        "en": "A Voyah photographed on the trip to Førde"
+      }
+    },
+    {
+      "src": "/portfolio/voyah-forde/voyah-forde-3.webp",
+      "width": 1800,
+      "height": 1200,
+      "focal": [
+        0.5,
+        0.45
+      ],
+      "alt": {
+        "no": "Voyah fotografert på turen til Førde",
+        "en": "A Voyah photographed on the trip to Førde"
+      }
+    },
+    {
+      "src": "/portfolio/voyah-forde/voyah-forde-4.webp",
+      "width": 1800,
+      "height": 1200,
+      "focal": [
+        0.5,
+        0.45
+      ],
+      "alt": {
+        "no": "Voyah fotografert på turen til Førde",
+        "en": "A Voyah photographed on the trip to Førde"
+      }
+    },
+    {
+      "src": "/portfolio/voyah-forde/voyah-forde-5.webp",
+      "width": 1800,
+      "height": 1200,
+      "focal": [
+        0.5,
+        0.45
+      ],
+      "alt": {
+        "no": "Voyah fotografert på turen til Førde",
+        "en": "A Voyah photographed on the trip to Førde"
+      }
+    }
   ]
 };

@@ -104,6 +104,7 @@ const nextConfig: NextConfig = {
       ...alias("/fotografering/interior", "/fotografering/interior-og-eiendom"),
       ...alias("/fotografering/fashion", "/fotografering/fashion-og-ecommerce"),
       ...alias("/fotografering/studio", "/fotografering/kampanje-og-studio"),
+      ...alias("/videoproduksjon/event", "/videoproduksjon/eventfilm"),
       ...alias("/videoproduksjon/innhold", "/videoproduksjon/innholdsproduksjon"),
       ...alias("/videoproduksjon/mat", "/videoproduksjon/mat-og-drikke"),
       { source: "/privacy", destination: "/personvern", permanent: true },

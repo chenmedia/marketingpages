@@ -14,10 +14,10 @@ import {
 import {
   VIDEO_CATEGORIES,
   VIDEO_PROJECTS,
+  publicVideoProjectsIn,
   videoCategorySlot,
   videoPosterFallback,
   videoPosterSlot,
-  videoProjectsIn,
 } from "@/lib/video";
 
 /*
@@ -72,7 +72,7 @@ function fromImage(ref: ReturnType<typeof imageRef>) {
 */
 const VIDEO_SLOTS: SlotDef[] = [
   ...VIDEO_CATEGORIES.map((category) => {
-    const first = videoProjectsIn(category.key)[0];
+    const first = publicVideoProjectsIn(category.key).find((project) => project.poster);
     return {
       slot: videoCategorySlot(category),
       group: "Videoproduksjon, kategorier",

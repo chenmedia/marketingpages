@@ -55,6 +55,9 @@ export default function PhotoProject({
           <p className="max-w-md text-base leading-relaxed text-smoke">
             {project.context[locale]}
           </p>
+          {project.credit && (
+            <p className="meta-label text-smoke">{project.credit[locale]}</p>
+          )}
         </div>
       </div>
 

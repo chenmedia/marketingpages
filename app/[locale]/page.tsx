@@ -135,7 +135,18 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
                 <h3 className="display mt-1 text-xl [overflow-wrap:anywhere]">
                   {project.project[locale]}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-smoke">{project.context[locale]}</p>
+                {project.need && (
+                  <p className="mt-2 text-sm leading-relaxed text-smoke">{project.need[locale]}</p>
+                )}
+                {project.delivery && (
+                  <p className="mt-2 text-sm leading-relaxed text-smoke">{project.delivery[locale]}</p>
+                )}
+                {!project.need && (
+                  <p className="mt-2 text-sm leading-relaxed text-smoke">{project.context[locale]}</p>
+                )}
+                {project.credit && (
+                  <p className="meta-label mt-3 text-smoke">{project.credit[locale]}</p>
+                )}
                 <span className="meta-label mt-3 inline-block border-b border-ink pb-0.5">
                   {dict.work.caseLink} →
                 </span>

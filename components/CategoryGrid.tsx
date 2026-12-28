@@ -8,7 +8,7 @@ export interface CategoryTile {
   teaser: string;
   /** Ferdig lokalisert sti */
   href: string;
-  slot: string;
+  slot?: string;
 }
 
 /*
@@ -36,6 +36,7 @@ export default function CategoryGrid({
         {tiles.map((tile) => (
           <li key={tile.key} className="min-w-0">
             <Link href={tile.href} className="group block">
+              {tile.slot ? (
               <PlaceholderImage
                 slot={tile.slot}
                 locale={locale}
@@ -43,6 +44,9 @@ export default function CategoryGrid({
                 sizes="(max-width: 640px) 50vw, 20vw"
                 className="aspect-[4/3] w-full rounded-lg"
               />
+              ) : (
+                <span className="block aspect-[4/3] w-full rounded-lg bg-shell" />
+              )}
               <span className="display mt-3 block text-sm [overflow-wrap:anywhere] group-hover:underline">
                 {tile.title}
               </span>
@@ -64,6 +68,7 @@ export default function CategoryGrid({
             className="group block text-center"
           >
             <div className="overflow-hidden rounded-lg">
+              {tile.slot ? (
               <PlaceholderImage
                 slot={tile.slot}
                 locale={locale}
@@ -72,6 +77,9 @@ export default function CategoryGrid({
                 priority={index < 2}
                 className={`${featured ? "aspect-[2/1]" : "aspect-[16/11]"} w-full transition-transform duration-500 group-hover:scale-[1.03]`}
               />
+              ) : (
+                <span className={`block w-full bg-shell ${featured ? "aspect-[2/1]" : "aspect-[16/11]"}`} />
+              )}
             </div>
             <h3 className="display mt-6 text-2xl [overflow-wrap:anywhere]">
               {tile.title}

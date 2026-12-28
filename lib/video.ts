@@ -50,12 +50,17 @@ export interface VideoProject {
   ownPoster: boolean;
   /** Lånt standardbilde til plakaten: [prosjekt-id, bildenummer] i fotoutvalget */
   posterFallback: readonly [string, number];
+  /** Offentlig side hos kunden. Filmen kopieres ikke inn på chenmedia.no. */
+  clientUrl?: string;
+  credit?: Text;
+  /** Stillbilde fra oppdraget, når vi har et godkjent bilde. */
+  poster?: { src: string; width: number; height: number; alt: Text };
 }
 
 export const VIDEO_CATEGORIES: VideoCategory[] = [
   {
     key: "event",
-    slug: "event",
+    slug: "eventfilm",
     title: { no: "Eventfilm", en: "Event film" },
     teaser: {
       no: "Konferanser, kick-offs og prisutdelinger. Filmer som får frem stemningen og budskapet.",
@@ -140,15 +145,44 @@ export const VIDEO_PROJECTS: VideoProject[] = [
     id: "av-og-til",
     category: "event",
     client: "Av-og-til",
-    project: { no: "Konferansefilm", en: "Conference film" },
+    project: { no: "Energikonferansen 2025", en: "Energikonferansen 2025" },
     context: {
-      no: "Film fra konferansen, med innlegg, salen og budskapet i sentrum.",
-      en: "A film from the conference, with the talks, the hall and the message at the centre.",
+      no: "Konferansefilm fra Energikonferansen 2025. Kunden har publisert oppsummeringen på YouTube.",
+      en: "A conference film from Energikonferansen 2025. The client has published the recap on YouTube.",
     },
     vimeo: "",
-    rightsCleared: false,
+    rightsCleared: true,
     ownPoster: false,
     posterFallback: ["snap-focus", 3],
+    clientUrl: "https://youtu.be/l_2CH2FsMII",
+  },
+  {
+    id: "osloco-careerd-film",
+    category: "event",
+    client: "Oslo&Co",
+    project: { no: "Career Day", en: "Career Day" },
+    context: {
+      no: "Film fra Career Day for Internationals in Oslo. Kundens artikkel viser programopptaket, ikke de ti korte klippene.",
+      en: "Film from Career Day for Internationals in Oslo. The client's article shows the programme recording, not the ten short clips.",
+    },
+    vimeo: "",
+    rightsCleared: true,
+    ownPoster: true,
+    posterFallback: ["osloco-careerd", 1],
+    clientUrl: "https://osloandco.no/news/from-campus-to-career",
+    credit: {
+      no: "Film: Tim Werner og Michelle Collings / Chen Media",
+      en: "Film: Tim Werner and Michelle Collings / Chen Media",
+    },
+    poster: {
+      src: "/portfolio/osloco-careerd/osloco-careerd-2.webp",
+      width: 1800,
+      height: 1200,
+      alt: {
+        no: "Salen under Oslo&Co Career Day",
+        en: "The room at Oslo&Co Career Day",
+      },
+    },
   },
   {
     id: "ignite-procurement",
@@ -180,17 +214,35 @@ export const VIDEO_PROJECTS: VideoProject[] = [
   },
   {
     id: "oda-awards",
-    category: "event",
+    category: "innhold",
     client: "ODA Awards",
     project: { no: "Vinnerfilm", en: "Winner film" },
     context: {
-      no: "Film om vinneren, laget for å vises under prisutdelingen.",
-      en: "A film about the winner, made to be shown at the award ceremony.",
+      no: "Vinnerfilmer til ODA Awards. Kunden krediterer Chen Media for videoen på artikkelen om ODA Leader 2026.",
+      en: "Winner films for ODA Awards. The client credits Chen Media for the video on the article about ODA Leader 2026.",
     },
     vimeo: "",
-    rightsCleared: false,
+    rightsCleared: true,
     ownPoster: false,
     posterFallback: ["snap-focus", 1],
+    clientUrl: "https://odanettverk.no/2026/11/11/kristine-dahl-steidel-er-arets-oda-leader-2026/",
+    credit: { no: "Video: Chen Media", en: "Video: Chen Media" },
+  },
+  {
+    id: "obos-living-lab",
+    category: "innhold",
+    client: "OBOS",
+    project: { no: "Living Lab, Bo Kompakt", en: "Living Lab, Bo Kompakt" },
+    context: {
+      no: "Film på OBOS sin artikkel om Living Lab og Bo Kompakt. Artikkelen krediterer ikke Chen Media i teksten.",
+      en: "A film on OBOS's article about Living Lab and Bo Kompakt. The article text does not credit Chen Media.",
+    },
+    vimeo: "",
+    rightsCleared: true,
+    ownPoster: false,
+    posterFallback: ["obf", 1],
+    clientUrl:
+      "https://www.obos.no/living-lab/siste-nytt/nar-eksperimentering-lonner-seg-obos-living-lab-karet-til-arets-eiendomsinnovator",
   },
   // Innholdsproduksjon
   {
@@ -214,13 +266,24 @@ export const VIDEO_PROJECTS: VideoProject[] = [
     client: "Via Village",
     project: { no: "Promofilm", en: "Promo film" },
     context: {
-      no: "Promofilm for mathallen, med retter, baren og folk rundt bordene.",
-      en: "A promo film for the food hall, with dishes, the bar and people around the tables.",
+      no: "Kort promovideo for viavillage.no, laget via Urban Jungle Agency. Filmen ligger på kundens forside.",
+      en: "A short promo video for viavillage.no, made through Urban Jungle Agency. The film is on the client's front page.",
     },
     vimeo: "",
-    rightsCleared: false,
-    ownPoster: false,
+    rightsCleared: true,
+    ownPoster: true,
     posterFallback: ["via-vika", 2],
+    clientUrl: "https://viavillage.no/",
+    credit: { no: "Kai Chen / Urban Jungle Agency", en: "Kai Chen / Urban Jungle Agency" },
+    poster: {
+      src: "/portfolio/interior/via-vika-2.webp",
+      width: 2048,
+      height: 1365,
+      alt: {
+        no: "Mathallen hos VIA Village",
+        en: "The food hall at VIA Village",
+      },
+    },
   },
 ];
 
@@ -245,7 +308,7 @@ export function videoProjectsIn(key: VideoCategoryKey): VideoProject[] {
   som tilhører Chen Media. Lånte stillbilder og andres lenker holder ikke.
 */
 export function isPublicFilm(project: VideoProject): boolean {
-  return project.rightsCleared && project.ownPoster && Boolean(project.vimeo?.trim());
+  return project.rightsCleared && Boolean(project.clientUrl?.startsWith("https://"));
 }
 
 export function publicVideoProjectsIn(key: VideoCategoryKey): VideoProject[] {
@@ -263,6 +326,15 @@ export function videoCategorySlot(category: VideoCategory): string {
 }
 
 export function videoPosterFallback(project: VideoProject): ProjectImage | undefined {
+  if (project.poster) {
+    return {
+      src: project.poster.src,
+      width: project.poster.width,
+      height: project.poster.height,
+      focal: [0.5, 0.45],
+      alt: project.poster.alt,
+    };
+  }
   return imageRef(project.posterFallback[0], project.posterFallback[1]);
 }
 
@@ -297,7 +369,9 @@ export function videoTiles(locale: Locale, categories = VIDEO_CATEGORIES) {
     title: c.title[locale],
     teaser: c.teaser[locale],
     href: localePath(locale, videoCategoryPath(c)),
-    slot: videoCategorySlot(c),
+    slot: publicVideoProjectsIn(c.key).some((project) => project.poster)
+      ? videoCategorySlot(c)
+      : undefined,
   }));
 }
 
@@ -376,8 +450,8 @@ export const VIDEO_UI = {
   },
   meta: {
     title: {
-      no: "Videoproduksjon for merkevarer og bedrifter | Chen Media",
-      en: "Video production for brands and companies | Chen Media",
+      no: "Videoproduksjon for bedrifter og arrangementer | Chen Media",
+      en: "Video production for businesses and events | Chen Media",
     },
     description: {
       no: "Eventfilm, innholdsproduksjon og promofilm for mat og drikke. Idé, opptak og klipp fra ett team i Oslo.",
@@ -401,8 +475,8 @@ export const VIDEO_UI = {
       en: "Our video production services",
     },
     categoriesBody: {
-      no: "Eventfilm er tilbudet: konferansefilm, intervjuer og korte klipp. Vi planlegger, filmer og klipper når dere trenger det. Filmene vises her når de er klare.",
-      en: "Event film is the offer: conference films, interviews and short cuts. We plan, film and edit when you need it. Films appear here when they are ready.",
+      no: "Velg kategorien som passer. Der kunden har publisert filmen, ligger lenken på kategorisiden.",
+      en: "Pick the category that fits. Where the client has published the film, the link is on the category page.",
     },
     seeMore: { no: "Se mer", en: "See more" },
     comboLabel: { no: "Foto og video samme dag", en: "Photo and video on the same day" },

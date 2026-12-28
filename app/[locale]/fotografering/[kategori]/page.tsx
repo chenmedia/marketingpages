@@ -38,7 +38,12 @@ export async function generateMetadata({
   const category = categoryBySlug(kategori);
   if (!isLocale(locale) || !category) return {};
   return {
-    title: { absolute: `${category.title[locale]} | Chen Media` },
+    title: {
+      absolute:
+        locale === "no"
+          ? `${category.title[locale]} i Oslo | Chen Media`
+          : `${category.title[locale]} in Oslo | Chen Media`,
+    },
     description: category.teaser[locale],
     alternates: alternatesFor(locale, categoryPath(category)),
   };

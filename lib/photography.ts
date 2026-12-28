@@ -45,6 +45,11 @@ export interface PhotoProject {
   client: string;
   project: Text;
   context: Text;
+  /** Én setning om behovet. Brukes på forsiden når den er satt. */
+  need?: Text;
+  /** Én setning om leveransen. Brukes på forsiden når den er satt. */
+  delivery?: Text;
+  credit?: Text;
   /**
    * Om kunden har gitt Chen Media rett til å vise oppdraget i egen
    * markedsføring. false skjuler casen. Ikke slett oppdraget.
@@ -184,7 +189,81 @@ export const PHOTO_PROJECTS: PhotoProject[] = [
       en: "A series of images for website and social media, made to build a personal brand.",
     },
   },
+  {
+    id: "obr-laiout",
+    rightsCleared: true,
+    category: "studio",
+    client: "Oslo Business Region",
+    project: { no: "Founders Highlight, Laiout", en: "Founders Highlight, Laiout" },
+    context: {
+      no: "Portretter av Wouter fra Laiout i miljø, til artikler og kampanje i sosiale medier.",
+      en: "Portraits of Wouter from Laiout on location, for articles and a social media campaign.",
+    },
+  },
+  {
+    id: "mfo-styret-2026",
+    rightsCleared: true,
+    category: "studio",
+    client: "MFO",
+    project: { no: "Styreportretter 2026/27", en: "Board portraits 2026/27" },
+    context: {
+      no: "Gruppebilder og individuelle portretter av styret.",
+      en: "Group portraits and individual portraits of the board.",
+    },
+    need: {
+      no: "MFO bestilte styre- og portrettfoto: to gruppebilder og seks portretter.",
+      en: "MFO commissioned board and portrait photography: two group portraits and six portraits.",
+    },
+    delivery: {
+      no: "Vi laget gruppebilder og individuelle portretter av styret.",
+      en: "We made group portraits and individual portraits of the board.",
+    },
+    credit: { no: "Foto: Kai Chen / Chen Media", en: "Photo: Kai Chen / Chen Media" },
+  },
   // Event
+  {
+    id: "startuplab-oiw",
+    rightsCleared: true,
+    category: "event",
+    client: "Startuplab",
+    project: { no: "Oslo Innovation Week 2026", en: "Oslo Innovation Week 2026" },
+    context: {
+      no: "Bilder fra arrangementer under Oslo Innovation Week, blant annet Startuplab Summit.",
+      en: "Images from events during Oslo Innovation Week, including Startuplab Summit.",
+    },
+    need: {
+      no: "Startuplab trengte bilder fra arrangementer under Oslo Innovation Week som teamet kunne bruke videre.",
+      en: "Startuplab needed images from events during Oslo Innovation Week that the team could use afterwards.",
+    },
+    delivery: {
+      no: "Vi fotograferte blant annet Startuplab Summit under Oslo Innovation Week.",
+      en: "We photographed Startuplab Summit, among other events, during Oslo Innovation Week.",
+    },
+    credit: { no: "Foto: Kai Chen / Chen Media", en: "Photo: Kai Chen / Chen Media" },
+  },
+  {
+    id: "osloco-careerd",
+    rightsCleared: true,
+    category: "event",
+    client: "Oslo&Co",
+    project: { no: "Career Day", en: "Career Day" },
+    context: {
+      no: "Foto og film fra Career Day for Internationals in Oslo.",
+      en: "Photography and film from Career Day for Internationals in Oslo.",
+    },
+    need: {
+      no: "Oslo&Co trengte foto og film fra Career Day for Internationals in Oslo.",
+      en: "Oslo&Co needed photography and film from Career Day for Internationals in Oslo.",
+    },
+    delivery: {
+      no: "Vi fotograferte arrangementet og leverte film, blant annet ti korte klipp med engelske undertekster.",
+      en: "We photographed the event and delivered film, including ten short clips with English subtitles.",
+    },
+    credit: {
+      no: "Foto: Kai Chen / Chen Media. Film: Tim Werner og Michelle Collings / Chen Media.",
+      en: "Photo: Kai Chen / Chen Media. Film: Tim Werner and Michelle Collings / Chen Media.",
+    },
+  },
   {
     id: "obf",
     rightsCleared: true,
@@ -205,17 +284,6 @@ export const PHOTO_PROJECTS: PhotoProject[] = [
     context: {
       no: "Konferanse fotografert fra scenen, workshopene og salen.",
       en: "A conference photographed from the stage, the workshops and the room.",
-    },
-  },
-  {
-    id: "nio-foma",
-    rightsCleared: true,
-    category: "event",
-    client: "NIO",
-    project: { no: "Partnerkveld", en: "Partner evening" },
-    context: {
-      no: "Biler og gjester under en partnerkveld.",
-      en: "Cars and guests at a partner evening.",
     },
   },
   {
@@ -248,8 +316,8 @@ export const PHOTO_PROJECTS: PhotoProject[] = [
     client: "Handmade Dresses Oslo",
     project: { no: "Kolleksjon", en: "Collection" },
     context: {
-      no: "Brudekjoler og selskapskjoler fotografert ute i byen, i blonder, tyll, perler og sateng.",
-      en: "Bridal and evening dresses photographed around the city, in lace, tulle, pearls and satin.",
+      no: "Selskapskjoler og kolleksjon fotografert i blonder, tyll, perler og sateng.",
+      en: "Evening dresses and a collection photographed in lace, tulle, pearls and satin.",
     },
   },
   {
@@ -275,6 +343,28 @@ export const PHOTO_PROJECTS: PhotoProject[] = [
     },
   },
   // Interiør og eiendom
+  {
+    id: "rebus",
+    rightsCleared: true,
+    category: "interior",
+    client: "REBUS Handelseiendom",
+    project: { no: "Eksteriør", en: "Exteriors" },
+    context: {
+      no: "Eksteriør av to eiendommer, på Bjølsen og Sørenga, levert til nettside og presentasjoner.",
+      en: "Exteriors of two properties, at Bjølsen and Sørenga, delivered for the website and presentations.",
+    },
+  },
+  {
+    id: "obos-storoykilen-2",
+    rightsCleared: true,
+    category: "interior",
+    client: "OBOS Fornebu",
+    project: { no: "Storøykilen 2", en: "Storøykilen 2" },
+    context: {
+      no: "Eksteriør av bygg, innganger og uteområder i boligprosjektet Storøykilen 2.",
+      en: "Exteriors of buildings, entrances and outdoor areas at the Storøykilen 2 housing project.",
+    },
+  },
   {
     id: "wineandbarrels",
     rightsCleared: true,
@@ -302,11 +392,33 @@ export const PHOTO_PROJECTS: PhotoProject[] = [
     id: "hongqi",
     rightsCleared: true,
     category: "bil",
-    client: "Hongqi",
+    client: "MGI / Hongqi",
     project: { no: "Innhold til sosiale medier", en: "Social media content" },
     context: {
       no: "Bil fotografert på lokasjon, med helhet, linjer og detaljer.",
       en: "A car photographed on location, with the full car, its lines and details.",
+    },
+  },
+  {
+    id: "nio-foma",
+    rightsCleared: true,
+    category: "bil",
+    client: "NIO × FOMA",
+    project: { no: "Partnerkveld", en: "Partner evening" },
+    context: {
+      no: "Biler og gjester under en partnerkveld.",
+      en: "Cars and guests at a partner evening.",
+    },
+  },
+  {
+    id: "voyah-forde",
+    rightsCleared: true,
+    category: "bil",
+    client: "Voyah",
+    project: { no: "FREE på tur til Førde", en: "FREE on the trip to Førde" },
+    context: {
+      no: "Stillbilder fra et demobil- og innholdssamarbeid med Electric Way, fotografert på turen til Førde.",
+      en: "Still images from a demo-car and content collaboration with Electric Way, photographed on the trip to Førde.",
     },
   },
   // Sport
@@ -372,9 +484,9 @@ export function projectsIn(key: CategoryKey): PhotoProject[] {
   konkrete utsnittet, ikke nødvendigvis coveret.
 */
 export const FEATURED_CASES = [
-  { id: "obf", image: 3 },
-  { id: "snap-focus", image: 1 },
-  { id: "nio-foma", image: 2 },
+  { id: "startuplab-oiw", image: 1 },
+  { id: "osloco-careerd", image: 1 },
+  { id: "mfo-styret-2026", image: 1 },
 ] as const;
 
 export function featuredCases(): { project: PhotoProject; image: number }[] {
@@ -579,12 +691,12 @@ export const PHOTO_UI = {
   },
   hubMeta: {
     title: {
-      no: "Fotografering for merkevarer og bedrifter | Chen Media",
-      en: "Photography for brands and companies | Chen Media",
+      no: "Fotografering for bedrifter og arrangementer | Chen Media",
+      en: "Photography for businesses and events | Chen Media",
     },
     description: {
-      no: "Kampanje- og studiofoto, event, fashion og eCommerce, interiør, bil og sport. Fotograf i Oslo, med levering til avtalt tid.",
-      en: "Campaign and studio, events, fashion and eCommerce, interiors, cars and sport. Photographer in Oslo, delivering at the agreed time.",
+      no: "Eventfoto, studio, fashion, interiør, bil og sport. Fotograf i Oslo for bedrifter og arrangementer.",
+      en: "Event, studio, fashion, interiors, cars and sport. Photographer in Oslo for businesses and events.",
     },
   },
   hub: {

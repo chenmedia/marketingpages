@@ -15,9 +15,9 @@ export const no: Dictionary = {
         "Eventfilm for konferanser, kick-offs og prisutdelinger. Hovedfilm og korte klipp til sosiale medier, fra Chen Media i Oslo.",
     },
     projects: {
-      title: "Prosjekter | Chen Media",
+      title: "Prosjekter innen foto og film | Chen Media",
       description:
-        "Et utvalg av oppdragene våre innen eventfoto og eventfilm.",
+        "Utvalgte foto- og filmoppdrag for bedrifter og arrangementer, fra Chen Media i Oslo.",
     },
     news: {
       title: "Nyheter | Chen Media",
@@ -110,7 +110,7 @@ export const no: Dictionary = {
   work: {
     label: "Arbeidet vårt",
     heading: "Utvalgte prosjekter",
-    lead: "Tre oppdrag: Oslo Business Forum, Snap Focus og NIO.",
+    lead: "Startuplab, Oslo&Co og MFO.",
     cards: [
       { title: "Fotografering", sub: "Konferanse, festival og portrett", slug: "fotografering" },
       {
