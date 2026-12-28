@@ -110,7 +110,7 @@ export const en: Dictionary = {
   work: {
     label: "Our work",
     heading: "Selected projects",
-    lead: "Startuplab, Oslo&Co and MFO.",
+    lead: "Oslo Business Forum, Snap Session and Startuplab.",
     cards: [
       { title: "Photography", sub: "Conference, festival and portrait", slug: "fotografering" },
       {

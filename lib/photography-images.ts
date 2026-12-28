@@ -995,6 +995,78 @@ export const PROJECT_IMAGES: Record<string, ProjectImage[]> = {
       }
     }
   ],
+  "snap-session-carls": [
+    {
+      "src": "/portfolio/snap-session-carls/snap-session-carls-4.webp",
+      "width": 1800,
+      "height": 1200,
+      "focal": [0.5, 0.55],
+      "alt": {
+        "no": "Fullsatt sal sett ovenfra under Snap Session på Carls",
+        "en": "A full room seen from above during Snap Session at Carls"
+      }
+    },
+    {
+      "src": "/portfolio/snap-session-carls/snap-session-carls-1.webp",
+      "width": 1800,
+      "height": 2700,
+      "focal": [0.5, 0.45],
+      "alt": {
+        "no": "Snapchat Café-disk på Carls",
+        "en": "Snapchat Café counter at Carls"
+      }
+    },
+    {
+      "src": "/portfolio/snap-session-carls/snap-session-carls-2.webp",
+      "width": 1800,
+      "height": 1200,
+      "focal": [0.45, 0.5],
+      "alt": {
+        "no": "Gule Snapchat-kopper stablet på bardisken",
+        "en": "Yellow Snapchat cups stacked on the bar"
+      }
+    },
+    {
+      "src": "/portfolio/snap-session-carls/snap-session-carls-3.webp",
+      "width": 1800,
+      "height": 1200,
+      "focal": [0.55, 0.4],
+      "alt": {
+        "no": "Foredragsholder på scenen foran publikum under Snap Session",
+        "en": "A speaker on stage in front of the audience at Snap Session"
+      }
+    },
+    {
+      "src": "/portfolio/snap-session-carls/snap-session-carls-5.webp",
+      "width": 1800,
+      "height": 1200,
+      "focal": [0.5, 0.45],
+      "alt": {
+        "no": "Salen før start, med Snapchat på storskjermen",
+        "en": "The room before the start, with Snapchat on the big screen"
+      }
+    },
+    {
+      "src": "/portfolio/snap-session-carls/snap-session-carls-6.webp",
+      "width": 1800,
+      "height": 1199,
+      "focal": [0.55, 0.4],
+      "alt": {
+        "no": "Foredragsholder på scenen under Snap Session",
+        "en": "A speaker on stage at Snap Session"
+      }
+    },
+    {
+      "src": "/portfolio/snap-session-carls/snap-session-carls-7.webp",
+      "width": 1800,
+      "height": 1200,
+      "focal": [0.5, 0.45],
+      "alt": {
+        "no": "Mingling rundt et bord under Snap Session på Carls",
+        "en": "Networking around a table at Snap Session at Carls"
+      }
+    }
+  ],
   "obr-laiout": [
     {
       "src": "/portfolio/obr-laiout/obr-laiout-1.webp",

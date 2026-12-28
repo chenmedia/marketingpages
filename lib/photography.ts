@@ -222,6 +222,45 @@ export const PHOTO_PROJECTS: PhotoProject[] = [
   },
   // Event
   {
+    id: "obf",
+    rightsCleared: true,
+    category: "event",
+    client: "Oslo Business Forum",
+    project: { no: "Konferanse og expo", en: "Conference and expo" },
+    context: {
+      no: "Fotografi fra konferansen: scene, sal, utstillere og partnere.",
+      en: "Photography from the conference: stage, hall, exhibitors and partners.",
+    },
+    need: {
+      no: "Oslo Business Forum trengte bilder fra konferansen, med scene, sal, utstillere og partnere.",
+      en: "Oslo Business Forum needed images from the conference, with the stage, hall, exhibitors and partners.",
+    },
+    delivery: {
+      no: "Vi fotograferte scene, sal, utstillere og partnere under konferansen.",
+      en: "We photographed the stage, hall, exhibitors and partners during the conference.",
+    },
+  },
+  {
+    id: "snap-session-carls",
+    rightsCleared: true,
+    category: "event",
+    client: "Snapchat",
+    project: { no: "Snap Session Oslo @ Carls", en: "Snap Session Oslo @ Carls" },
+    context: {
+      no: "Snap Session på Carls i Oslo, med sceneinnslag, publikum og mingling.",
+      en: "Snap Session at Carls in Oslo, with stage moments, the audience and networking.",
+    },
+    need: {
+      no: "Snapchat samlet kunder og bransjepartnere til Snap Session på Carls i Oslo.",
+      en: "Snapchat gathered clients and industry partners for Snap Session at Carls in Oslo.",
+    },
+    delivery: {
+      no: "Vi fotograferte sceneinnslag, publikum og mingling gjennom dagen til bruk i egen kommunikasjon og sosiale medier.",
+      en: "We photographed stage moments, the audience and networking through the day, for their own communication and social media.",
+    },
+    credit: { no: "Foto: Kai Chen / Chen Media", en: "Photo: Kai Chen / Chen Media" },
+  },
+  {
     id: "startuplab-oiw",
     rightsCleared: true,
     category: "event",
@@ -262,17 +301,6 @@ export const PHOTO_PROJECTS: PhotoProject[] = [
     credit: {
       no: "Foto: Kai Chen / Chen Media. Film: Tim Werner og Michelle Collings / Chen Media.",
       en: "Photo: Kai Chen / Chen Media. Film: Tim Werner and Michelle Collings / Chen Media.",
-    },
-  },
-  {
-    id: "obf",
-    rightsCleared: true,
-    category: "event",
-    client: "Oslo Business Forum",
-    project: { no: "Konferanse og expo", en: "Conference and expo" },
-    context: {
-      no: "Fotografi fra konferansen: scene, sal, utstillere og partnere.",
-      en: "Photography from the conference: stage, hall, exhibitors and partners.",
     },
   },
   {
@@ -484,9 +512,9 @@ export function projectsIn(key: CategoryKey): PhotoProject[] {
   konkrete utsnittet, ikke nødvendigvis coveret.
 */
 export const FEATURED_CASES = [
+  { id: "obf", image: 3 },
+  { id: "snap-session-carls", image: 1 },
   { id: "startuplab-oiw", image: 1 },
-  { id: "osloco-careerd", image: 1 },
-  { id: "mfo-styret-2026", image: 1 },
 ] as const;
 
 export function featuredCases(): { project: PhotoProject; image: number }[] {

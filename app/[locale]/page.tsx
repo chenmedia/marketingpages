@@ -29,8 +29,8 @@ const entrances = {
       title: "Arrangementer",
       body: "Konferanser, lanseringer og andre arrangementer, fotografert og filmet.",
       href: "/fotografering/event",
-      slot: "foto-obf-4",
-      label: "Deltakere i samtale på et arrangement",
+      slot: "foto-snap-focus-4",
+      label: "Deltaker stiller spørsmål under en konferanse",
     },
     {
       title: "Mennesker på jobb",
@@ -52,8 +52,8 @@ const entrances = {
       title: "Events",
       body: "Conferences, launches and other events, photographed and filmed.",
       href: "/fotografering/event",
-      slot: "foto-obf-4",
-      label: "Attendees talking at an event",
+      slot: "foto-snap-focus-4",
+      label: "An attendee asking a question at a conference",
     },
     {
       title: "People at work",
