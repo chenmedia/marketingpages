@@ -25,7 +25,7 @@ export default function PhotoProject({
   reverse?: boolean;
 }) {
   const images = projectImages(project);
-  const gallery = images.slice(1, 4);
+  const gallery = images.slice(1);
   const label = `${project.client}: ${project.project[locale]}`;
 
   return (

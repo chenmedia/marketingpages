@@ -917,6 +917,32 @@ export const PROJECT_IMAGES: Record<string, ProjectImage[]> = {
   ],
   "mfo-styret-2026": [
     {
+      "src": "/portfolio/mfo-styret-2026/mfo-styret-2026-1.webp",
+      "width": 1686,
+      "height": 1161,
+      "focal": [
+        0.5,
+        0.42
+      ],
+      "alt": {
+        "no": "Gruppebilde av MFOs styre",
+        "en": "Group portrait of the MFO board"
+      }
+    },
+    {
+      "src": "/portfolio/mfo-styret-2026/mfo-styret-2026-6.webp",
+      "width": 1800,
+      "height": 1200,
+      "focal": [
+        0.5,
+        0.45
+      ],
+      "alt": {
+        "no": "Gruppebilde av MFOs styre",
+        "en": "Group portrait of the MFO board"
+      }
+    },
+    {
       "src": "/portfolio/mfo-styret-2026/mfo-styret-2026-2.webp",
       "width": 1800,
       "height": 2404,
@@ -927,19 +953,6 @@ export const PROJECT_IMAGES: Record<string, ProjectImage[]> = {
       "alt": {
         "no": "Portrett av et styremedlem i MFO",
         "en": "Portrait of an MFO board member"
-      }
-    },
-    {
-      "src": "/portfolio/mfo-styret-2026/mfo-styret-2026-1.webp",
-      "width": 1686,
-      "height": 1161,
-      "focal": [
-        0.5,
-        0.45
-      ],
-      "alt": {
-        "no": "Gruppebilde av MFOs styre",
-        "en": "Group portrait of the MFO board"
       }
     },
     {
@@ -979,19 +992,6 @@ export const PROJECT_IMAGES: Record<string, ProjectImage[]> = {
       "alt": {
         "no": "Portrett av et styremedlem i MFO",
         "en": "Portrait of an MFO board member"
-      }
-    },
-    {
-      "src": "/portfolio/mfo-styret-2026/mfo-styret-2026-6.webp",
-      "width": 1800,
-      "height": 1200,
-      "focal": [
-        0.5,
-        0.45
-      ],
-      "alt": {
-        "no": "Gruppebilde av MFOs styre",
-        "en": "Group portrait of the MFO board"
       }
     }
   ],
