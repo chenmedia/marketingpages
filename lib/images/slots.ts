@@ -46,6 +46,8 @@ export type SlotDef = {
   fallback: string;
   /** Alt-tekst til fallback-bildet. Byttes med bildet. */
   fallbackAlt: string;
+  /** Engelsk alt-tekst når den skiller seg fra den norske. */
+  fallbackAltEn?: string;
   /** Kun hero-polaroidene viser bildetekst */
   hasCaption?: boolean;
   /** Rent dekorativ flate: alt="" og aria-hidden */
@@ -264,11 +266,12 @@ export const SLOTS: SlotDef[] = [
   {
     slot: "om-portrett",
     group: "Forsiden, om oss",
-    label: "Stående scenebilde i «Hvem er Chen Media»",
+    label: "Kai Chen bak kulissene i «Hvem er Chen Media»",
     ratio: "3:4",
-    fallback: "/portfolio/event/snap-focus-3.webp",
-    fallbackAlt: "Foredragsholder presenterer en skaperprofil på Snapchat under Snap School",
-    fallbackFocal: [0.52, 0.34],
+    fallback: "/images/team/kai-bak-kulissene-obf.webp",
+    fallbackAlt: "Kai Chen bak kulissene på Oslo Business Forum",
+    fallbackAltEn: "Kai Chen behind the scenes at Oslo Business Forum",
+    fallbackFocal: [0.48, 0.45],
   },
 
   // Forsiden, publikum: ett bilde per målgruppe, valgt så bildet viser det tittelen sier

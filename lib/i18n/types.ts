@@ -123,6 +123,8 @@ export interface Dictionary {
     /** Faktabasert bildetekst, motivet i bildet */
     portraitCaption: string;
     portraitAlt: string;
+    /** Fotografen bak bildet i seksjonen */
+    photoCredit: string;
     footnote: readonly [string, string];
   };
   audience: {

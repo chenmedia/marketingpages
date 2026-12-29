@@ -53,7 +53,9 @@ export default async function PlaceholderImage({
       ? locale === "no"
         ? image.alt_no
         : image.alt_en
-      : (def?.fallbackAlt ?? label);
+      : locale === "en" && def?.fallbackAltEn
+        ? def.fallbackAltEn
+        : (def?.fallbackAlt ?? label);
 
   /*
     Fokuspunktet er poenget med hele oppsettet: det samme bildet beskjæres

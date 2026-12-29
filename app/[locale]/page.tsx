@@ -197,8 +197,11 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
               aria-hidden
               className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-ink/80 to-transparent"
             />
-            <figcaption className="meta-label absolute bottom-4 left-4 max-w-[85%] text-cream/90">
-              {dict.about.portraitCaption}
+            <figcaption className="absolute bottom-4 left-4 max-w-[85%] text-cream/90">
+              <span className="meta-label block">{dict.about.portraitCaption}</span>
+              <span className="mt-1 block text-xs tracking-normal text-cream/75">
+                {dict.about.photoCredit}
+              </span>
             </figcaption>
           </figure>
           <div className="flex min-w-0 flex-col justify-center lg:py-4">

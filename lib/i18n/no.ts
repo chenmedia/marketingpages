@@ -174,8 +174,9 @@ export const no: Dictionary = {
     workJoin: " eller ",
     contactLink: "ta kontakt for en prat",
     workEnd: ".",
-    portraitCaption: "Snap School, foredrag på scenen",
-    portraitAlt: "Foredragsholder presenterer en skaperprofil på Snapchat under Snap School",
+    portraitCaption: "Oslo Business Forum 2022, bak kulissene",
+    portraitAlt: "Kai Chen bak kulissene på Oslo Business Forum",
+    photoCredit: "Foto: Max Emanuelson",
     footnote: ["Foto · film · etterarbeid", "Planlegging til ferdig levering"],
   },
   audience: {
