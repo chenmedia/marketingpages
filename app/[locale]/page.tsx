@@ -378,9 +378,11 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             />
             <figcaption className="absolute bottom-4 left-4 max-w-[85%] text-cream">
               <span className="meta-label block">{dict.about.portraitCaption}</span>
-              <span className="mt-1 block text-xs tracking-normal text-cream">
-                {dict.about.photoCredit}
-              </span>
+              {dict.about.photoCredit ? (
+                <span className="mt-1 block text-xs tracking-normal text-cream">
+                  {dict.about.photoCredit}
+                </span>
+              ) : null}
             </figcaption>
           </figure>
           <div className="flex min-w-0 flex-col justify-center lg:py-4">

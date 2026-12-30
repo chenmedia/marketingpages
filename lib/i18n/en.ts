@@ -208,9 +208,9 @@ export const en: Dictionary = {
     workJoin: " or ",
     contactLink: "get in touch",
     workEnd: ".",
-    portraitCaption: "Oslo Business Forum 2022, behind the scenes",
-    portraitAlt: "Kai Chen behind the scenes at Oslo Business Forum",
-    photoCredit: "Photo: Max Emanuelson",
+    portraitCaption: "Kai Chen, Oslo Business Forum",
+    portraitAlt: "Kai Chen in a suit with two cameras and an event badge at Oslo Business Forum",
+    photoCredit: "",
     footnote: ["Photography · film · editing", "From planning to final delivery"],
   },
   audience: {

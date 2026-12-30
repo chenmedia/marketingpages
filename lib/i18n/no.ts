@@ -207,9 +207,9 @@ export const no: Dictionary = {
     workJoin: " eller ",
     contactLink: "ta kontakt for en prat",
     workEnd: ".",
-    portraitCaption: "Oslo Business Forum 2022, bak kulissene",
-    portraitAlt: "Kai Chen bak kulissene på Oslo Business Forum",
-    photoCredit: "Foto: Max Emanuelson",
+    portraitCaption: "Kai Chen, Oslo Business Forum",
+    portraitAlt: "Kai Chen i dress med to kameraer og adgangskort på Oslo Business Forum",
+    photoCredit: "",
     footnote: ["Foto · film · etterarbeid", "Planlegging til ferdig levering"],
   },
   audience: {

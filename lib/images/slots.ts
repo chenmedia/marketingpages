@@ -349,12 +349,12 @@ export const SLOTS: SlotDef[] = [
   {
     slot: "om-portrett",
     group: "Forsiden, om oss",
-    label: "Kai Chen bak kulissene i «Hvem er Chen Media»",
+    label: "Kai Chen på jobb i «Hvem er Chen Media»",
     ratio: "3:4",
-    fallback: "/images/team/kai-bak-kulissene-obf.webp",
-    fallbackAlt: "Kai Chen bak kulissene på Oslo Business Forum",
-    fallbackAltEn: "Kai Chen behind the scenes at Oslo Business Forum",
-    fallbackFocal: [0.52, 0.42],
+    fallback: "/images/team/kai-obf-to-kameraer.webp",
+    fallbackAlt: "Kai Chen i dress med to kameraer og adgangskort på Oslo Business Forum",
+    fallbackAltEn: "Kai Chen in a suit with two cameras and an event badge at Oslo Business Forum",
+    fallbackFocal: [0.48, 0.5],
   },
 
   // Forsiden, publikum: ett bilde per målgruppe, valgt så bildet viser det tittelen sier
