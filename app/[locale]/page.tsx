@@ -451,9 +451,9 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             </div>
           </div>
 
-          <ul className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:col-span-8">
+          <ul className="grid gap-6 sm:grid-cols-2 lg:col-span-8">
             {dict.audience.groups.map((group, i) => (
-              <li key={group.title}>
+              <li key={group.title} className="flex flex-col rounded-2xl bg-shell p-2 pb-6">
                 <PlaceholderImage
                   slot={`publikum-${i + 1}`}
                   locale={locale}
@@ -461,16 +461,29 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 30vw"
                   className="aspect-[4/3] w-full rounded-xl"
                 />
-                <p className="meta-label mt-5 tabular-nums text-olive">
-                  {String(i + 1).padStart(2, "0")}
-                </p>
-                <h3 className="display mt-1.5 text-xl text-balance">{group.title}</h3>
-                <ul className="mt-4 flex flex-wrap gap-2">
+                <div className="px-4 pt-5 sm:px-5">
+                  <p className="meta-label tabular-nums text-olive">
+                    {String(i + 1).padStart(2, "0")}
+                  </p>
+                  <h3 className="display mt-1.5 text-xl text-balance">{group.title}</h3>
+                </div>
+                <ul className="mx-4 mt-5 space-y-2.5 border-t border-ink/10 pt-5 sm:mx-5">
                   {group.items.map((item) => (
-                    <li
-                      key={item}
-                      className="rounded-md bg-shell px-2.5 py-1.5 text-sm text-smoke"
-                    >
+                    <li key={item} className="flex items-start gap-2.5 text-sm">
+                      <svg
+                        viewBox="0 0 12 12"
+                        className="mt-1 size-3 shrink-0 text-olive"
+                        fill="none"
+                        aria-hidden
+                      >
+                        <path
+                          d="M2 6.5L4.5 9L10 3.5"
+                          stroke="currentColor"
+                          strokeWidth="1.6"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
                       {item}
                     </li>
                   ))}

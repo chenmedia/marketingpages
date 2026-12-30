@@ -252,9 +252,9 @@ export const SLOTS: SlotDef[] = [
     group: "Forsiden, tjenester",
     label: "Tjenestekort, Innholdsproduksjon",
     ratio: "3:2",
-    fallback: "/portfolio/hospitality/via-vika-deler-mat.webp",
-    fallbackAlt: "To smilende kvinner deler mat ved et bord fullt av retter",
-    fallbackAltEn: "Two smiling women sharing food at a table full of dishes",
+    fallback: "/portfolio/hospitality/mr-fish-sushi-oppdekking.webp",
+    fallbackAlt: "To kokker i svart legger ut sushi på grønne blader på et langt bord",
+    fallbackAltEn: "Two chefs in black arranging sushi on green leaves along a long table",
     fallbackFocal: [0.5, 0.5],
   },
   {
