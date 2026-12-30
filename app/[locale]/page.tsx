@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getDictionary, isLocale, localeBase, localePath } from "@/lib/i18n";
+import { SHOW_DIGITAL_MARKETING } from "@/lib/public-flags";
 import { alternatesFor } from "@/lib/site";
 import SectionLabel from "@/components/SectionLabel";
 import PhotoTicker from "@/components/PhotoTicker";
@@ -37,11 +38,23 @@ const polaroids = [
   { slot: "hero-3", caption: "Oslo Business Forum", float: "float-c", place: "bottom-0 left-[14%] z-10 w-[58%]" },
 ] as const;
 
+const serviceSlots = {
+  fotografering: "tjeneste-1",
+  videoproduksjon: "tjeneste-2",
+  "digital-markedsforing": "tjeneste-3",
+} as const;
+
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const dict = getDictionary(locale);
   const base = localeBase(locale);
+  const serviceCards = dict.services.cards.filter(
+    (card) => SHOW_DIGITAL_MARKETING || card.id !== "digital-markedsforing",
+  );
+  const servicesLead = SHOW_DIGITAL_MARKETING
+    ? dict.services.lead
+    : dict.services.leadWithoutDigital;
 
   const captions = await Promise.all(
     polaroids.map((polaroid) => slotCaption(polaroid.slot, polaroid.caption)),
@@ -136,21 +149,29 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             </h2>
           </div>
           <p className="max-w-md text-base leading-relaxed text-pretty text-smoke md:justify-self-end">
-            {dict.services.lead}
+            {servicesLead}
           </p>
         </div>
 
-        <div className="mt-12 grid gap-6 lg:grid-cols-3 lg:gap-y-0">
-          {dict.services.cards.map((card, i) => (
+        <div
+          className={`mt-12 grid gap-6 lg:gap-y-0 ${
+            serviceCards.length === 2 ? "lg:grid-cols-2" : "lg:grid-cols-3"
+          }`}
+        >
+          {serviceCards.map((card, i) => (
             <article
-              key={card.slug}
+              key={card.id}
               className="group relative flex flex-col rounded-2xl bg-shell p-2 transition-colors duration-300 hover:bg-bone/60 md:grid md:grid-cols-[5fr_7fr] md:grid-rows-[auto_auto_1fr] lg:row-span-4 lg:grid-cols-1 lg:grid-rows-subgrid"
             >
               <PlaceholderImage
-                slot={`tjeneste-${i + 1}`}
+                slot={serviceSlots[card.id]}
                 locale={locale}
                 label={card.title}
-                sizes="(max-width: 768px) 100vw, (max-width: 1024px) 40vw, 33vw"
+                sizes={
+                  serviceCards.length === 2
+                    ? "(max-width: 768px) 100vw, (max-width: 1024px) 40vw, 50vw"
+                    : "(max-width: 768px) 100vw, (max-width: 1024px) 40vw, 33vw"
+                }
                 className="aspect-[3/2] w-full rounded-xl md:row-span-3 md:aspect-auto md:h-full md:min-h-80 lg:row-span-1 lg:aspect-[3/2] lg:h-auto lg:min-h-0 [&_img]:transition-transform [&_img]:duration-500 [&_img]:ease-out group-hover:[&_img]:scale-[1.03]"
               />
               <div className="px-4 pt-6 sm:px-5">

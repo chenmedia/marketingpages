@@ -27,6 +27,8 @@ export interface FaqItem {
 }
 
 export interface ServiceCard {
+  /** Stabil markør for kortet, uavhengig av rekkefølge og tittel. */
+  id: "fotografering" | "videoproduksjon" | "digital-markedsforing";
   title: string;
   body: string;
   points: string[];
@@ -78,6 +80,8 @@ export interface Dictionary {
     label: string;
     heading: string;
     lead: string;
+    /** Ingressen når digital markedsføring er skjult. */
+    leadWithoutDigital: string;
     cards: ServiceCard[];
   };
   liveOn: {

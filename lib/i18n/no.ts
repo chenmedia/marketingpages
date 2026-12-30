@@ -61,8 +61,10 @@ export const no: Dictionary = {
     label: "Hva vi gjør",
     heading: "Tjenestene våre",
     lead: "Foto, video og digital markedsføring. Innhold som får merkevaren din sett, og kanalene som når ut med det.",
+    leadWithoutDigital: "Foto og film for bedrifter og arrangementer. Innhold som får merkevaren din sett.",
     cards: [
       {
+        id: "fotografering",
         title: "Fotografering",
         body: "Bilder som løfter merkevaren din, fra studio og kampanje til event, eiendom, bil og sport.",
         points: [
@@ -77,6 +79,7 @@ export const no: Dictionary = {
         slug: "fotografering",
       },
       {
+        id: "videoproduksjon",
         title: "Videoproduksjon",
         body: "Film som forteller historien din, fra idé og regi til ferdig klipp med farger og lyd.",
         points: [
@@ -92,6 +95,7 @@ export const no: Dictionary = {
         slug: "videoproduksjon",
       },
       {
+        id: "digital-markedsforing",
         title: "Digital markedsføring",
         body: "Innhold og kanaler som jobber sammen, fra nettside og nyhetsbrev til CRM og strategi.",
         points: [

@@ -61,8 +61,11 @@ export const en: Dictionary = {
     label: "What we do",
     heading: "Our services",
     lead: "Photography, video and digital marketing. Content that gets your brand seen, and the channels that carry it.",
+    leadWithoutDigital:
+      "Photography and film for businesses and events. Content that gets your brand seen.",
     cards: [
       {
+        id: "fotografering",
         title: "Photography",
         body: "Images that lift your brand, from studio and campaigns to events, real estate, cars and sport.",
         points: [
@@ -77,6 +80,7 @@ export const en: Dictionary = {
         slug: "fotografering",
       },
       {
+        id: "videoproduksjon",
         title: "Video production",
         body: "Film that tells your story, from concept and directing to the final cut with color and sound.",
         points: [
@@ -92,6 +96,7 @@ export const en: Dictionary = {
         slug: "videoproduksjon",
       },
       {
+        id: "digital-markedsforing",
         title: "Digital marketing",
         body: "Content and channels that work together, from websites and newsletters to CRM and strategy.",
         points: [
