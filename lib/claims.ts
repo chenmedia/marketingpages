@@ -1,9 +1,7 @@
 /*
   Påstander som står på nettstedet, men som Kai ikke har bekreftet.
 
-  «10+ års erfaring» er tatt bort fra hero og fra faktafeltet under «Om oss».
-  Tallet var ikke kildebelagt. Skal det tilbake, legg inn en bekreftet verdi
-  i lib/i18n/no.ts og lib/i18n/en.ts (hero.polaroidBadge).
+  «10+ års erfaring» er tatt bort. Kai har sagt nei til tallet.
 
   TODO(kai): Svartid er fortsatt uten fast frist. Se REPLY_PROMISE under.
 */

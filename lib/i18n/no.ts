@@ -39,12 +39,18 @@ export const no: Dictionary = {
     cta: "Be om tilbud",
   },
   hero: {
-    badge: "Oslo · oppdrag i Norge og internasjonalt",
-    title: "Foto og film for bedrifter og arrangementer",
-    titleAccent: "",
-    lead: "Vi fotograferer konferansen, filmer foredraget og klipper høydepunktene dere vil dele etterpå. Kai setter sammen teamet etter hva dere trenger.",
-    ctaPrimary: "Fortell om prosjektet",
-    ctaSecondary: "Se utvalgte prosjekter",
+    badge: "Ledig i Norge, Europa og resten av verden",
+    title: "Innhold som løfter",
+    titleAccent: [
+      "arrangementet.",
+      "merkevaren.",
+      "kampanjen.",
+      "kolleksjonen.",
+      "eiendommen.",
+      "prestasjonen.",
+    ],
+    ctaPrimary: "Be om et uforpliktende tilbud",
+    ctaSecondary: "Se arbeidet",
     clientsLabel: "Én fotograf, én videograf eller et helt medieteam, etter behov.",
     polaroidBadge: "",
   },
@@ -54,11 +60,11 @@ export const no: Dictionary = {
   services: {
     label: "Hva vi gjør",
     heading: "Tjenestene våre",
-    lead: "Eventfoto og eventfilm er det vi gjør mest av. Trenger dere også kampanjebilder, portretter, interiør, bil eller sport, leverer vi det fra samme team.",
+    lead: "Foto, video og digital markedsføring. Innhold som får merkevaren din sett, og kanalene som når ut med det.",
     cards: [
       {
         title: "Fotografering",
-        body: "Fra konferanser og festivaler til kampanje, portrett, interiør, bil og sport. Ferdig redigerte bilder, klare til bruk.",
+        body: "Bilder som løfter merkevaren din, fra studio og kampanje til event, eiendom, bil og sport.",
         points: [
           "Kampanje- og studiofotografering",
           "Eventfotografering",
@@ -72,7 +78,7 @@ export const no: Dictionary = {
       },
       {
         title: "Videoproduksjon",
-        body: "Eventfilm, intervjuer og innhold til sosiale medier, fra idé og regi til ferdig klipp med fargekorrigering og lyd.",
+        body: "Film som forteller historien din, fra idé og regi til ferdig klipp med farger og lyd.",
         points: [
           "Kampanje- og merkevarefilm",
           "Eventfilm",
@@ -85,14 +91,26 @@ export const no: Dictionary = {
         linkLabel: "Mer om videoproduksjon",
         slug: "videoproduksjon",
       },
+      {
+        title: "Digital markedsføring",
+        body: "Innhold og kanaler som jobber sammen, fra nettside og nyhetsbrev til CRM og strategi.",
+        points: [
+          "Sosiale medier og innholdsstrategi",
+          "Nettside",
+          "Nyhetsbrev og CRM",
+          "Strategi og rådgivning",
+        ],
+        linkLabel: "Ta en prat",
+        slug: "#kontakt",
+      },
     ],
   },
   liveOn: {
     label: "Verdien etterpå",
     heading: "Arrangementet lever videre lenge etter at siste bilde er tatt.",
     body: [
-      "Et arrangement varer én dag, men innholdet kan brukes i månedene etterpå. Vi leverer et redigert utvalg, sortert etter høydepunkter, i formatene dere trenger.",
-      "Utvalget ligger klart til nettside, sosiale medier og intern kommunikasjon.",
+      "De fleste leverer en mappe med bilder og sier takk for seg. Vi leverer innhold som allerede er klart til bruk, sortert etter høydepunkter og tilpasset kanalene dere faktisk publiserer i.",
+      "Dere plukker det dere vil ha ut. Alt ligger klart for nettsider, sosiale medier og internkommunikasjon, uten timer med etterarbeid.",
     ],
     points: [
       "Redigert utvalg, sortert etter høydepunkter",
@@ -109,13 +127,13 @@ export const no: Dictionary = {
   },
   work: {
     label: "Arbeidet vårt",
-    heading: "Utvalgte prosjekter",
-    lead: "Oslo Business Forum, Snap Session og Startuplab.",
+    heading: "Fra store merkevarer til små frokostmøter",
+    lead: "Se arbeidet etter tjeneste, eller alle prosjektene samlet.",
     cards: [
-      { title: "Fotografering", sub: "Konferanse, festival og portrett", slug: "fotografering" },
+      { title: "Fotografering", sub: "Snapchat · DNT · OBOS · JCP", slug: "fotografering" },
       {
         title: "Videoproduksjon",
-        sub: "Eventfilm og innhold",
+        sub: "Av-og-til · ODA Awards · OBOS",
         slug: "videoproduksjon",
       },
       { title: "Alle prosjekter", sub: "Foto og film på ett sted", slug: "prosjekter" },
@@ -127,20 +145,20 @@ export const no: Dictionary = {
     label: "Prosessen",
     heading: "Slik jobber vi",
     // NB: fristene under er utgangspunkt. Kai justerer dem til det han faktisk lover.
-    lead: "Fra første samtale til levering.",
+    lead: "Løftet vårt er enkelt: hvert steg skal være lettere for deg enn det forrige.",
     steps: [
       {
         number: "01",
         when: "Når du tar kontakt",
         title: "Forespørsel",
-        body: "Gi oss dato, sted og tidspunkt, og fortell hva innholdet skal brukes til. Så sender vi et forslag og et tilbud.",
+        body: "Gi oss dato, sted og tidspunkt. Så sier vi hva vi ville gjort med det, og hva det koster.",
         promise: REPLY_PROMISE.no,
       },
       {
         number: "02",
-        when: "Før arrangementet",
+        when: "Ca. en måned før",
         title: "Planlegging",
-        body: "Før arrangementet går vi gjennom kjøreplanen og lager en shot list over øyeblikkene, personene og detaljene som må sikres.",
+        body: "Cirka en måned før går vi gjennom kjøreplanen og lager en shot list over øyeblikkene, personene og detaljene som må sikres.",
         promise: "Shot list på plass før arrangementet",
       },
       {
@@ -154,12 +172,12 @@ export const no: Dictionary = {
       {
         number: "04",
         when: "Etter arrangementet",
-        title: "Levering",
-        body: "Vi velger ut og redigerer det beste, leverer i et privat nettgalleri dere kan dele videre, og tar en oppsummering etterpå.",
-        promise: "Levering til avtalt tid",
+        title: "Levering og evaluering",
+        body: "Vi velger ut og redigerer det beste, leverer i et privat album dere enkelt kan dele videre, og tar en evaluering uken etter.",
+        promise: "Levering til avtalt tid, hver gang",
       },
     ],
-    note: "Si fra hva innholdet skal brukes til, så tar vi det derfra.",
+    note: "Det er aldri farvel hos oss. Det er på gjensyn.",
     cta: "Start med steg 01",
   },
   about: {
@@ -181,24 +199,24 @@ export const no: Dictionary = {
   },
   audience: {
     label: "Hvem vi jobber for",
-    heading: "Arrangementer vi dokumenterer",
-    lead: "Vi jobber med arrangører og bedrifter som vil at arrangementet skal bli sett og brukt også etterpå.",
+    heading: "Hvem er Chen Media for?",
+    lead: "Vi jobber med folk som vet at et godt arrangement også må fortelles godt videre.",
     groups: [
       {
-        title: "Konferanser og messer",
-        items: ["Konferanser og fagdager", "Messer og expo", "Frokostmøter og seminarer"],
+        title: "Konferanser og fagdager",
+        items: ["Konferansearrangører", "Bransjeforeninger", "Kurs og seminarer"],
       },
       {
-        title: "Bedriftsarrangementer",
-        items: ["Kick-offs og kundearrangementer", "Pitchkvelder", "Eventbyråer og nettverk"],
+        title: "Firmaevents og fester",
+        items: ["Firmafester og jubileer", "Interne samlinger", "Teamdager og kulturarrangementer"],
       },
       {
-        title: "Lanseringer og presse",
-        items: ["Produktlanseringer", "Merkevare- og pressearrangement", "Partnerkvelder"],
+        title: "Lanseringer og merkevarer",
+        items: ["Produktlanseringer", "Merkevareevents i butikk", "PR og presseeventer"],
       },
       {
-        title: "Festivaler og live",
-        items: ["Festivaler", "Konserter", "Kulturarrangementer"],
+        title: "Byråer og organisasjoner",
+        items: ["Eventbyråer og produksjonsselskap", "Organisasjoner og foreninger", "Kulturaktører"],
       },
     ],
     cta: "Kjenner du deg igjen? Ta kontakt",
@@ -229,7 +247,7 @@ export const no: Dictionary = {
       emailPh: "deg@firma.no",
       message: "Fortell oss om arrangementet",
       messageHint: "(dato, sted og tidspunkt er nok)",
-      messagePh: "F.eks. kick-off i Oslo fredag 12. mars 2027, kl. 09 til 17",
+      messagePh: "F.eks. årskonferanse 12. mars 2027, Oslo kongressenter, kl. 09 til 17",
       points: ["Uforpliktende", REPLY_PROMISE.no, "Foto og film samlet"],
       submit: "Be om et uforpliktende tilbud",
       sending: "Sender …",

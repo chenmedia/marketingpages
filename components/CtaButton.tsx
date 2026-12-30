@@ -31,7 +31,7 @@ export default function CtaButton({
     <Link
       href={href}
       className={`meta-label group inline-flex shrink-0 items-center whitespace-nowrap rounded-full bg-ink text-cream transition-colors hover:bg-smoke ${
-        nav ? "gap-1.5 py-1.5 pl-3 pr-1 sm:gap-3 sm:py-2 sm:pl-5 sm:pr-2" : "gap-3 py-2 pl-6 pr-2"
+        nav ? "gap-1.5 py-1.5 pl-3 pr-1 sm:gap-3 sm:py-2 sm:pl-5 sm:pr-2" : "gap-2 py-2 pl-4 pr-1.5 sm:gap-3 sm:pl-6 sm:pr-2"
       }`}
     >
       {children}

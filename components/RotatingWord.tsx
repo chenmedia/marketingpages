@@ -9,8 +9,11 @@ const FADE_MS = 300;
 /*
   Aksentordet i heroen, med ord som byttes i fast rekkefølge.
 
-  Serveren og brukere med redusert bevegelse ser bare første ord. Krusedullen
-  følger ordets bredde, siden spennet er inline-block rundt ordet.
+  Alle ordene ligger usynlig i samme rute, så bredden følger det lengste
+  ordet og linjen ikke hopper når ordet byttes. Skjermlesere får hele
+  listen, mens det synlige ordet er skjult for dem.
+
+  Serveren og brukere med redusert bevegelse ser bare første ord.
 */
 export default function RotatingWord({ words }: { words: readonly string[] }) {
   const [index, setIndex] = useState(0);
@@ -18,7 +21,8 @@ export default function RotatingWord({ words }: { words: readonly string[] }) {
 
   useEffect(() => {
     if (words.length < 2) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (motion.matches) return;
 
     let swap: ReturnType<typeof setTimeout> | undefined;
     const tick = setInterval(() => {
@@ -36,9 +40,16 @@ export default function RotatingWord({ words }: { words: readonly string[] }) {
   }, [words.length]);
 
   return (
-    <span className="relative inline-block">
+    <span className="relative inline-grid justify-items-start">
+      <span className="sr-only">{words.join(" ")}</span>
+      {words.map((word) => (
+        <span key={word} aria-hidden className="invisible col-start-1 row-start-1">
+          {word}
+        </span>
+      ))}
       <span
-        className={`inline-block transition-[opacity,transform] duration-300 ease-out ${
+        aria-hidden
+        className={`col-start-1 row-start-1 transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none ${
           visible ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"
         }`}
       >

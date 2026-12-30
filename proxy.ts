@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { LOCALE_COOKIE } from "@/lib/i18n";
 import type { Locale } from "@/lib/i18n";
 import { updateSession, withSessionCookies } from "@/lib/supabase/proxy";
+import { SHOW_NEWS } from "@/lib/public-flags";
 
 /*
   Språkruting. Filstrukturen er app/[locale]/, men utad har norsk ingen prefiks:
@@ -63,6 +64,15 @@ function needsSession(pathname: string) {
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+
+  if (!SHOW_NEWS) {
+    if (pathname === "/nyheter" || pathname === "/news") {
+      return NextResponse.redirect(new URL("/", request.url), 307);
+    }
+    if (pathname === "/en/news" || pathname === "/en/nyheter") {
+      return NextResponse.redirect(new URL("/en", request.url), 307);
+    }
+  }
 
   /*
     Kun admin og auth trenger session. Å kjøre Supabase-klienten på de

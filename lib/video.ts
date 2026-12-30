@@ -183,8 +183,8 @@ export const VIDEO_PROJECTS: VideoProject[] = [
     posterFallback: ["osloco-careerd", 1],
     clientUrl: "https://osloandco.no/news/from-campus-to-career",
     credit: {
-      no: "Film: Tim Werner og Michelle Collings / Chen Media",
-      en: "Film: Tim Werner and Michelle Collings / Chen Media",
+      no: "Produksjon: Chen Media. Film: Tim Werner og Michelle Collings.",
+      en: "Production: Chen Media. Film: Tim Werner and Michelle Collings.",
     },
     poster: {
       src: "/portfolio/osloco-careerd/osloco-careerd-2.webp",
@@ -230,15 +230,14 @@ export const VIDEO_PROJECTS: VideoProject[] = [
     client: "ODA Awards",
     project: { no: "Vinnerfilm", en: "Winner film" },
     context: {
-      no: "Vinnerfilmer til ODA Awards. Kunden krediterer Chen Media for videoen på artikkelen om ODA Leader 2026.",
-      en: "Winner films for ODA Awards. The client credits Chen Media for the video on the article about ODA Leader 2026.",
+      no: "Vinnerfilmer til ODA Awards.",
+      en: "Winner films for ODA Awards.",
     },
     vimeo: "https://vimeo.com/1235329627/76b59e28ec",
     rightsCleared: true,
     ownPoster: true,
     posterFallback: ["snap-focus", 1],
     clientUrl: "https://odanettverk.no/2026/11/11/kristine-dahl-steidel-er-arets-oda-leader-2026/",
-    credit: { no: "Video: Chen Media", en: "Video: Chen Media" },
     frame: { width: 1280, height: 720 },
     poster: {
       src: "/portfolio/video/oda-vinnerfilm-kristine.webp",
@@ -306,7 +305,6 @@ export const VIDEO_PROJECTS: VideoProject[] = [
     ownPoster: true,
     posterFallback: ["via-vika", 2],
     clientUrl: "https://viavillage.no/",
-    credit: { no: "Kai Chen / Urban Jungle Agency", en: "Kai Chen / Urban Jungle Agency" },
     frame: { width: 1280, height: 720 },
     poster: {
       src: "/portfolio/video/via-village-promo.webp",

@@ -39,12 +39,18 @@ export const en: Dictionary = {
     cta: "Request a quote",
   },
   hero: {
-    badge: "Oslo · assignments in Norway and abroad",
-    title: "Photography and film for businesses and events",
-    titleAccent: "",
-    lead: "We photograph conferences, film talks and edit the highlights your team wants to share. Kai brings together the right crew for each project.",
-    ctaPrimary: "Tell us about your project",
-    ctaSecondary: "Explore our work",
+    badge: "Available in Norway, Europe and beyond",
+    title: "Content that elevates",
+    titleAccent: [
+      "your event.",
+      "your brand.",
+      "your campaign.",
+      "your collection.",
+      "your property.",
+      "your performance.",
+    ],
+    ctaPrimary: "Request a no obligation quote",
+    ctaSecondary: "See the work",
     clientsLabel: "One photographer, one videographer or a full media team, as needed.",
     polaroidBadge: "",
   },
@@ -54,11 +60,11 @@ export const en: Dictionary = {
   services: {
     label: "What we do",
     heading: "Our services",
-    lead: "Event photography and event film are what we do most. If you also need campaign images, portraits, interiors, cars or sport, we deliver that from the same team.",
+    lead: "Photography, video and digital marketing. Content that gets your brand seen, and the channels that carry it.",
     cards: [
       {
         title: "Photography",
-        body: "From conferences and festivals to campaigns, portraits, interiors, cars and sport. Fully edited images, ready to use.",
+        body: "Images that lift your brand, from studio and campaigns to events, real estate, cars and sport.",
         points: [
           "Campaign and studio photography",
           "Event photography",
@@ -72,7 +78,7 @@ export const en: Dictionary = {
       },
       {
         title: "Video production",
-        body: "Event film, interviews and content for social media, from concept and directing to the final cut with colour and sound.",
+        body: "Film that tells your story, from concept and directing to the final cut with color and sound.",
         points: [
           "Campaign and brand films",
           "Event films",
@@ -85,14 +91,26 @@ export const en: Dictionary = {
         linkLabel: "More about video production",
         slug: "videoproduksjon",
       },
+      {
+        title: "Digital marketing",
+        body: "Content and channels that work together, from websites and newsletters to CRM and strategy.",
+        points: [
+          "Social media and content strategy",
+          "Websites",
+          "Newsletters and CRM",
+          "Strategy and consulting",
+        ],
+        linkLabel: "Let's talk",
+        slug: "#kontakt",
+      },
     ],
   },
   liveOn: {
     label: "The value afterwards",
     heading: "Your event lives on long after the last photo is taken.",
     body: [
-      "An event lasts a day, but the content can be used in the months afterwards. We deliver an edited selection, sorted by highlight, in the formats you need.",
-      "The selection is ready for your website, social media and internal communication.",
+      "Most photographers hand over a folder of images and call it a day. We deliver content that is already usable, sorted by highlight and adapted to the channels you actually publish in.",
+      "You pick what you want. Everything is ready for websites, social media and internal communication, without hours of extra work.",
     ],
     points: [
       "Edited selection, sorted by highlights",
@@ -109,13 +127,13 @@ export const en: Dictionary = {
   },
   work: {
     label: "Our work",
-    heading: "Selected projects",
-    lead: "Oslo Business Forum, Snap Session and Startuplab.",
+    heading: "From big brands to small breakfast seminars",
+    lead: "See the work by service, or every project in one place.",
     cards: [
-      { title: "Photography", sub: "Conference, festival and portrait", slug: "fotografering" },
+      { title: "Photography", sub: "Snapchat · DNT · OBOS · JCP", slug: "fotografering" },
       {
         title: "Video production",
-        sub: "Event film and content",
+        sub: "Av-og-til · ODA Awards · OBOS",
         slug: "videoproduksjon",
       },
       { title: "All projects", sub: "Photo and film in one place", slug: "prosjekter" },
@@ -127,20 +145,20 @@ export const en: Dictionary = {
     label: "The process",
     heading: "How we work",
     // NB: the timings below are a starting point. Kai adjusts them to what he actually promises.
-    lead: "From the first conversation to delivery.",
+    lead: "Our promise is simple: every step should be easier for you than the one before it.",
     steps: [
       {
         number: "01",
         when: "When you get in touch",
         title: "Request",
-        body: "Give us the date, the place and the times, and tell us what the content will be used for. Then we'll send a proposal and a quote.",
+        body: "Give us the date, venue and times. Then we'll tell you what we would do with it, and what it costs.",
         promise: REPLY_PROMISE.en,
       },
       {
         number: "02",
-        when: "Before the event",
+        when: "About a month before",
         title: "Planning",
-        body: "Before the event we go through the schedule and build a shot list of the moments, the people and the details that have to be covered.",
+        body: "About a month ahead we go through your schedule and build a shot list of the moments, people and details that must be secured.",
         promise: "Shot list ready before the event",
       },
       {
@@ -154,12 +172,12 @@ export const en: Dictionary = {
       {
         number: "04",
         when: "After the event",
-        title: "Delivery",
-        body: "We select and edit the best of it, deliver it in a private online gallery you can share, and follow up afterwards.",
-        promise: "Delivery at the agreed time",
+        title: "Delivery and evaluation",
+        body: "We select and edit the best of it, deliver in a private album you can easily share, and catch up for an evaluation the week after.",
+        promise: "Delivery on time, every time",
       },
     ],
-    note: "Tell us what the content will be used for, and we'll take it from there.",
+    note: "We never say goodbye. We say see you again.",
     cta: "Start with step 01",
   },
   about: {
@@ -181,24 +199,24 @@ export const en: Dictionary = {
   },
   audience: {
     label: "Who we work for",
-    heading: "Events we document",
-    lead: "We work with organisers and companies who want the event to be seen and used afterwards too.",
+    heading: "Who is Chen Media for?",
+    lead: "We work with people who know a good event also needs to be told well afterwards.",
     groups: [
       {
-        title: "Conferences and trade shows",
-        items: ["Conferences and seminars", "Trade shows and expos", "Breakfast meetings and seminars"],
+        title: "Conferences and seminars",
+        items: ["Conference organisers", "Industry associations", "Courses and seminars"],
       },
       {
-        title: "Company events",
-        items: ["Kick-offs and client events", "Pitch nights", "Event agencies and networks"],
+        title: "Company events and parties",
+        items: ["Company parties and anniversaries", "Internal gatherings", "Team days and culture events"],
       },
       {
-        title: "Launches and press",
-        items: ["Product launches", "Brand and press events", "Partner evenings"],
+        title: "Launches and brands",
+        items: ["Product launches", "In store brand events", "PR and press events"],
       },
       {
-        title: "Festivals and live",
-        items: ["Festivals", "Concerts", "Cultural events"],
+        title: "Agencies and organisations",
+        items: ["Event agencies and production companies", "Organisations and associations", "Cultural institutions"],
       },
     ],
     cta: "Sound familiar? Get in touch",
@@ -229,9 +247,9 @@ export const en: Dictionary = {
       emailPh: "you@yourcompany.com",
       message: "Tell us about your event",
       messageHint: "(date, venue and times are enough)",
-      messagePh: "E.g. a kick-off in Oslo on Friday 12 March 2027, 9am to 5pm",
+      messagePh: "E.g. annual conference on 12 March 2027, Oslo, 9am to 5pm",
       points: ["No obligation", REPLY_PROMISE.en, "Photo and film together"],
-      submit: "Request a no-obligation quote",
+      submit: "Request a no obligation quote",
       sending: "Sending …",
       consent:
         "I'd like to receive emails from Chen Media about services and relevant content. You can unsubscribe at any time.",

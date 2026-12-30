@@ -3,6 +3,7 @@ import { localeBase, localePath, type Dictionary, type Locale } from "@/lib/i18n
 import { PHOTO_BASE_PATH, PHOTO_UI } from "@/lib/photography";
 import { VIDEO_BASE_PATH, VIDEO_UI } from "@/lib/video";
 import { contactEmail, newsPath, privacyPath, socialLinks } from "@/lib/site";
+import { SHOW_NEWS } from "@/lib/public-flags";
 import Logo from "./Logo";
 
 /* Enkle strekikoner i samme farge som teksten. Navnet står ved siden av, så ikonet er dekorativt. */
@@ -102,7 +103,7 @@ export default function Footer({
           <ul className="space-y-1 text-sm">
             {[
               { href: `${base}/prosjekter`, label: dict.nav.projects },
-              { href: newsPath(locale), label: dict.nav.news },
+              ...(SHOW_NEWS ? [{ href: newsPath(locale), label: dict.nav.news }] : []),
               { href: `${home}#om`, label: dict.nav.about },
               { href: `${home}#kontakt`, label: dict.nav.contact },
               {

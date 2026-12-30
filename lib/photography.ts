@@ -218,7 +218,6 @@ export const PHOTO_PROJECTS: PhotoProject[] = [
       no: "Vi fotograferte styret samlet, og laget enkeltportretter av ledelsen og styremedlemmene.",
       en: "We photographed the board together, and made individual portraits of the leadership and board members.",
     },
-    credit: { no: "Foto: Kai Chen / Chen Media", en: "Photo: Kai Chen / Chen Media" },
   },
   // Event
   {
@@ -258,7 +257,6 @@ export const PHOTO_PROJECTS: PhotoProject[] = [
       no: "Vi fotograferte sceneinnslag, publikum og mingling gjennom dagen til bruk i egen kommunikasjon og sosiale medier.",
       en: "We photographed stage moments, the audience and networking through the day, for their own communication and social media.",
     },
-    credit: { no: "Foto: Kai Chen / Chen Media", en: "Photo: Kai Chen / Chen Media" },
   },
   {
     id: "startuplab-oiw",
@@ -278,7 +276,6 @@ export const PHOTO_PROJECTS: PhotoProject[] = [
       no: "Vi fotograferte blant annet Startuplab Summit under Oslo Innovation Week.",
       en: "We photographed Startuplab Summit, among other events, during Oslo Innovation Week.",
     },
-    credit: { no: "Foto: Kai Chen / Chen Media", en: "Photo: Kai Chen / Chen Media" },
   },
   {
     id: "osloco-careerd",
@@ -299,8 +296,8 @@ export const PHOTO_PROJECTS: PhotoProject[] = [
       en: "We photographed the event and delivered film, including ten short clips with English subtitles.",
     },
     credit: {
-      no: "Foto: Kai Chen / Chen Media. Film: Tim Werner og Michelle Collings / Chen Media.",
-      en: "Photo: Kai Chen / Chen Media. Film: Tim Werner and Michelle Collings / Chen Media.",
+      no: "Produksjon: Chen Media. Film: Tim Werner og Michelle Collings.",
+      en: "Production: Chen Media. Film: Tim Werner and Michelle Collings.",
     },
   },
   {

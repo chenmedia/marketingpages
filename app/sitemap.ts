@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { locales, localePath, type Locale } from "@/lib/i18n";
 import { newsPath, privacyPath, siteUrl } from "@/lib/site";
+import { SHOW_NEWS } from "@/lib/public-flags";
 import {
   PHOTO_BASE_PATH,
   PHOTO_CATEGORIES,
@@ -57,6 +58,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...paths.flatMap((path) => neutral(path)),
     ...localized({ no: privacyPath("no"), en: privacyPath("en") }),
-    ...localized({ no: newsPath("no"), en: newsPath("en") }),
+    ...(SHOW_NEWS ? localized({ no: newsPath("no"), en: newsPath("en") }) : []),
   ];
 }

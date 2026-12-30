@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
+import { SHOW_NEWS } from "@/lib/public-flags";
 import { getDictionary, isLocale } from "@/lib/i18n";
 import { alternatesForPaths, newsPath } from "@/lib/site";
 import SectionLabel from "@/components/SectionLabel";
@@ -41,6 +42,7 @@ export default async function NewsPage({
   params,
 }: PageProps<"/[locale]/nyheter">) {
   const { locale } = await params;
+  if (!SHOW_NEWS) redirect("/");
   if (locale !== "no") notFound();
   const dict = getDictionary(locale);
   const page = dict.newsPage;
