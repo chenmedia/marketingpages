@@ -210,7 +210,7 @@ export const en: Dictionary = {
     workEnd: ".",
     portraitCaption: "Kai Chen, Oslo Business Forum",
     portraitAlt: "Kai Chen in a suit with two cameras and an event badge at Oslo Business Forum",
-    photoCredit: "",
+    photoCredit: "Photo: Marius Pettersen",
     footnote: ["Photography · film · editing", "From planning to final delivery"],
   },
   audience: {
