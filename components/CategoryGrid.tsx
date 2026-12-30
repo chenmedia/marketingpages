@@ -24,11 +24,14 @@ export default function CategoryGrid({
   locale,
   seeMore,
   compact = false,
+  columns = 2,
 }: {
   tiles: CategoryTile[];
   locale: Locale;
   seeMore: string;
   compact?: boolean;
+  /** Tre fliser på oversiktssiden for innholdsproduksjon. Standard er to kolonner. */
+  columns?: 2 | 3;
 }) {
   if (compact) {
     return (
@@ -58,9 +61,9 @@ export default function CategoryGrid({
   }
 
   return (
-    <ul className="grid gap-x-6 gap-y-14 md:grid-cols-2">
+    <ul className={`grid gap-x-6 gap-y-14 ${columns === 3 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
       {tiles.map((tile, index) => {
-        const featured = tile.key === "event";
+        const featured = columns === 2 && tile.key === "event";
         return (
         <li key={tile.key} className={featured ? "min-w-0 md:col-span-2" : "min-w-0"}>
           <Link
@@ -73,7 +76,13 @@ export default function CategoryGrid({
                 slot={tile.slot}
                 locale={locale}
                 label={tile.title}
-                sizes={featured ? "(max-width: 768px) 100vw, 70vw" : "(max-width: 768px) 100vw, 50vw"}
+                sizes={
+                  featured
+                    ? "(max-width: 768px) 100vw, 70vw"
+                    : columns === 3
+                      ? "(max-width: 768px) 100vw, 33vw"
+                      : "(max-width: 768px) 100vw, 50vw"
+                }
                 priority={index < 2}
                 className={`${featured ? "aspect-[2/1]" : "aspect-[16/11]"} w-full transition-transform duration-500 group-hover:scale-[1.03]`}
               />

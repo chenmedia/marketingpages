@@ -19,6 +19,12 @@ import {
   videoPosterFallback,
   videoPosterSlot,
 } from "@/lib/video";
+import {
+  CONTENT_AREAS,
+  contentHeroSlot,
+  contentImage,
+  contentTileSlot,
+} from "@/lib/content";
 
 /*
   Hver bildeflate på nettsiden har et navn. Navnet er kontrakten mellom
@@ -67,6 +73,43 @@ function fromImage(ref: ReturnType<typeof imageRef>) {
     ? { fallback: ref.src, fallbackAlt: ref.alt.no, fallbackFocal: ref.focal }
     : { fallback: obfPhoto.exhibition, fallbackAlt: "Oslo Business Forum" };
 }
+
+function fromImageBoth(ref: ReturnType<typeof imageRef>) {
+  return ref
+    ? {
+        fallback: ref.src,
+        fallbackAlt: ref.alt.no,
+        fallbackAltEn: ref.alt.en,
+        fallbackFocal: ref.focal,
+      }
+    : { fallback: obfPhoto.exhibition, fallbackAlt: "Oslo Business Forum" };
+}
+
+const CONTENT_SLOTS: SlotDef[] = [
+  {
+    slot: "innhold-hero",
+    group: "Innholdsproduksjon, oversikt",
+    label: "Toppbilde",
+    ratio: "4:5",
+    ...fromImageBoth(contentImage(["handmadedresses", 1])),
+  },
+  ...CONTENT_AREAS.flatMap((area) => [
+    {
+      slot: contentTileSlot(area),
+      group: "Innholdsproduksjon, områder",
+      label: area.title.no,
+      ratio: "3:2",
+      ...fromImageBoth(contentImage(area.tile)),
+    },
+    {
+      slot: contentHeroSlot(area),
+      group: "Innholdsproduksjon, områder",
+      label: `${area.title.no}, toppbilde`,
+      ratio: "4:5",
+      ...fromImageBoth(contentImage(area.hero)),
+    },
+  ]),
+];
 
 /*
   Plakatene til filmene. Når filmen har sitt eget stillbilde, brukes det.
@@ -203,6 +246,16 @@ export const SLOTS: SlotDef[] = [
     fallbackAlt: "Videokamera på stativ foran et intervju med tre personer i et opplyst studio",
     fallbackAltEn: "Video camera on a tripod in front of an interview with three people in a lit studio",
     fallbackFocal: [0.55, 0.55],
+  },
+  {
+    slot: "tjeneste-innhold",
+    group: "Forsiden, tjenester",
+    label: "Tjenestekort, Innholdsproduksjon",
+    ratio: "3:2",
+    fallback: "/portfolio/interior/via-vika-4.webp",
+    fallbackAlt: "To venninner deler retter fra flere kjøkken ved et fullt dekket bord",
+    fallbackAltEn: "Two friends sharing dishes from several kitchens at a fully laden table",
+    fallbackFocal: [0.5, 0.5],
   },
   {
     slot: "tjeneste-3",
@@ -420,6 +473,7 @@ export const SLOTS: SlotDef[] = [
 
   ...PHOTO_SLOTS,
   ...VIDEO_SLOTS,
+  ...CONTENT_SLOTS,
 ];
 
 export const SLOT_BY_KEY = new Map(SLOTS.map((s) => [s.slot, s]));

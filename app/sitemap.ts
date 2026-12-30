@@ -13,6 +13,11 @@ import {
   publicVideoProjectsIn,
   videoCategoryPath,
 } from "@/lib/video";
+import {
+  CONTENT_AREAS,
+  CONTENT_BASE_PATH,
+  contentAreaPath,
+} from "@/lib/content";
 
 const hreflang: Record<Locale, string> = { no: "nb", en: "en" };
 
@@ -52,6 +57,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...VIDEO_CATEGORIES.filter((category) => publicVideoProjectsIn(category.key).length > 0).map(
       (category) => videoCategoryPath(category)
     ),
+    CONTENT_BASE_PATH,
+    ...CONTENT_AREAS.map((area) => contentAreaPath(area)),
     "/prosjekter",
   ];
 

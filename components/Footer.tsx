@@ -2,6 +2,7 @@ import Link from "next/link";
 import { localeBase, localePath, type Dictionary, type Locale } from "@/lib/i18n";
 import { PHOTO_BASE_PATH, PHOTO_UI } from "@/lib/photography";
 import { VIDEO_BASE_PATH, VIDEO_UI } from "@/lib/video";
+import { CONTENT_BASE_PATH, CONTENT_UI } from "@/lib/content";
 import { contactEmail, newsPath, privacyPath, socialLinks } from "@/lib/site";
 import { SHOW_NEWS } from "@/lib/public-flags";
 import Logo from "./Logo";
@@ -92,6 +93,11 @@ export default function Footer({
             <li>
               <Link href={`${base}${VIDEO_BASE_PATH}`} className="hover:text-butter">
                 {VIDEO_UI.nav[locale]}
+              </Link>
+            </li>
+            <li>
+              <Link href={`${base}${CONTENT_BASE_PATH}`} className="hover:text-butter">
+                {CONTENT_UI.nav[locale]}
               </Link>
             </li>
           </ul>

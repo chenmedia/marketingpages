@@ -62,6 +62,7 @@ export function servicesMenu(locale: Locale): MenuColumn[] {
       {
         label: "Film",
         items: [
+          { href: localePath(locale, "/innholdsproduksjon"), emoji: "🗓️", title: "Content production", detail: "Monthly · Photo and film · At your place" },
           { href: videoHref(locale, "event"), emoji: "🎬", title: "Event film", detail: "Highlights · Aftermovie · Short cuts" },
           { href: videoHref(locale, "innhold"), emoji: "📱", title: "Brand film", detail: "Campaigns · Interviews · Social media" },
           { href: videoHref(locale, "mat"), emoji: "🍔", title: "Food and drink", detail: "Restaurants · Food halls · Bars" },
@@ -99,6 +100,7 @@ export function servicesMenu(locale: Locale): MenuColumn[] {
     {
       label: "Film",
       items: [
+        { href: localePath(locale, "/innholdsproduksjon"), emoji: "🗓️", title: "Innholdsproduksjon", detail: "Hver måned · Foto og film · Hos dere" },
         { href: videoHref(locale, "event"), emoji: "🎬", title: "Eventfilm", detail: "Høydepunkter · Aftermovie · Korte klipp" },
         { href: videoHref(locale, "innhold"), emoji: "📱", title: "Merkevarefilm", detail: "Kampanjer · Intervjuer · Sosiale medier" },
         { href: videoHref(locale, "mat"), emoji: "🍔", title: "Mat og drikke", detail: "Restauranter · Mathaller · Barer" },

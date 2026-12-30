@@ -28,13 +28,13 @@ export interface FaqItem {
 
 export interface ServiceCard {
   /** Stabil markør for kortet, uavhengig av rekkefølge og tittel. */
-  id: "fotografering" | "videoproduksjon" | "digital-markedsforing";
+  id: "fotografering" | "videoproduksjon" | "innholdsproduksjon" | "digital-markedsforing";
   title: string;
   body: string;
   points: string[];
   linkLabel: string;
   /** Undersiden kortet lenker til. «#kontakt» lenker til skjemaet på forsiden. */
-  slug: "fotografering" | "videoproduksjon" | "prosjekter" | "#kontakt";}
+  slug: "fotografering" | "videoproduksjon" | "innholdsproduksjon" | "prosjekter" | "#kontakt";}
 
 export interface Dictionary {
   meta: {

@@ -41,6 +41,7 @@ const polaroids = [
 const serviceSlots = {
   fotografering: "tjeneste-1",
   videoproduksjon: "tjeneste-2",
+  innholdsproduksjon: "tjeneste-innhold",
   "digital-markedsforing": "tjeneste-3",
 } as const;
 
@@ -155,7 +156,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
         <div
           className={`mt-12 grid gap-6 lg:gap-y-0 ${
-            serviceCards.length === 2 ? "lg:grid-cols-2" : "lg:grid-cols-3"
+            serviceCards.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-2"
           }`}
         >
           {serviceCards.map((card, i) => (
@@ -168,9 +169,9 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
                 locale={locale}
                 label={card.title}
                 sizes={
-                  serviceCards.length === 2
-                    ? "(max-width: 768px) 100vw, (max-width: 1024px) 40vw, 50vw"
-                    : "(max-width: 768px) 100vw, (max-width: 1024px) 40vw, 33vw"
+                  serviceCards.length === 3
+                    ? "(max-width: 768px) 100vw, (max-width: 1024px) 40vw, 33vw"
+                    : "(max-width: 768px) 100vw, (max-width: 1024px) 40vw, 50vw"
                 }
                 className="aspect-[3/2] w-full rounded-xl md:row-span-3 md:aspect-auto md:h-full md:min-h-80 lg:row-span-1 lg:aspect-[3/2] lg:h-auto lg:min-h-0 [&_img]:transition-transform [&_img]:duration-500 [&_img]:ease-out group-hover:[&_img]:scale-[1.03]"
               />
