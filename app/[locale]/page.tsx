@@ -71,9 +71,9 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
               {typeof dict.hero.titleAccent === "string" ? (
                 <>
                   {dict.hero.title}{" "}
-                  <span className="relative inline-block">
+                  <span className="relative inline-block pb-[0.7em]">
                     {dict.hero.titleAccent}
-                    <Underline className="absolute -bottom-4 left-0 h-3.5 w-full text-ink opacity-60" />
+                    <Underline className="pointer-events-none absolute left-0 top-[calc(100%+0.16em)] w-full text-ink opacity-60" />
                   </span>
                 </>
               ) : (

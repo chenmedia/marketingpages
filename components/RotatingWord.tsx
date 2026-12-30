@@ -14,6 +14,8 @@ const FADE_MS = 300;
   listen, mens det synlige ordet er skjult for dem.
 
   Serveren og brukere med redusert bevegelse ser bare første ord.
+  Streken ligger i det synlige ordet, så den følger ordets bredde og
+  tones ut sammen med ordet.
 */
 export default function RotatingWord({ words }: { words: readonly string[] }) {
   const [index, setIndex] = useState(0);
@@ -40,7 +42,7 @@ export default function RotatingWord({ words }: { words: readonly string[] }) {
   }, [words.length]);
 
   return (
-    <span className="relative inline-grid justify-items-start">
+    <span className="relative inline-grid justify-items-start pb-[0.7em]">
       <span className="sr-only">{words.join(" ")}</span>
       {words.map((word) => (
         <span key={word} aria-hidden className="invisible col-start-1 row-start-1">
@@ -49,13 +51,13 @@ export default function RotatingWord({ words }: { words: readonly string[] }) {
       ))}
       <span
         aria-hidden
-        className={`col-start-1 row-start-1 transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none ${
+        className={`relative col-start-1 row-start-1 transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none ${
           visible ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"
         }`}
       >
         {words[index]}
+        <Underline className="pointer-events-none absolute left-0 top-[calc(100%+0.16em)] w-full text-ink opacity-60" />
       </span>
-      <Underline className="absolute -bottom-4 left-0 h-3.5 w-full text-ink opacity-60" />
     </span>
   );
 }
