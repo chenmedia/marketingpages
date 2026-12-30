@@ -221,9 +221,9 @@ export const SLOTS: SlotDef[] = [
     group: "Forsiden, leveranse",
     label: "Hovedbilde",
     ratio: "4:3",
-    fallback: "/portfolio/obf-2026/obf-2026-5.webp",
-    fallbackAlt: "Fullsatt sal foran foredragsholder på Impact Stage under Oslo Business Forum",
-    fallbackAltEn: "A full audience facing a speaker on the Impact Stage at Oslo Business Forum",
+    fallback: "/portfolio/obf-2026/obf-2026-1.webp",
+    fallbackAlt: "Fullsatt inngangshall med rød løper under Oslo Business Forum",
+    fallbackAltEn: "A packed entrance hall with a red carpet at Oslo Business Forum",
     fallbackFocal: [0.45, 0.5],
   },
   {
