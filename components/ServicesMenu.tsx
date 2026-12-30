@@ -77,6 +77,7 @@ export default function ServicesMenu({
   const rootRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const lastPointerType = useRef<string | null>(null);
   const [desktopOpen, setDesktopOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [seenPath, setSeenPath] = useState(pathname);
@@ -137,11 +138,13 @@ export default function ServicesMenu({
       {variant === "desktop" && (
       <div
         className="relative"
-        onMouseEnter={() => {
+        onPointerEnter={(event) => {
+          if (event.pointerType !== "mouse") return;
           clearCloseTimer();
           setDesktopOpen(true);
         }}
-        onMouseLeave={() => {
+        onPointerLeave={(event) => {
+          if (event.pointerType !== "mouse") return;
           clearCloseTimer();
           closeTimer.current = setTimeout(() => setDesktopOpen(false), 120);
         }}
@@ -154,7 +157,22 @@ export default function ServicesMenu({
           aria-expanded={desktopOpen}
           aria-controls={menuId}
           aria-haspopup="true"
-          onClick={() => setDesktopOpen((open) => !open)}
+          onPointerDown={(event) => {
+            lastPointerType.current = event.pointerType;
+          }}
+          onClick={(event) => {
+            const pointerType = lastPointerType.current;
+            lastPointerType.current = null;
+            /*
+              Mus: hover har allerede åpnet menyen, så et klikk skal ikke
+              lukke den. Berøring, penn, Enter og mellomrom veksler.
+            */
+            if (pointerType === "mouse" && event.detail !== 0) {
+              setDesktopOpen(true);
+              return;
+            }
+            setDesktopOpen((open) => !open);
+          }}
         >
           {label}
           <svg viewBox="0 0 12 12" className={`size-2.5 transition-transform ${desktopOpen ? "rotate-180" : ""}`} fill="none" aria-hidden>
