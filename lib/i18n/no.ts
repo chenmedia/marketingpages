@@ -147,10 +147,10 @@ export const no: Dictionary = {
     heading: "Fra store merkevarer til små frokostmøter",
     lead: "Se arbeidet etter tjeneste, eller alle prosjektene samlet.",
     cards: [
-      { title: "Fotografering", sub: "Snapchat · DNT · OBOS · JCP", slug: "fotografering" },
+      { title: "Fotografering", sub: "Event · Portrett · Mote · Interiør · Bil · Sport", slug: "fotografering" },
       {
         title: "Videoproduksjon",
-        sub: "Av-og-til · ODA Awards · OBOS",
+        sub: "Eventfilm · Merkevarefilm · Mat og drikke",
         slug: "videoproduksjon",
       },
       { title: "Alle prosjekter", sub: "Foto og film på ett sted", slug: "prosjekter" },

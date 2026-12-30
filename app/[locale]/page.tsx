@@ -346,8 +346,8 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
                 <span className="display block text-xl [overflow-wrap:anywhere]">
                   {card.title}
                 </span>
-                <span className="meta-label mt-1 block [overflow-wrap:anywhere] text-sand">
-                  {card.sub}
+                <span className="meta-label mt-1.5 block leading-relaxed text-balance [overflow-wrap:anywhere] text-sand">
+                  {card.sub.replaceAll(" · ", "\u00a0· ")}
                 </span>
                 <span className="meta-label mt-3 inline-block max-w-full border-b border-cream pb-0.5 [overflow-wrap:anywhere]">
                   {dict.work.linkLabel} →
