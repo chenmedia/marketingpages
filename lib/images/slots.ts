@@ -317,19 +317,19 @@ export const SLOTS: SlotDef[] = [
     label: `Prosjektkort ${n}`,
     ratio: "4:5",
     fallback: [
-      "/portfolio/oslo-business-forum-entrance.webp",
+      "/portfolio/event/snap-focus-3.webp",
       "/portfolio/video/obos-bo-kompakt.webp",
       "/portfolio/startuplab-oiw/startuplab-oiw-2.webp",
       "/portfolio/event/obf-4.webp",
     ][n - 1],
     fallbackAlt: [
-      "To deltakere tar en selfie foran logoveggen til Oslo Business Forum",
+      "Foredragsholder på scenen foran publikum, med en stor mobilskjerm på veggen bak",
       "Stillbilde fra OBOS-filmen om Bo Kompakt",
       "To foredragsholdere på den røde scenen, sett bakfra mot balkongene",
       "Deltakere med navneskilt i samtale ved en utstillerstand på messeområdet",
     ][n - 1],
     fallbackAltEn: [
-      "Two attendees taking a selfie in front of the Oslo Business Forum logo wall",
+      "Speaker on stage in front of an audience, with a large phone screen on the wall behind",
       "Still from the OBOS film about Bo Kompakt",
       "Two speakers on the red stage, seen from behind toward the balconies",
       "Attendees with name badges chatting at an exhibitor stand in the expo area",
