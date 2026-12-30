@@ -69,8 +69,9 @@ function fromImage(ref: ReturnType<typeof imageRef>) {
 }
 
 /*
-  Plakatene til filmene. Standardbildet er lånt fra et fotooppdrag, derfor
-  «midlertidig» i etiketten, til et ekte stillbilde fra filmen er lastet opp.
+  Plakatene til filmene. Når filmen har sitt eget stillbilde, brukes det.
+  Ellers er standardbildet lånt fra et fotooppdrag, og etiketten sier
+  «midlertidig» til et stillbilde fra filmen er lastet opp.
 */
 const VIDEO_SLOTS: SlotDef[] = [
   ...VIDEO_CATEGORIES.map((category) => {
@@ -86,7 +87,7 @@ const VIDEO_SLOTS: SlotDef[] = [
   ...VIDEO_PROJECTS.map((project) => ({
     slot: videoPosterSlot(project),
     group: "Videoproduksjon, filmplakater",
-    label: `${project.client}, ${project.project.no} (midlertidig bilde)`,
+    label: `${project.client}, ${project.project.no}${project.ownPoster ? "" : " (midlertidig bilde)"}`,
     ratio: "16:9",
     ...fromImage(videoPosterFallback(project)),
   })),

@@ -18,6 +18,7 @@ import type { Locale } from "./i18n";
         Slack (internt varsel om nye henvendelser)
         Google (Google Workspace, inkludert Gmail og Google Disk: e-post og fillagring)
         Pixieset (levering av bilder og gallerier til kunder)
+        Vimeo (filmspilleren, først når den besøkende trykker play)
     - Markedsføringssamtykke: den valgfrie avkrysningen i kontaktskjemaet
       beholdes slik den er.
 
@@ -80,6 +81,7 @@ export const privacyCopy: Record<Locale, PrivacyCopy> = {
         heading: "Hvem som får tilgang",
         paragraphs: [
           "Opplysningene brukes av Chen Media for å svare deg. Disse leverandørene behandler dem på våre vegne: Vercel drifter nettstedet. Supabase lagrer henvendelsene. HubSpot brukes til kundeoppfølging av henvendelser. Slack varsler oss internt når en ny henvendelse kommer inn. Google (Google Workspace, med Gmail og Google Disk) brukes til e-post og fillagring. Pixieset leverer bilder og gallerier til kundene.",
+          "Når du trykker play på en film, henter nettleseren spilleren fra Vimeo. Da mottar Vimeo tekniske opplysninger, blant annet IP-adressen din, og kan sette egne informasjonskapsler. Spilleren lastes ikke før du trykker play. Vi ber Vimeo om ikke å bruke avspillingen til sporing.",
           "Noen av disse leverandørene kan behandle opplysninger utenfor EU/EØS. Overføringen bygger da på EUs standardkontraktsklausuler eller et annet lovlig grunnlag for overføring.",
           "Vi selger ikke opplysningene. Vi bruker dem ikke til markedsføring med mindre du selv har bedt om å høre fra oss.",
         ],
@@ -90,6 +92,7 @@ export const privacyCopy: Record<Locale, PrivacyCopy> = {
           "Vi setter én informasjonskapsel, chenmedia_locale, som husker språkvalget ditt i nettleseren. Den brukes ikke til annonsering.",
           "Når du fyller ut skjemaet, kan nettleseren midlertidig huske hvilken side du kom fra, i denne fanen, slik at vi kan se hvor henvendelsen startet. Det slettes når fanen lukkes, og det sendes bare med hvis du selv sender inn skjemaet.",
           "Slik nettstedet er bygget nå, setter vi ikke informasjonskapsler for analyse eller annonsering.",
+          "Vimeo-spilleren lastes først når du trykker play. Da kan Vimeo sette egne informasjonskapsler i nettleseren din. Vi setter dem ikke selv.",
         ],
       },
       {
@@ -142,6 +145,7 @@ export const privacyCopy: Record<Locale, PrivacyCopy> = {
         heading: "Who can see it",
         paragraphs: [
           "Chen Media uses the details to reply to you. These suppliers process them on our behalf: Vercel hosts the website. Supabase stores the enquiries. HubSpot is used for customer relationship management and follow-up of enquiries. Slack sends an internal notification when a new enquiry comes in. Google (Google Workspace, including Gmail and Google Drive) is used for email and file storage. Pixieset delivers photos and galleries to clients.",
+          "When you press play on a film, the browser loads the player from Vimeo. Vimeo then receives technical data, including your IP address, and may set its own cookies. The player is not loaded until you press play. We ask Vimeo not to use the playback for tracking.",
           "Some of these suppliers may process data outside the EU/EEA. In that case, transfers are based on the EU standard contractual clauses or another lawful transfer basis.",
           "We do not sell the details. We do not use them for marketing unless you have asked to hear from us.",
         ],
@@ -152,6 +156,7 @@ export const privacyCopy: Record<Locale, PrivacyCopy> = {
           "We set one cookie, chenmedia_locale, which remembers your language choice in the browser. It is not used for advertising.",
           "While you fill in the form, the browser can temporarily remember which page you came from, in this tab, so we can see where the enquiry started. That is cleared when the tab closes, and it is only sent if you submit the form yourself.",
           "As the site is built today, we do not set cookies for analytics or advertising.",
+          "The Vimeo player loads only when you press play. Vimeo may then set its own cookies in your browser. We do not set those cookies ourselves.",
         ],
       },
       {

@@ -13,7 +13,9 @@ import {
   publicVideoProjectsIn,
   videoPosterSlot,
   videoTiles,
+  parseVimeo,
 } from "@/lib/video";
+import VideoEmbed from "@/components/VideoEmbed";
 import SectionLabel from "@/components/SectionLabel";
 import PlaceholderImage from "@/components/PlaceholderImage";
 import CategoryGrid from "@/components/CategoryGrid";
@@ -106,13 +108,21 @@ export default async function VideoCategoryPage({
               return (
                 <article key={project.id} className="min-w-0">
                   {project.poster && (
-                    <PlaceholderImage
-                      slot={videoPosterSlot(project)}
-                      locale={locale}
-                      label={project.poster.alt[locale]}
-                      sizes={projects.length > 1 ? "(max-width: 768px) 100vw, 50vw" : "100vw"}
-                      className="aspect-[3/2] w-full rounded-lg"
-                    />
+                    <VideoEmbed
+                      video={parseVimeo(project.vimeo)}
+                      title={`${project.client}: ${project.project[locale]}`}
+                      playLabel={ui.play[locale]}
+                      width={project.frame?.width ?? project.poster.width}
+                      height={project.frame?.height ?? project.poster.height}
+                    >
+                      <PlaceholderImage
+                        slot={videoPosterSlot(project)}
+                        locale={locale}
+                        label={project.poster.alt[locale]}
+                        sizes="(max-width: 1152px) 100vw, 1152px"
+                        className="h-full w-full"
+                      />
+                    </VideoEmbed>
                   )}
                   <div className="mt-5 space-y-2">
                     <h2 className="display text-2xl [overflow-wrap:anywhere]">

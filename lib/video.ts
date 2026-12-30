@@ -18,8 +18,8 @@ import { REPLY_PROMISE } from "@/lib/claims";
   Uten lenke vises bare stillbildet, uten play-knapp.
 
   Stillbildet (plakaten) har sin egen slot, video-<id>, og byttes i
-  /admin/bilder. Standardbildet er lånt fra et fotooppdrag til et ekte
-  stillbilde fra filmen er lastet opp.
+  /admin/bilder. Filmer med eget stillbilde bruker det. Andre låner et
+  bilde fra et fotooppdrag til et stillbilde fra filmen er lastet opp.
 */
 
 type Text = Record<Locale, string>;
@@ -50,8 +50,10 @@ export interface VideoProject {
   ownPoster: boolean;
   /** Lånt standardbilde til plakaten: [prosjekt-id, bildenummer] i fotoutvalget */
   posterFallback: readonly [string, number];
-  /** Offentlig side hos kunden. Filmen kopieres ikke inn på chenmedia.no. */
+  /** Offentlig side hos kunden. Beholdes der lenken fortsatt er relevant. */
   clientUrl?: string;
+  /** Bredde og høyde på filmen, brukt til riktig bildeforhold i spilleren. */
+  frame?: { width: number; height: number };
   credit?: Text;
   /** Stillbilde fra oppdraget, når vi har et godkjent bilde. */
   poster?: { src: string; width: number; height: number; alt: Text };
@@ -150,11 +152,21 @@ export const VIDEO_PROJECTS: VideoProject[] = [
       no: "Konferansefilm fra Energikonferansen 2025. Kunden har publisert oppsummeringen på YouTube.",
       en: "A conference film from Energikonferansen 2025. The client has published the recap on YouTube.",
     },
-    vimeo: "",
+    vimeo: "https://vimeo.com/1103470655/e4d64b449e",
     rightsCleared: true,
-    ownPoster: false,
+    ownPoster: true,
     posterFallback: ["snap-focus", 3],
     clientUrl: "https://youtu.be/l_2CH2FsMII",
+    frame: { width: 1280, height: 720 },
+    poster: {
+      src: "/portfolio/video/av-og-til-energikonferansen-2025.webp",
+      width: 1280,
+      height: 720,
+      alt: {
+        no: "Stillbilde fra oppsummeringen av Energikonferansen 2025",
+        en: "Still from the Energikonferansen 2025 recap",
+      },
+    },
   },
   {
     id: "osloco-careerd-film",
@@ -221,12 +233,22 @@ export const VIDEO_PROJECTS: VideoProject[] = [
       no: "Vinnerfilmer til ODA Awards. Kunden krediterer Chen Media for videoen på artikkelen om ODA Leader 2026.",
       en: "Winner films for ODA Awards. The client credits Chen Media for the video on the article about ODA Leader 2026.",
     },
-    vimeo: "",
+    vimeo: "https://vimeo.com/1235329627/76b59e28ec",
     rightsCleared: true,
-    ownPoster: false,
+    ownPoster: true,
     posterFallback: ["snap-focus", 1],
     clientUrl: "https://odanettverk.no/2026/11/11/kristine-dahl-steidel-er-arets-oda-leader-2026/",
     credit: { no: "Video: Chen Media", en: "Video: Chen Media" },
+    frame: { width: 1280, height: 720 },
+    poster: {
+      src: "/portfolio/video/oda-vinnerfilm-kristine.webp",
+      width: 1280,
+      height: 720,
+      alt: {
+        no: "Tittelkort fra ODA-vinnerfilmen om Kristine",
+        en: "Title card from the ODA winner film about Kristine",
+      },
+    },
   },
   {
     id: "obos-living-lab",
@@ -237,12 +259,22 @@ export const VIDEO_PROJECTS: VideoProject[] = [
       no: "Film på OBOS sin artikkel om Living Lab og Bo Kompakt.",
       en: "A film on OBOS's article about Living Lab and Bo Kompakt.",
     },
-    vimeo: "",
+    vimeo: "https://vimeo.com/1245498268/b0aa1df426",
     rightsCleared: true,
-    ownPoster: false,
+    ownPoster: true,
     posterFallback: ["obf", 1],
     clientUrl:
       "https://www.obos.no/living-lab/siste-nytt/nar-eksperimentering-lonner-seg-obos-living-lab-karet-til-arets-eiendomsinnovator",
+    frame: { width: 1280, height: 720 },
+    poster: {
+      src: "/portfolio/video/obos-bo-kompakt.webp",
+      width: 1280,
+      height: 720,
+      alt: {
+        no: "Stillbilde fra OBOS-filmen om Bo Kompakt",
+        en: "Still from the OBOS film about Bo Kompakt",
+      },
+    },
   },
   // Innholdsproduksjon
   {
@@ -269,19 +301,20 @@ export const VIDEO_PROJECTS: VideoProject[] = [
       no: "Kort promovideo for viavillage.no, laget via Urban Jungle Agency. Filmen ligger på kundens forside.",
       en: "A short promo video for viavillage.no, made through Urban Jungle Agency. The film is on the client's front page.",
     },
-    vimeo: "",
+    vimeo: "https://vimeo.com/1071380936/1616bca759",
     rightsCleared: true,
     ownPoster: true,
     posterFallback: ["via-vika", 2],
     clientUrl: "https://viavillage.no/",
     credit: { no: "Kai Chen / Urban Jungle Agency", en: "Kai Chen / Urban Jungle Agency" },
+    frame: { width: 1280, height: 720 },
     poster: {
-      src: "/portfolio/interior/via-vika-2.webp",
-      width: 2048,
-      height: 1365,
+      src: "/portfolio/video/via-village-promo.webp",
+      width: 1280,
+      height: 720,
       alt: {
-        no: "Mathallen hos VIA Village",
-        en: "The food hall at VIA Village",
+        no: "Stillbilde fra promovideoen for Via Village",
+        en: "Still from the Via Village promo film",
       },
     },
   },
@@ -304,8 +337,9 @@ export function videoProjectsIn(key: VideoCategoryKey): VideoProject[] {
 }
 
 /*
-  Offentlig film krever tre ting: klarert rett, egen plakat og en Vimeo-lenke
-  som tilhører Chen Media. Lånte stillbilder og andres lenker holder ikke.
+  Offentlig film krever klarert rett og en https-lenke hos kunden.
+  Spilleren vises bare når `vimeo` også er satt. Norway Unlocked og
+  Aktiv kick-off blir liggende med rightsCleared: false.
 */
 export function isPublicFilm(project: VideoProject): boolean {
   return project.rightsCleared && Boolean(project.clientUrl?.startsWith("https://"));
@@ -475,8 +509,8 @@ export const VIDEO_UI = {
       en: "Our video production services",
     },
     categoriesBody: {
-      no: "Velg kategorien som passer. Der kunden har publisert filmen, ligger lenken på kategorisiden.",
-      en: "Pick the category that fits. Where the client has published the film, the link is on the category page.",
+      no: "Velg kategorien som passer. Filmer med spiller kan ses på kategorisiden.",
+      en: "Pick the category that fits. Films with a player can be watched on the category page.",
     },
     seeMore: { no: "Se mer", en: "See more" },
     comboLabel: { no: "Foto og video samme dag", en: "Photo and video on the same day" },

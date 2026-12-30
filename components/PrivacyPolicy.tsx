@@ -16,7 +16,7 @@ export default function PrivacyPolicy({ locale }: { locale: Locale }) {
     >
       <h1 className="display text-4xl sm:text-5xl">{copy.title}</h1>
       <p className="meta-label mt-4 text-smoke">
-        {locale === "no" ? "Sist oppdatert 14.12.2026" : "Last updated 14 December 2026"}
+        {locale === "no" ? "Sist oppdatert 30.12.2026" : "Last updated 30 December 2026"}
       </p>
       <p className="mt-8 text-base leading-relaxed text-smoke sm:text-lg">{copy.intro}</p>
 
