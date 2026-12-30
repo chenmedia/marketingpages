@@ -32,9 +32,9 @@ export async function generateMetadata({
   Stort kort oppe til venstre, ett til høyre litt ned, og ett nederst.
 */
 const polaroids = [
-  { slot: "hero-1", caption: "Oslo Business Forum", float: "float-a", place: "left-0 top-0 w-[62%]" },
-  { slot: "hero-2", caption: "Slottsfjell", float: "float-b", place: "right-0 top-[22%] z-20 w-[56%]" },
-  { slot: "hero-3", caption: "MFO", float: "float-c", place: "bottom-0 left-[14%] z-10 w-[58%]" },
+  { slot: "hero-1", caption: "Slottsfjell", float: "float-a", place: "left-0 top-0 w-[62%]" },
+  { slot: "hero-2", caption: "Startuplab", float: "float-b", place: "right-0 top-[22%] z-20 w-[56%]" },
+  { slot: "hero-3", caption: "Oslo Business Forum", float: "float-c", place: "bottom-0 left-[14%] z-10 w-[58%]" },
 ] as const;
 
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
@@ -100,12 +100,12 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             </p>
           </div>
 
-          <div className="relative mx-auto w-full min-w-0">
-            <div className="relative h-[460px] lg:h-[600px]">
+          <div className="relative mx-auto w-full min-w-0 md:max-w-lg lg:max-w-none">
+            <div className="relative h-[460px] md:h-[540px] lg:h-[600px]">
               {polaroids.map((polaroid, i) => (
                 <div
                   key={polaroid.slot}
-                  className={`absolute rounded-lg border border-ink/10 bg-cream p-2.5 pb-10 shadow-2xl shadow-ink/25 ${polaroid.place} ${polaroid.float}`}
+                  className={`absolute rounded-lg border border-ink/10 bg-cream p-2.5 pb-11 shadow-2xl shadow-ink/25 ${polaroid.place} ${polaroid.float}`}
                 >
                   <PlaceholderImage
                     slot={polaroid.slot}
@@ -115,7 +115,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
                     priority={i === 0}
                     className="aspect-[3/2] w-full rounded-sm"
                   />
-                  <p className="meta-label absolute inset-x-3 bottom-2 z-30 max-w-[7.25rem] text-balance text-[0.55rem] leading-snug tracking-[0.04em] text-smoke sm:max-w-none sm:text-[0.6875rem] sm:tracking-[0.1em]">
+                  <p className="meta-label absolute inset-x-2.5 bottom-2.5 z-30 whitespace-nowrap text-[0.5rem] leading-none tracking-[0.03em] text-smoke sm:inset-x-3 sm:bottom-2 sm:text-[0.6875rem] sm:tracking-[0.1em]">
                     {captions[i]}
                   </p>
                 </div>
