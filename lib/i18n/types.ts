@@ -103,7 +103,7 @@ export interface Dictionary {
     heading: string;
     lead: string;
     steps: ProcessStep[];
-    note: string;
+    note?: string;
     /** Knappen etter tidslinjen, til kontaktskjemaet */
     cta: string;
   };

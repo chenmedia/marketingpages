@@ -11,7 +11,7 @@ import SectionLabel from "./SectionLabel";
   Løftene er det kunden faktisk kjøper, så de skal ikke stå i liten
   versalskrift nederst. Arrangementsdagen er markert som høydepunktet.
 
-  Seksjonen ender med en knapp til steg 01, siden det er det naturlige neste
+  Seksjonen ender med en knapp til kontaktskjemaet, som er det naturlige neste
   steget etter å ha lest prosessen.
 */
 export default function ProcessTimeline({
