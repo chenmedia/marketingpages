@@ -80,10 +80,10 @@ export const VIDEO_CATEGORIES: VideoCategory[] = [
   {
     key: "innhold",
     slug: "innholdsproduksjon",
-    title: { no: "Innholdsproduksjon", en: "Content production" },
+    title: { no: "Merkevarefilm", en: "Brand film" },
     teaser: {
-      no: "Merkevare- og produktinnhold til nett, butikk og sosiale medier.",
-      en: "Brand and product content for web, retail and social media.",
+      no: "Merkevare- og produktfilm til nett, butikk og sosiale medier.",
+      en: "Brand and product films for web, retail and social media.",
     },
     lead: {
       no: "Vi lager innhold som viser frem merkevaren der kundene faktisk ser den, fra skjermene i butikken til feeden på mobilen. Vi planlegger formatene på forhånd, så ett opptak gir mange flater.",
@@ -477,8 +477,8 @@ export const VIDEO_ENQUIRY: Record<VideoCategoryKey | "hub", EnquiryPrompt> = {
 export const VIDEO_UI = {
   nav: { no: "Videoproduksjon", en: "Video production" },
   navSub: {
-    no: "Eventfilm, innholdsproduksjon og mat og drikke",
-    en: "Event film, content production and food & drink",
+    no: "Eventfilm, merkevarefilm og mat og drikke",
+    en: "Event film, brand film and food and drink",
   },
   meta: {
     title: {
@@ -486,8 +486,8 @@ export const VIDEO_UI = {
       en: "Video production for businesses and events | Chen Media",
     },
     description: {
-      no: "Eventfilm, innholdsproduksjon og promofilm for mat og drikke. Idé, opptak og klipp fra ett team i Oslo.",
-      en: "Event films, content production and promo films for food and drink. Concept, filming and editing from one team in Oslo.",
+      no: "Eventfilm, merkevarefilm og promofilm for mat og drikke. Idé, opptak og klipp fra ett team i Oslo.",
+      en: "Event films, brand films and promo films for food and drink. Concept, filming and editing from one team in Oslo.",
     },
   },
   hub: {

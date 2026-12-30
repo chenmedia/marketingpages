@@ -66,9 +66,9 @@ export const en: Dictionary = {
         title: "Photography",
         body: "Images that lift your brand, from studio and campaigns to events, real estate, cars and sport.",
         points: [
-          "Campaign and studio photography",
+          "Portrait and studio",
           "Event photography",
-          "Fashion and eCommerce",
+          "Fashion and online retail",
           "Interior and real estate photography",
           "Car photography",
           "Sports photography",

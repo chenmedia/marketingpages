@@ -79,8 +79,8 @@ export const PHOTO_CATEGORIES: PhotoCategory[] = [
     key: "studio",
     slug: "kampanje-og-studio",
     title: {
-      no: "Kampanje- og studiofotografering",
-      en: "Campaign & studio photography",
+      no: "Portrett og studio",
+      en: "Portrait and studio",
     },
     teaser: {
       no: "Pressebilder, kampanjer og personlig merkevare. Kontrollert lys, tydelig uttrykk.",
@@ -98,7 +98,7 @@ export const PHOTO_CATEGORIES: PhotoCategory[] = [
   {
     key: "fashion",
     slug: "fashion-og-ecommerce",
-    title: { no: "Fashion og eCommerce", en: "Fashion & eCommerce" },
+    title: { no: "Mote og netthandel", en: "Fashion and online retail" },
     teaser: {
       no: "Lookbook, kampanje, runway og produktbilder for nettbutikk.",
       en: "Lookbooks, campaigns, runway and product images for online stores.",
@@ -711,8 +711,8 @@ export const PHOTO_ENQUIRY: Record<CategoryKey | "hub", EnquiryPrompt> = {
 export const PHOTO_UI = {
   nav: { no: "Fotografering", en: "Photography" },
   navSub: {
-    no: "Kampanje, event, fashion, interiør, bil og sport",
-    en: "Campaign, event, fashion, interiors, cars and sport",
+    no: "Portrett og studio, event, mote, interiør, bil og sport",
+    en: "Portrait and studio, events, fashion, interiors, cars and sport",
   },
   hubMeta: {
     title: {
@@ -720,8 +720,8 @@ export const PHOTO_UI = {
       en: "Photography for businesses and events | Chen Media",
     },
     description: {
-      no: "Eventfoto, studio, fashion, interiør, bil og sport. Fotograf i Oslo for bedrifter og arrangementer.",
-      en: "Event, studio, fashion, interiors, cars and sport. Photographer in Oslo for businesses and events.",
+      no: "Eventfoto, portrett og studio, mote og netthandel, interiør, bil og sport. Fotograf i Oslo for bedrifter og arrangementer.",
+      en: "Event photography, portrait and studio, fashion and online retail, interiors, cars and sport. Photographer in Oslo for businesses and events.",
     },
   },
   hub: {

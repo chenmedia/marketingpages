@@ -66,9 +66,9 @@ export const no: Dictionary = {
         title: "Fotografering",
         body: "Bilder som løfter merkevaren din, fra studio og kampanje til event, eiendom, bil og sport.",
         points: [
-          "Kampanje- og studiofotografering",
+          "Portrett og studio",
           "Eventfotografering",
-          "Fashion og eCommerce",
+          "Mote og netthandel",
           "Interiør- og eiendomsfotografering",
           "Bilfotografering",
           "Sportsfotografering",
