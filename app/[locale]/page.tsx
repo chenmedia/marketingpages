@@ -336,12 +336,12 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         </div>
       </section>
 
-      <section className="pb-20">
+      <section className="pb-24">
         <LogoWall label={dict.clients.label} />
       </section>
 
-      <section id="om" className="scroll-mt-24 bg-ink text-cream">
-        <div className="mx-auto grid max-w-6xl items-stretch gap-10 px-4 py-20 sm:px-6 sm:py-24 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-16 lg:py-28">
+      <section id="om" className="scroll-mt-24 border-y border-ink/50 bg-shell text-ink">
+        <div className="mx-auto grid max-w-6xl items-stretch gap-10 px-4 py-24 sm:px-6 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-16">
           <figure className="relative min-w-0 lg:min-h-[34rem]">
             <PlaceholderImage
               slot="om-portrett"
@@ -354,47 +354,47 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
               aria-hidden
               className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-ink/80 to-transparent"
             />
-            <figcaption className="absolute bottom-4 left-4 max-w-[85%] text-cream/90">
+            <figcaption className="absolute bottom-4 left-4 max-w-[85%] text-cream">
               <span className="meta-label block">{dict.about.portraitCaption}</span>
-              <span className="mt-1 block text-xs tracking-normal text-cream/75">
+              <span className="mt-1 block text-xs tracking-normal text-cream">
                 {dict.about.photoCredit}
               </span>
             </figcaption>
           </figure>
           <div className="flex min-w-0 flex-col justify-center lg:py-4">
-            <p className="meta-label tracking-[0.18em] text-sand">
-              <span className="tabular-nums text-sand/70">05</span>
-              <span aria-hidden className="mx-2 text-sand/40">·</span>
+            <p className="meta-label tracking-[0.18em] text-smoke">
+              <span className="tabular-nums">05</span>
+              <span aria-hidden className="mx-2">·</span>
               {dict.about.label}
             </p>
-            <h2 className="mt-5 text-4xl font-medium leading-[1.12] tracking-[-0.03em] text-balance sm:text-5xl">
+            <h2 className="mt-5 text-4xl font-medium leading-[1.12] tracking-[-0.03em] text-balance text-ink sm:text-5xl">
               {dict.about.heading}
-              <span className="mt-2 block font-normal italic text-sand">{dict.about.headingAccent}</span>
+              <span className="mt-2 block font-normal italic text-smoke">{dict.about.headingAccent}</span>
             </h2>
-            <div aria-hidden className="mt-8 h-px w-10 bg-cream/35" />
-            <p className="mt-8 max-w-xl text-base leading-relaxed text-pretty text-cream/85 sm:text-lg">
+            <div aria-hidden className="mt-8 h-px w-10 bg-ink/50" />
+            <p className="mt-8 max-w-xl text-base leading-relaxed text-pretty text-ink sm:text-lg">
               {dict.about.body}
             </p>
-            <p className="meta-label mt-10 tracking-[0.18em] text-sand">{dict.about.workLabel}</p>
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-pretty text-cream/80">
+            <p className="meta-label mt-10 tracking-[0.18em] text-smoke">{dict.about.workLabel}</p>
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-pretty text-ink">
               {dict.about.workLead}
               <Link
                 href={localePath(locale, "/prosjekter")}
-                className="underline decoration-cream/50 underline-offset-4 hover:decoration-cream"
+                className="underline decoration-ink underline-offset-4 hover:decoration-smoke focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
               >
                 {dict.about.projectsLink}
               </Link>
               {dict.about.workJoin}
               <Link
                 href={`${base}#kontakt`}
-                className="underline decoration-cream/50 underline-offset-4 hover:decoration-cream"
+                className="underline decoration-ink underline-offset-4 hover:decoration-smoke focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
               >
                 {dict.about.contactLink}
               </Link>
               {dict.about.workEnd}
             </p>
-            <div aria-hidden className="mt-12 h-px w-full bg-cream/15" />
-            <p className="meta-label mt-5 tracking-[0.16em] text-sand">
+            <div aria-hidden className="mt-12 h-px w-full bg-ink/50" />
+            <p className="meta-label mt-5 tracking-[0.16em] text-smoke">
               {dict.about.footnote[0]}
               <span className="mt-2 block">{dict.about.footnote[1]}</span>
             </p>
@@ -402,11 +402,11 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         </div>
       </section>
 
-      <div id="prosess" className="scroll-mt-24 border-t border-cream/15 bg-ink">
+      <div id="prosess" className="scroll-mt-24 bg-ink">
         <ProcessTimeline dict={dict} number="06" ctaHref={`${base}#kontakt`} />
       </div>
 
-      <section className="mx-auto max-w-6xl px-4 pb-24 pt-20 sm:px-6">
+      <section className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-4">
             <div className="lg:sticky lg:top-28">

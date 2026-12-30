@@ -28,7 +28,7 @@ export default function ProcessTimeline({
   const { process } = dict;
   return (
     <section className="bg-ink text-cream">
-      <div className="mx-auto max-w-6xl px-4 pb-24 pt-20 sm:px-6 lg:pt-24">
+      <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
         <div className="grid gap-x-12 gap-y-4 lg:grid-cols-2 lg:items-end">
           <div>
             <SectionLabel tone="light" number={number}>
