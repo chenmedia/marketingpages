@@ -199,10 +199,10 @@ export const no: Dictionary = {
     label: "Hvem er Chen Media",
     heading: "Hver produksjon.",
     headingAccent: "Et håndplukket team av spesialister.",
-    body: "Chen Media ledes av Kai Chen med hans erfaring i front, støttet av et stort utvidet nettverk av fotografer, filmskapere og fagfolk – hver og en spesialist på sitt felt. Sammen tar vi ansvar for hele produksjonen fra A til Å, fra planlegging og opptak til ferdig levering.",
+    body: "Chen Media ledes av Kai Chen med hans erfaring i front, støttet av et stort utvidet nettverk av fotografer, filmskapere og fagfolk. Hver og en er spesialist på sitt felt. Sammen tar vi ansvar for hele produksjonen fra A til Å, fra planlegging og opptak til ferdig levering.",
     workLabel: "Teamet rundt deg",
     workLead:
-      "Du får én fast kontaktperson og et team som skaleres etter oppdraget – enten det er portretter, et lanseringsevent eller en flerdagers konferanse. Se ",
+      "Du får én fast kontaktperson og et team som skaleres etter oppdraget, enten det er portretter, et lanseringsevent eller en flerdagers konferanse. Se ",
     projectsLink: "utvalgte prosjekter",
     workJoin: " eller ",
     contactLink: "ta kontakt for en prat",

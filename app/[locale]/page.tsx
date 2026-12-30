@@ -119,7 +119,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
               {polaroids.map((polaroid, i) => (
                 <div
                   key={polaroid.slot}
-                  className={`absolute rounded-lg border border-ink/10 bg-cream p-2.5 pb-11 shadow-2xl shadow-ink/25 ${polaroid.place} ${polaroid.float}`}
+                  className={`absolute rounded-lg border border-ink/10 bg-cream p-2.5 pb-0 shadow-2xl shadow-ink/25 ${polaroid.place} ${polaroid.float}`}
                 >
                   <PlaceholderImage
                     slot={polaroid.slot}
@@ -129,7 +129,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
                     priority={i === 0}
                     className="aspect-[3/2] w-full rounded-sm"
                   />
-                  <p className="meta-label absolute inset-x-2.5 bottom-2.5 z-30 whitespace-nowrap text-[0.5rem] leading-none tracking-[0.03em] text-smoke sm:inset-x-3 sm:bottom-2 sm:text-[0.6875rem] sm:tracking-[0.1em]">
+                  <p className="meta-label flex h-9 items-center px-1 text-[0.5625rem] leading-none tracking-[0.06em] whitespace-nowrap text-smoke sm:h-11 sm:text-[0.6875rem]">
                     {captions[i]}
                   </p>
                 </div>

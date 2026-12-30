@@ -97,7 +97,7 @@ export const PROJECT_IMAGES: Record<string, ProjectImage[]> = {
       "height": 2400,
       "focal": [
         0.45,
-        0.3
+        0.2
       ],
       "alt": {
         "no": "Smilende kvinne med rødt krøllete hår og hvit skjorte i mykt vinduslys",
@@ -112,7 +112,7 @@ export const PROJECT_IMAGES: Record<string, ProjectImage[]> = {
       "height": 2400,
       "focal": [
         0.5,
-        0.35
+        0.2
       ],
       "alt": {
         "no": "Modell i lyseblå enskulderkjole i sateng lener seg mot en lys steinvegg",
@@ -410,7 +410,7 @@ export const PROJECT_IMAGES: Record<string, ProjectImage[]> = {
       "height": 2048,
       "focal": [
         0.45,
-        0.55
+        0.45
       ],
       "alt": {
         "no": "Basketballspiller driver mot kurven forbi forsvarer på utendørsbane med OBOS-flagg",
@@ -464,7 +464,7 @@ export const PROJECT_IMAGES: Record<string, ProjectImage[]> = {
       "height": 1080,
       "focal": [
         0.5,
-        0.45
+        0.3
       ],
       "alt": {
         "no": "Mann i hvit langermet genser sitter på en steinsokkel i lavt kveldslys",

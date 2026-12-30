@@ -200,10 +200,10 @@ export const en: Dictionary = {
     label: "Who is Chen Media",
     heading: "Every production.",
     headingAccent: "A handpicked team of specialists.",
-    body: "Chen Media is led by Kai Chen with his experience up front, backed by a broad extended network of photographers, filmmakers, and specialists — each an expert in their craft. Together we deliver from start to finish, from planning and production to final delivery.",
+    body: "Chen Media is led by Kai Chen with his experience up front, backed by a broad extended network of photographers, filmmakers and specialists. Each is an expert in their craft. Together we deliver from start to finish, from planning and production to final delivery.",
     workLabel: "The team around you",
     workLead:
-      "You get one dedicated point of contact and a team scaled to the assignment — whether portraits, a launch event, or a multi-day conference. Explore ",
+      "You get one dedicated point of contact and a team scaled to the assignment, whether it's portraits, a launch event or a conference over several days. Explore ",
     projectsLink: "selected projects",
     workJoin: " or ",
     contactLink: "get in touch",
@@ -211,7 +211,7 @@ export const en: Dictionary = {
     portraitCaption: "Oslo Business Forum 2022, behind the scenes",
     portraitAlt: "Kai Chen behind the scenes at Oslo Business Forum",
     photoCredit: "Photo: Max Emanuelson",
-    footnote: ["Photography · film · post-production", "From planning to final delivery"],
+    footnote: ["Photography · film · editing", "From planning to final delivery"],
   },
   audience: {
     label: "Who we work for",
