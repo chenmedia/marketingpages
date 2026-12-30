@@ -162,8 +162,8 @@ export const VIDEO_PROJECTS: VideoProject[] = [
     client: "Oslo&Co",
     project: { no: "Career Day", en: "Career Day" },
     context: {
-      no: "Film fra Career Day for Internationals in Oslo. Kundens artikkel viser programopptaket, ikke de ti korte klippene.",
-      en: "Film from Career Day for Internationals in Oslo. The client's article shows the programme recording, not the ten short clips.",
+      no: "Film fra Career Day for Internationals in Oslo.",
+      en: "Film from Career Day for Internationals in Oslo.",
     },
     vimeo: "",
     rightsCleared: true,
@@ -234,8 +234,8 @@ export const VIDEO_PROJECTS: VideoProject[] = [
     client: "OBOS",
     project: { no: "Living Lab, Bo Kompakt", en: "Living Lab, Bo Kompakt" },
     context: {
-      no: "Film på OBOS sin artikkel om Living Lab og Bo Kompakt. Artikkelen krediterer ikke Chen Media i teksten.",
-      en: "A film on OBOS's article about Living Lab and Bo Kompakt. The article text does not credit Chen Media.",
+      no: "Film på OBOS sin artikkel om Living Lab og Bo Kompakt.",
+      en: "A film on OBOS's article about Living Lab and Bo Kompakt.",
     },
     vimeo: "",
     rightsCleared: true,

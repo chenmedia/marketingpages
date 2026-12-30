@@ -468,8 +468,8 @@ export const PHOTO_PROJECTS: PhotoProject[] = [
     client: "Norges Kampsportforbund",
     project: { no: "Talentsamlinger", en: "Talent camps" },
     context: {
-      no: "Unge utøvere på matta, med sparring, drill og trenere på forbundets talentsamlinger.",
-      en: "Young athletes on the mats, with sparring, drills and coaches at the federation's talent camps.",
+      no: "Sparring, drill og trenere på forbundets talentsamlinger.",
+      en: "Sparring, drills and coaches at the federation's talent camps.",
     },
   },
   {

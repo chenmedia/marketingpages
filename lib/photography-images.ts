@@ -323,19 +323,6 @@ export const PROJECT_IMAGES: Record<string, ProjectImage[]> = {
   ],
   "nkf-talent": [
     {
-      "src": "/portfolio/sport/nkf-talent-1.webp",
-      "width": 2048,
-      "height": 1365,
-      "focal": [
-        0.55,
-        0.45
-      ],
-      "alt": {
-        "no": "Ung utøver slår et høyt spark mot treningspartner som dekker seg på matta",
-        "en": "Young athlete throwing a high kick at a training partner covering up on the mat"
-      }
-    },
-    {
       "src": "/portfolio/sport/nkf-talent-2.webp",
       "width": 2048,
       "height": 1365,
@@ -359,19 +346,6 @@ export const PROJECT_IMAGES: Record<string, ProjectImage[]> = {
       "alt": {
         "no": "Utøvere står på rekke på rød og blå matte i lys idrettshall med trepanel",
         "en": "Athletes lined up on a red and blue mat in a bright wood-panelled sports hall"
-      }
-    },
-    {
-      "src": "/portfolio/sport/nkf-talent-4.webp",
-      "width": 2048,
-      "height": 1365,
-      "focal": [
-        0.55,
-        0.45
-      ],
-      "alt": {
-        "no": "Trener går gjennom øvelser med tre unge utøvere foran store vinduer",
-        "en": "Coach going over drills with three young athletes in front of large windows"
       }
     }
   ],
