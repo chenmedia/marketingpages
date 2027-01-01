@@ -3,7 +3,7 @@ import { localeBase, localePath, type Dictionary, type Locale } from "@/lib/i18n
 import { PHOTO_BASE_PATH, PHOTO_UI } from "@/lib/photography";
 import { VIDEO_BASE_PATH, VIDEO_UI } from "@/lib/video";
 import { CONTENT_BASE_PATH, CONTENT_UI } from "@/lib/content";
-import { contactEmail, newsPath, postalAddressLine, privacyPath, socialLinks } from "@/lib/site";
+import { aiPolicyPath, contactEmail, newsPath, postalAddressLine, privacyPath, socialLinks } from "@/lib/site";
 import { SHOW_NEWS } from "@/lib/public-flags";
 import Logo from "./Logo";
 
@@ -118,6 +118,10 @@ export default function Footer({
               {
                 href: privacyPath(locale),
                 label: locale === "no" ? "Personvern" : "Privacy",
+              },
+              {
+                href: aiPolicyPath(locale),
+                label: locale === "no" ? "AI-policy" : "AI policy",
               },
             ].map((link) => (
               <li key={link.href}>

@@ -71,6 +71,11 @@ export function privacyPath(locale: Locale): string {
   return locale === "en" ? "/en/privacy" : "/personvern";
 }
 
+/** AI-policy har samme sti på begge språk: /ai-policy og /en/ai-policy. */
+export function aiPolicyPath(locale: Locale): string {
+  return locale === "en" ? "/en/ai-policy" : "/ai-policy";
+}
+
 /** Nyheter har ulik sti per språk: /nyheter og /en/news. */
 export function newsPath(locale: Locale): string {
   return locale === "en" ? "/en/news" : "/nyheter";
