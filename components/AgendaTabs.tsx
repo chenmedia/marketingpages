@@ -134,9 +134,20 @@ function UpcomingPanel({
           </span>
         </div>
         {(confirmed > 0 || requestedCount > 0) && (
-          <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-cream/15 bg-cream/[0.06] px-2 py-0.5 text-[10px] font-semibold text-bone">
-            {confirmed} {copy.confirmedLabel} · {requestedCount} {copy.requestedLabel}
-          </span>
+          <div className="flex flex-wrap items-center gap-1.5">
+            {confirmed > 0 && (
+              <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-emerald-400/25 bg-emerald-400/15 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">
+                <span aria-hidden>✓</span>
+                {confirmed} {copy.confirmedLabel}
+              </span>
+            )}
+            {requestedCount > 0 && (
+              <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-amber-300/25 bg-amber-300/15 px-2 py-0.5 text-[10px] font-semibold text-amber-200">
+                <span aria-hidden>◔</span>
+                {requestedCount} {copy.requestedLabel}
+              </span>
+            )}
+          </div>
         )}
       </div>
 

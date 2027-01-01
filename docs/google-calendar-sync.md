@@ -48,7 +48,7 @@ beskrivelsen, telles som **Forespurt**.
 
 Listen under **Kommende** viser bare bekreftede oppdrag. Forespurte
 hendelser vises ikke som rader. De telles øverst, for eksempel
-**3 bekreftet · 2 forespurt**. Tittel, lokale og beskrivelse for et
+**✓ 3 bekreftet** og **◔ 2 forespurt**. Tittel, lokale og beskrivelse for et
 forespurt oppdrag sendes ikke til nettleseren. Kai skriver fortsatt full
 tittel i Google Calendar.
 
