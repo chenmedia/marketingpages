@@ -79,7 +79,7 @@ export default async function ContactCTA({
           <div className="flex min-w-0 flex-col gap-4 lg:h-full">
             {calendarOn ? (
               <>
-                <figure className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-cream/10 bg-ink">
+                <figure className="relative aspect-video overflow-hidden rounded-2xl border border-cream/10 bg-ink">
                   {CALENDAR_CARD_PHOTO ? (
                     <>
                       <Image
@@ -92,11 +92,11 @@ export default async function ContactCTA({
                         fill
                         sizes="(max-width: 768px) 100vw, 40vw"
                         className="object-cover"
-                        style={{ objectPosition: "57% 48%" }}
+                        style={{ objectPosition: "57% 52%" }}
                       />
                       <div
                         aria-hidden
-                        className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-ink/85 to-transparent"
+                        className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-ink/85 to-transparent"
                       />
                     </>
                   ) : (

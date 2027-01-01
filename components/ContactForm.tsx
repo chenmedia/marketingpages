@@ -106,7 +106,7 @@ export default function ContactForm({
   const sourcePath = publicPath(usePathname());
 
   const card =
-    "flex h-full flex-col gap-4 rounded-2xl border border-cream/[0.12] bg-ink/80 p-8 shadow-2xl shadow-black/40 backdrop-blur-md";
+    "flex flex-col gap-4 rounded-2xl border border-cream/[0.12] bg-ink/80 p-8 shadow-2xl shadow-black/40 backdrop-blur-md";
 
   const field =
     "w-full rounded-lg border border-cream/20 bg-cream/10 px-4 py-3 text-sm text-cream placeholder:text-sand focus:border-transparent focus:outline-none focus:ring-2 focus:ring-cream";
@@ -176,7 +176,7 @@ export default function ContactForm({
           className={field}
         />
       </div>
-      <div className="flex min-h-[180px] flex-1 flex-col">
+      <div className="flex flex-col">
         <label htmlFor="contact-message" className="mb-1.5 block text-sm font-medium text-cream">
           {messageLabel}{" "}
           <span className="text-sand">{messageHint}</span>
@@ -188,7 +188,7 @@ export default function ContactForm({
           maxLength={5000}
           placeholder={messagePh}
           rows={6}
-          className={`${field} min-h-[180px] flex-1 resize-none`}
+          className={`${field} h-[180px] resize-none`}
         />
       </div>
 
