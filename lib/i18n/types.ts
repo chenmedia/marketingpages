@@ -27,12 +27,14 @@ export interface FaqItem {
 }
 
 export interface ServiceCard {
+  /** Stabil markør for kortet, uavhengig av rekkefølge og tittel. */
+  id: "fotografering" | "videoproduksjon" | "innholdsproduksjon" | "digital-markedsforing";
   title: string;
   body: string;
   points: string[];
   linkLabel: string;
   /** Undersiden kortet lenker til. «#kontakt» lenker til skjemaet på forsiden. */
-  slug: "fotografering" | "videoproduksjon" | "prosjekter" | "#kontakt";}
+  slug: "fotografering" | "videoproduksjon" | "innholdsproduksjon" | "prosjekter" | "#kontakt";}
 
 export interface Dictionary {
   meta: {
@@ -73,11 +75,15 @@ export interface Dictionary {
   /** Logoveggen, som står som eget bånd etter «Arbeidet vårt» */
   clients: {
     label: string;
+    /** Navn på logostripen når den kan sveipes, ved redusert bevegelse */
+    scrollLabel: string;
   };
   services: {
     label: string;
     heading: string;
     lead: string;
+    /** Ingressen når digital markedsføring er skjult. */
+    leadWithoutDigital: string;
     cards: ServiceCard[];
   };
   liveOn: {
@@ -94,29 +100,46 @@ export interface Dictionary {
     label: string;
     heading: string;
     lead: string;
-    cards: { title: string; sub: string; slug: "fotografering" | "videoproduksjon" | "prosjekter" }[];
-    linkLabel: string;
+    /** Faktasetning under ingressen, med kunder som står på flisene */
+    fact: string;
+    tiles: {
+      label: string;
+      client: string;
+      category?: "event" | "studio" | "fashion" | "interior" | "bil" | "sport";
+    }[];
+    allProjects: string;
+    /** Vises bare på mobil, under sveiperaden */
+    swipeHint: string;
+    caseLink: string;
   };
   process: {
     label: string;
     heading: string;
     lead: string;
     steps: ProcessStep[];
-    note: string;
+    note?: string;
     /** Knappen etter tidslinjen, til kontaktskjemaet */
     cta: string;
   };
   about: {
     label: string;
     heading: string;
-    body: string[];
-    /** Den sterkeste setningen, vist som sitat under brødteksten */
-    quote: string;
-    facts: { value: string; caption: string }[];
-    /** Bildetekst på portrettet */
+    /** Kursiv andrelinje under hovedoverskriften */
+    headingAccent: string;
+    body: string;
+    workLabel: string;
+    /** Teksten før de to lenkene i «slik jobber vi» */
+    workLead: string;
+    projectsLink: string;
+    workJoin: string;
+    contactLink: string;
+    workEnd: string;
+    /** Faktabasert bildetekst, motivet i bildet */
     portraitCaption: string;
-    /** Lenke til kontaktskjemaet */
-    cta: string;
+    portraitAlt: string;
+    /** Fotografen bak bildet i seksjonen. Tom tekst skjuler linjen. */
+    photoCredit: string;
+    footnote: readonly [string, string];
   };
   audience: {
     label: string;
@@ -142,8 +165,24 @@ export interface Dictionary {
       freeOneLabel: string;
       fullLabel: string;
       emptyLabel: string;
+      /** Vises bare når AGENDA_TEAM_SIZE er satt. {team} byttes ut. */
       note: string;
       autoNote: string;
+      tabsLabel: string;
+      tabUpcoming: string;
+      tabYear: string;
+      tabAvailability: string;
+      yearSummary: string;
+      yearSummaryOne: string;
+      yearEmpty: string;
+      availEyebrow: string;
+      availTitle: string;
+      availBody: string;
+      availCta: string;
+      statusConfirmed: string;
+      statusPending: string;
+      statusDelivered: string;
+      scrollHint: string;
     };
     form: {
       name: string;
@@ -180,6 +219,7 @@ export interface Dictionary {
     direct: string;
     reply: string;
     emailLabel: string;
+    addressLabel: string;
   };
   sticky: {
     available: string;
@@ -225,5 +265,9 @@ export interface Dictionary {
     readLabel: string;
     entries: { tag: string; title: string; body: string }[];
   };
-  ticker: { alt: string };
+  ticker: {
+    alt: string;
+    /** Navn på fotostripen når den kan sveipes, ved redusert bevegelse */
+    scrollLabel: string;
+  };
 }

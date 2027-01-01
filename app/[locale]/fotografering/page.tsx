@@ -2,12 +2,15 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getDictionary, isLocale, localePath } from "@/lib/i18n";
 import { alternatesFor } from "@/lib/site";
-import { PHOTO_BASE_PATH, PHOTO_UI, photoTiles } from "@/lib/photography";
+import { PHOTO_BASE_PATH, PHOTO_ENQUIRY, PHOTO_UI, photoTiles } from "@/lib/photography";
+import { enquiryFormFields } from "@/lib/enquiry-prompt";
 import { VIDEO_BASE_PATH } from "@/lib/video";
 import SectionLabel from "@/components/SectionLabel";
 import PlaceholderImage from "@/components/PlaceholderImage";
 import CategoryGrid from "@/components/CategoryGrid";
 import ContactCTA from "@/components/ContactCTA";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbJsonLd, serviceJsonLd } from "@/lib/schema";
 
 /*
   Oversikten over fotograferingstjenestene, bygget etter samme mønster som
@@ -36,6 +39,18 @@ export default async function PhotographyPage({
 
   return (
     <>
+      <JsonLd
+        data={breadcrumbJsonLd(locale, [
+          { name: PHOTO_UI.nav[locale], path: localePath(locale, PHOTO_BASE_PATH) },
+        ])}
+      />
+      <JsonLd
+        data={serviceJsonLd({
+          name: ui.title[locale],
+          description: PHOTO_UI.hubMeta.description[locale],
+          path: localePath(locale, PHOTO_BASE_PATH),
+        })}
+      />
       {/* Toppbilde med tekst oppå */}
       <section className="relative isolate overflow-hidden bg-ink text-cream">
         <div className="absolute inset-0 -z-10">
@@ -140,8 +155,9 @@ export default async function PhotographyPage({
       <ContactCTA
         dict={dict}
         locale={locale}
-        heading={PHOTO_UI.category.cta.heading[locale]}
+        heading={PHOTO_ENQUIRY.hub.heading[locale]}
         lead={PHOTO_UI.category.cta.lead[locale]}
+        fields={enquiryFormFields(PHOTO_ENQUIRY.hub, locale)}
       />
     </>
   );

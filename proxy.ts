@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { LOCALE_COOKIE } from "@/lib/i18n";
 import type { Locale } from "@/lib/i18n";
 import { updateSession, withSessionCookies } from "@/lib/supabase/proxy";
+import { SHOW_NEWS } from "@/lib/public-flags";
 
 /*
   Språkruting. Filstrukturen er app/[locale]/, men utad har norsk ingen prefiks:
@@ -64,6 +65,15 @@ function needsSession(pathname: string) {
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
+  if (!SHOW_NEWS) {
+    if (pathname === "/nyheter" || pathname === "/news") {
+      return NextResponse.redirect(new URL("/", request.url), 307);
+    }
+    if (pathname === "/en/news" || pathname === "/en/nyheter") {
+      return NextResponse.redirect(new URL("/en", request.url), 307);
+    }
+  }
+
   /*
     Kun admin og auth trenger session. Å kjøre Supabase-klienten på de
     offentlige sidene ville hengt Set-Cookie og no-store på dem, og dermed
@@ -89,7 +99,9 @@ export async function proxy(request: NextRequest) {
   // /no/ finnes ikke utad
   if (pathname === "/no" || pathname.startsWith("/no/")) {
     const stripped = pathname.slice(3) || "/";
-    return NextResponse.redirect(new URL(stripped, request.url), 308);
+    const target = new URL(stripped, request.url);
+    target.search = request.nextUrl.search;
+    return NextResponse.redirect(target, 308);
   }
 
   if (pathname === "/en" || pathname.startsWith("/en/")) {
@@ -99,7 +111,9 @@ export async function proxy(request: NextRequest) {
   // Alt annet er norsk innhold. Førstegangsbesøkende med engelsk nettleser
   // sendes til /en; ellers serveres den norske siden på den rene URL-en.
   if (resolveLocale(request) === "en") {
-    return NextResponse.redirect(new URL(`/en${pathname === "/" ? "" : pathname}`, request.url));
+    const target = new URL(`/en${pathname === "/" ? "" : pathname}`, request.url);
+    target.search = request.nextUrl.search;
+    return NextResponse.redirect(target);
   }
 
   return NextResponse.rewrite(new URL(`/no${pathname === "/" ? "" : pathname}`, request.url));

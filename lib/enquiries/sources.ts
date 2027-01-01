@@ -1,5 +1,6 @@
 import { PHOTO_BASE_PATH, PHOTO_CATEGORIES, categoryPath } from "@/lib/photography";
 import { VIDEO_BASE_PATH, VIDEO_CATEGORIES, videoCategoryPath } from "@/lib/video";
+import { CONTENT_AREAS, CONTENT_BASE_PATH, contentAreaPath } from "@/lib/content";
 
 /*
   Hvor en henvendelse kom fra, i lesbar form.
@@ -29,6 +30,10 @@ const PAGE_LABELS: Record<string, string> = {
   "/nyheter": "Nyheter",
   [PHOTO_BASE_PATH]: "Fotografering",
   [VIDEO_BASE_PATH]: "Videoproduksjon",
+  [CONTENT_BASE_PATH]: "Innholdsproduksjon",
+  ...Object.fromEntries(
+    CONTENT_AREAS.map((area) => [contentAreaPath(area), `Innholdsproduksjon, ${area.title.no}`])
+  ),
   ...Object.fromEntries(
     VIDEO_CATEGORIES.map((c) => [videoCategoryPath(c), `Videoproduksjon, ${c.title.no}`])
   ),

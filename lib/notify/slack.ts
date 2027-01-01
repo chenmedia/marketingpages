@@ -36,7 +36,6 @@ export type EnquiryNotice = {
   marketingConsent: boolean;
   locale: string;
   sourcePath: string | null;
-  ip: string | null;
   formKey: string;
   attribution: Attribution;
 };
@@ -88,7 +87,6 @@ export async function notifyNewEnquiry(
     `*Kom via:* ${escapeSlack(arrivalLabel(enquiry.attribution))}`,
     `*Markedsføring:* ${enquiry.marketingConsent ? "samtykket" : "nei"}`,
     `*Språk:* ${escapeSlack(enquiry.locale)}`,
-    enquiry.ip ? `*IP:* ${escapeSlack(enquiry.ip)}` : null,
   ].filter(Boolean);
 
   const body = {

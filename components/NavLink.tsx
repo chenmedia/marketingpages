@@ -18,7 +18,7 @@ import { publicPath } from "@/lib/i18n";
   holder justeringen av konstruksjon, ikke av tilfeldighet.
 */
 const NAV_ITEM =
-  "meta-label flex items-center gap-1 transition-colors hover:text-ink";
+  "meta-label flex items-center gap-1 whitespace-nowrap transition-colors hover:text-ink";
 
 /*
   Aktiv avgjøres av stien alene. Lenker med fragment (/#om) markeres aldri,

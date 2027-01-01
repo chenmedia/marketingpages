@@ -1,7 +1,5 @@
 import { no } from "./no";
 import { en } from "./en";
-import { noTon } from "./no.ton";
-import { enTon } from "./en.ton";
 import { defaultLocale, type Dictionary, type Locale } from "./types";
 
 export { locales, defaultLocale } from "./types";
@@ -39,24 +37,13 @@ export function publicPath(pathname: string): string {
 export const LOCALE_COOKIE = "chenmedia_locale";
 
 /*
-  To tekstvarianter av samme nettsted:
-
-    "chen" (standard) — variasjonen. TON-teksten som utgangspunkt, men
-                        Chen Medias stemme og Chen Medias faktiske forhold.
-    "ton"             — TONs tekst ordrett, kun navn og geografi byttet.
-                        Kun til sammenligning, se advarselen i no.ton.ts.
-
-  Bytt ved å sette NEXT_PUBLIC_COPY_VARIANT=ton før build eller dev.
+  Bare Chen Medias egen tekst. no.ton.ts og en.ton.ts er en sammenligning
+  med TON Media og skal ikke importeres eller bygges inn i siden.
 */
-const variant = process.env.NEXT_PUBLIC_COPY_VARIANT === "ton" ? "ton" : "chen";
-
-const dictionaries: Record<"chen" | "ton", Record<Locale, Dictionary>> = {
-  chen: { no, en },
-  ton: { no: noTon, en: enTon },
-};
+const dictionaries: Record<Locale, Dictionary> = { no, en };
 
 export function getDictionary(locale: Locale): Dictionary {
-  return dictionaries[variant][locale];
+  return dictionaries[locale];
 }
 
 export function isLocale(value: string): value is Locale {

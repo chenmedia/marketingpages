@@ -11,7 +11,7 @@ import SectionLabel from "./SectionLabel";
   Løftene er det kunden faktisk kjøper, så de skal ikke stå i liten
   versalskrift nederst. Arrangementsdagen er markert som høydepunktet.
 
-  Seksjonen ender med en knapp til steg 01, siden det er det naturlige neste
+  Seksjonen ender med en knapp til kontaktskjemaet, som er det naturlige neste
   steget etter å ha lest prosessen.
 */
 export default function ProcessTimeline({
@@ -28,7 +28,7 @@ export default function ProcessTimeline({
   const { process } = dict;
   return (
     <section className="bg-ink text-cream">
-      <div className="mx-auto max-w-6xl px-4 pb-24 pt-20 sm:px-6 lg:pt-24">
+      <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
         <div className="grid gap-x-12 gap-y-4 lg:grid-cols-2 lg:items-end">
           <div>
             <SectionLabel tone="light" number={number}>

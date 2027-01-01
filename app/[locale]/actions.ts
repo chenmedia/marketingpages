@@ -19,6 +19,16 @@ export type EnquiryState = { ok?: boolean; error?: EnquiryError };
   og kan sendes på nytt fra /admin/henvendelser. Går alt rett til HubSpot og
   kallet feiler, finnes henvendelsen ingen steder.
 
+  TODO(kai): For at innsendingen skal virke i produksjon må disse stå i
+  miljøet (se .env.example). Ingen av dem er en ny betalt tjeneste:
+    - NEXT_PUBLIC_SUPABASE_URL og nøkkel, pluss public.submit_enquiry.
+      Uten Supabase lagres ingenting. Skjemaet svarer med feil, og
+      besøkende blir bedt om å sende e-post til kai@chenmedia.no.
+    - HUBSPOT_PORTAL_ID og HUBSPOT_FORM_GUID. Valgfritt. Uten dem blir
+      henvendelsen liggende i /admin/henvendelser.
+    - SLACK_WEBHOOK_URL. Valgfritt. Uten den merkes raden «Ikke varslet».
+    - ENQUIRY_IP_PEPPER. Anbefalt, ellers er IP-hashen bare obfuskering.
+
   Innsettingen går gjennom public.submit_enquiry(). Anon har execute på den
   funksjonen og ingenting på selve tabellen, så en besøkende kan legge igjen
   en henvendelse uten å kunne lese en eneste rad.
@@ -37,7 +47,17 @@ export async function submitEnquiry(
   const locale = isLocale(raw) ? raw : "no";
   const dict = getDictionary(locale);
 
-  const supabase = await createClient();
+  let supabase;
+  try {
+    supabase = await createClient();
+  } catch (err) {
+    console.error(
+      "Kontaktskjemaet kan ikke lagre henvendelsen. Sjekk Supabase-variablene i .env.example.",
+      err instanceof Error ? err.message : err
+    );
+    return { error: "server" };
+  }
+
   const { ip, hash } = await clientIp();
 
   const { data, error } = await supabase.rpc("submit_enquiry", {
@@ -94,7 +114,6 @@ export async function submitEnquiry(
       marketingConsent: parsed.value.marketingConsent,
       locale,
       sourcePath,
-      ip: ip ?? null,
       formKey: parsed.value.formKey,
       attribution: parsed.value.attribution,
     }),
@@ -105,7 +124,6 @@ export async function submitEnquiry(
       org: parsed.value.org,
       marketingConsent: parsed.value.marketingConsent,
       pageUri: sourcePath,
-      ip: ip ?? null,
       consentText: dict.contact.form.consent,
       privacyText: dict.contact.form.privacy,
       formKey: parsed.value.formKey,
@@ -121,7 +139,7 @@ export async function submitEnquiry(
     rettigheter her; et vanlig update feilet stille og lot enhver ekte
     henvendelse stå som «pending» selv når HubSpot hadde fått den.
   */
-  await supabase.rpc("mark_enquiry_delivery", {
+  const { error: markError } = await supabase.rpc("mark_enquiry_delivery", {
     p_id: id,
     p_hubspot_state: forwarded.ok ? "sent" : "failed",
     p_hubspot_error: forwarded.ok
@@ -129,6 +147,9 @@ export async function submitEnquiry(
       : forwarded.error,
     p_notified: notified.ok,
   });
+  if (markError) {
+    console.error("Kunne ikke merke videresendingen:", markError.message);
+  }
 
   revalidatePath("/admin/henvendelser");
   revalidatePath("/admin");
@@ -144,8 +165,8 @@ export async function submitEnquiry(
   SHA-256 kan reverseres med en full tabell, så uten ENQUIRY_IP_PEPPER er
   den obfuskering og ikke beskyttelse.
 
-  Den rå adressen lagres på raden og sendes til HubSpot som
-  context.ipAddress. Begge nulles etter 30 dager av submit_enquiry.
+  Den rå adressen lagres på raden i Supabase og sendes ikke til HubSpot
+  eller Slack. Den skal nulles etter 30 dager der.
 
   x-forwarded-for er en liste der klienten står først og hver proxy legger
   seg bakerst. På Vercel settes den av plattformen, så første ledd er den

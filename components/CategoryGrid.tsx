@@ -8,7 +8,7 @@ export interface CategoryTile {
   teaser: string;
   /** Ferdig lokalisert sti */
   href: string;
-  slot: string;
+  slot?: string;
 }
 
 /*
@@ -24,11 +24,14 @@ export default function CategoryGrid({
   locale,
   seeMore,
   compact = false,
+  columns = 2,
 }: {
   tiles: CategoryTile[];
   locale: Locale;
   seeMore: string;
   compact?: boolean;
+  /** Tre fliser på oversiktssiden for innholdsproduksjon. Standard er to kolonner. */
+  columns?: 2 | 3;
 }) {
   if (compact) {
     return (
@@ -36,6 +39,7 @@ export default function CategoryGrid({
         {tiles.map((tile) => (
           <li key={tile.key} className="min-w-0">
             <Link href={tile.href} className="group block">
+              {tile.slot ? (
               <PlaceholderImage
                 slot={tile.slot}
                 locale={locale}
@@ -43,6 +47,9 @@ export default function CategoryGrid({
                 sizes="(max-width: 640px) 50vw, 20vw"
                 className="aspect-[4/3] w-full rounded-lg"
               />
+              ) : (
+                <span className="block aspect-[4/3] w-full rounded-lg bg-shell" />
+              )}
               <span className="display mt-3 block text-sm [overflow-wrap:anywhere] group-hover:underline">
                 {tile.title}
               </span>
@@ -54,22 +61,34 @@ export default function CategoryGrid({
   }
 
   return (
-    <ul className="grid gap-x-6 gap-y-14 md:grid-cols-2">
-      {tiles.map((tile, index) => (
-        <li key={tile.key} className="min-w-0">
+    <ul className={`grid gap-x-6 gap-y-14 ${columns === 3 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
+      {tiles.map((tile, index) => {
+        const featured = columns === 2 && tile.key === "event";
+        return (
+        <li key={tile.key} className={featured ? "min-w-0 md:col-span-2" : "min-w-0"}>
           <Link
             href={tile.href}
             className="group block text-center"
           >
             <div className="overflow-hidden rounded-lg">
+              {tile.slot ? (
               <PlaceholderImage
                 slot={tile.slot}
                 locale={locale}
                 label={tile.title}
-                sizes="(max-width: 768px) 100vw, 50vw"
+                sizes={
+                  featured
+                    ? "(max-width: 768px) 100vw, 70vw"
+                    : columns === 3
+                      ? "(max-width: 768px) 100vw, 33vw"
+                      : "(max-width: 768px) 100vw, 50vw"
+                }
                 priority={index < 2}
-                className="aspect-[16/11] w-full transition-transform duration-500 group-hover:scale-[1.03]"
+                className={`${featured ? "aspect-[2/1]" : "aspect-[16/11]"} w-full transition-transform duration-500 group-hover:scale-[1.03]`}
               />
+              ) : (
+                <span className={`block w-full bg-shell ${featured ? "aspect-[2/1]" : "aspect-[16/11]"}`} />
+              )}
             </div>
             <h3 className="display mt-6 text-2xl [overflow-wrap:anywhere]">
               {tile.title}
@@ -82,7 +101,8 @@ export default function CategoryGrid({
             </span>
           </Link>
         </li>
-      ))}
+        );
+      })}
     </ul>
   );
 }

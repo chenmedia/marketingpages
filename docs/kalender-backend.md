@@ -94,10 +94,33 @@ Ryddet. Alle testradene er borte, og kalenderen inneholder kun Kais faktiske opp
 Statistikkflisene ligger i `site_stats` med hans egne tall og redigeres på
 `/admin/statistikk`, ikke i ordbøkene.
 
+## Offentlig visning
+
+Kalenderen på nettstedet styres av `SHOW_CALENDAR` i `lib/public-flags.ts`.
+Den er av som standard, og slås på med `SHOW_CALENDAR=true` eller
+`NEXT_PUBLIC_SHOW_CALENDAR=true`. Uten bryteren rendres ikke widgeten, selv om
+`agenda_public()` eller iCal-feeden har rader.
+
+Når `AGENDA_ICS_URL` er satt, leser widgeten den offentlige Google-kalenderen.
+Se `docs/google-calendar-sync.md`. Uten den adressen vises ikke kalenderen
+på nettstedet.
+Bildene i repoet vinner over `site_images` så lenge `USE_SITE_IMAGES` i samme
+fil er `false`.
+
+Kontaktskjemaet lagrer henvendelser via `public.submit_enquiry` og merker
+videresending med `mark_enquiry_delivery`. De funksjonene ligger i Supabase,
+ikke som migrasjoner i dette repoet. Rå IP lagres på raden og skal nulles
+etter 30 dager der. Den sendes ikke til Slack eller HubSpot. Migrasjonene er
+ikke hentet inn her, og innholdet i den levende basen er ikke kontrollert
+fra repoet.
+
 ## Neste steg
 
 1. **Fravær.** `kind = 'internal'` gjør at ferie allerede kan registreres uten
    skjemaendring. Uten det teller kapasiteten bare bookinger, og lyver.
-2. **ICS-feed** så Kai abonnerer på kalenderen i Google Calendar.
-3. **Kontaktskjema til database.** `ContactForm.tsx` åpner fortsatt bare en `mailto`.
+2. **ICS-feed ut** så Kai kan abonnere på Supabase-kalenderen i Google Calendar.
+   Innlesing fra Google er beskrevet i `docs/google-calendar-sync.md`.
+3. **Hent migrasjonene** med `supabase db pull` når det finnes tilgang, så
+   `submit_enquiry` og IP-nullingen kan leses i repoet. Ikke gjør det uten
+   tilgang, og ikke endre Supabase herfra.
 4. **Fotografrolle**, så andre kan se egen plan uten å redigere.

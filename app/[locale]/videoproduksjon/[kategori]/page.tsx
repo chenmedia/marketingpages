@@ -6,19 +6,23 @@ import { alternatesFor } from "@/lib/site";
 import {
   VIDEO_BASE_PATH,
   VIDEO_CATEGORIES,
+  VIDEO_ENQUIRY,
   VIDEO_UI,
-  parseVimeo,
   videoCategoryBySlug,
   videoCategoryPath,
+  publicVideoProjectsIn,
   videoPosterSlot,
-  videoProjectsIn,
   videoTiles,
+  parseVimeo,
 } from "@/lib/video";
+import VideoEmbed from "@/components/VideoEmbed";
 import SectionLabel from "@/components/SectionLabel";
 import PlaceholderImage from "@/components/PlaceholderImage";
-import VideoEmbed from "@/components/VideoEmbed";
 import CategoryGrid from "@/components/CategoryGrid";
 import ContactCTA from "@/components/ContactCTA";
+import { enquiryFormFields } from "@/lib/enquiry-prompt";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbJsonLd, serviceJsonLd, videoObjectJsonLd } from "@/lib/schema";
 
 /*
   Én videokategori med filmene sine. Alle bygges statisk; en ukjent
@@ -36,10 +40,17 @@ export async function generateMetadata({
   const { locale, kategori } = await params;
   const category = videoCategoryBySlug(kategori);
   if (!isLocale(locale) || !category) return {};
+  const hasFilm = publicVideoProjectsIn(category.key).length > 0;
   return {
-    title: { absolute: `${category.title[locale]} | Chen Media` },
-    description: category.teaser[locale],
+    title: {
+      absolute:
+        locale === "no"
+          ? `${category.title[locale]} i Oslo | Chen Media`
+          : `${category.title[locale]} in Oslo | Chen Media`,
+    },
+    description: category.metaDescription[locale],
     alternates: alternatesFor(locale, videoCategoryPath(category)),
+    robots: hasFilm ? undefined : { index: false, follow: true },
   };
 }
 
@@ -51,13 +62,32 @@ export default async function VideoCategoryPage({
   if (!isLocale(locale) || !category) notFound();
   const dict = getDictionary(locale);
   const ui = VIDEO_UI.category;
-  const projects = videoProjectsIn(category.key);
-  const others = VIDEO_CATEGORIES.filter((c) => c.key !== category.key);
+  const projects = publicVideoProjectsIn(category.key);
+  const others = VIDEO_CATEGORIES.filter(
+    (entry) => entry.key !== category.key && publicVideoProjectsIn(entry.key).length > 0,
+  );
 
   return (
     <>
+      <JsonLd
+        data={breadcrumbJsonLd(locale, [
+          { name: VIDEO_UI.nav[locale], path: localePath(locale, VIDEO_BASE_PATH) },
+          { name: category.title[locale], path: localePath(locale, videoCategoryPath(category)) },
+        ])}
+      />
+      <JsonLd
+        data={serviceJsonLd({
+          name: category.title[locale],
+          description: category.metaDescription[locale],
+          path: localePath(locale, videoCategoryPath(category)),
+        })}
+      />
+      {projects.map((project) => {
+        const video = videoObjectJsonLd(project, locale);
+        return video ? <JsonLd key={project.id} data={video} /> : null;
+      })}
       <section className="mx-auto max-w-6xl px-4 pb-16 pt-10 sm:px-6 sm:pt-14">
-        <nav aria-label="Brødsmuler" className="meta-label text-smoke">
+        <nav aria-label={locale === "no" ? "Brødsmuler" : "Breadcrumbs"} className="meta-label text-smoke">
           <Link href={localePath(locale, VIDEO_BASE_PATH)} className="hover:text-ink hover:underline">
             {ui.breadcrumb[locale]}
           </Link>
@@ -73,6 +103,17 @@ export default async function VideoCategoryPage({
             <p className="mt-8 max-w-xl text-base leading-relaxed text-smoke sm:text-lg">
               {category.lead[locale]}
             </p>
+            {category.key === "innhold" && (
+              <p className="mt-4 max-w-xl text-base leading-relaxed text-smoke">
+                {locale === "no"
+                  ? "Vil dere ha foto og film hver måned, se "
+                  : "If you want photos and film every month, see "}
+                <Link href={localePath(locale, "/innholdsproduksjon")} className="text-ink underline">
+                  {locale === "no" ? "innholdsproduksjon" : "content production"}
+                </Link>
+                .
+              </p>
+            )}
           </div>
           <div className="min-w-0 md:pt-3">
             <SectionLabel>{ui.deliver[locale]}</SectionLabel>
@@ -88,29 +129,31 @@ export default async function VideoCategoryPage({
         </div>
       </section>
 
-      {/* Filmene */}
+      {projects.length > 0 && (
       <section className="bg-shell">
         <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
           <SectionLabel number="01">{ui.projects[locale]}</SectionLabel>
-          <div className={`mt-12 grid gap-x-8 gap-y-14 ${projects.length > 1 ? "md:grid-cols-2" : ""}`}>
-            {projects.map((project, index) => {
-              const label = `${project.client}: ${project.project[locale]}`;
+          <div className="mt-12 grid gap-y-14">
+            {projects.map((project) => {
               return (
                 <article key={project.id} className="min-w-0">
-                  <VideoEmbed
-                    video={parseVimeo(project.vimeo)}
-                    title={label}
-                    playLabel={ui.play[locale]}
-                  >
-                    <PlaceholderImage
-                      slot={videoPosterSlot(project)}
-                      locale={locale}
-                      label={label}
-                      sizes={projects.length > 1 ? "(max-width: 768px) 100vw, 50vw" : "100vw"}
-                      priority={index === 0}
-                      className="h-full w-full"
-                    />
-                  </VideoEmbed>
+                  {project.poster && (
+                    <VideoEmbed
+                      video={parseVimeo(project.vimeo)}
+                      title={`${project.client}: ${project.project[locale]}`}
+                      playLabel={ui.play[locale]}
+                      width={project.frame?.width ?? project.poster.width}
+                      height={project.frame?.height ?? project.poster.height}
+                    >
+                      <PlaceholderImage
+                        slot={videoPosterSlot(project)}
+                        locale={locale}
+                        label={project.poster.alt[locale]}
+                        sizes="(max-width: 1152px) 100vw, 1152px"
+                        className="h-full w-full"
+                      />
+                    </VideoEmbed>
+                  )}
                   <div className="mt-5 space-y-2">
                     <h2 className="display text-2xl [overflow-wrap:anywhere]">
                       {project.client}
@@ -119,6 +162,19 @@ export default async function VideoCategoryPage({
                     <p className="max-w-xl text-base leading-relaxed text-smoke">
                       {project.context[locale]}
                     </p>
+                    {project.credit && (
+                      <p className="meta-label text-smoke">{project.credit[locale]}</p>
+                    )}
+                    {project.clientUrl && (
+                      <a
+                        href={project.clientUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="meta-label mt-3 inline-flex items-center rounded-full bg-ink px-5 py-2 text-cream"
+                      >
+                        {locale === "no" ? "Se filmen hos kunden" : "Watch on client's site"}
+                      </a>
+                    )}
                   </div>
                 </article>
               );
@@ -126,7 +182,9 @@ export default async function VideoCategoryPage({
           </div>
         </div>
       </section>
+      )}
 
+      {others.length > 0 && (
       <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
         <SectionLabel number="02">{ui.more[locale]}</SectionLabel>
         <div className="mt-8">
@@ -138,12 +196,14 @@ export default async function VideoCategoryPage({
           />
         </div>
       </section>
+      )}
 
       <ContactCTA
         dict={dict}
         locale={locale}
-        heading={ui.cta.heading[locale]}
+        heading={VIDEO_ENQUIRY[category.key].heading[locale]}
         lead={ui.cta.lead[locale]}
+        fields={enquiryFormFields(VIDEO_ENQUIRY[category.key], locale)}
       />
     </>
   );

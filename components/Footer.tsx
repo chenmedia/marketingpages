@@ -2,7 +2,9 @@ import Link from "next/link";
 import { localeBase, localePath, type Dictionary, type Locale } from "@/lib/i18n";
 import { PHOTO_BASE_PATH, PHOTO_UI } from "@/lib/photography";
 import { VIDEO_BASE_PATH, VIDEO_UI } from "@/lib/video";
-import { socialLinks } from "@/lib/site";
+import { CONTENT_BASE_PATH, CONTENT_UI } from "@/lib/content";
+import { aiPolicyPath, contactEmail, newsPath, postalAddressLine, privacyPath, socialLinks } from "@/lib/site";
+import { SHOW_NEWS } from "@/lib/public-flags";
 import Logo from "./Logo";
 
 /* Enkle strekikoner i samme farge som teksten. Navnet står ved siden av, så ikonet er dekorativt. */
@@ -51,16 +53,30 @@ export default function Footer({
           <Logo className="text-cream" />
           <p className="text-sm text-sand">{dict.footer.tagline}</p>
           <p className="max-w-xs text-sm leading-relaxed text-sand">{dict.footer.location}</p>
+          <p className="max-w-xs text-sm leading-relaxed text-sand">
+            {locale === "no" ? "Stolt medlem av " : "Proud member of "}
+            <a
+              href="https://fotografforbundet.no"
+              target="_blank"
+              rel="noopener"
+              className="underline decoration-sand underline-offset-4 hover:text-butter"
+            >
+              Norges Fotografforbund
+            </a>
+          </p>
         </div>
 
         <div className="space-y-2">
           <p className="meta-label text-sand">{dict.contact.emailLabel}</p>
           <a
-            href="mailto:kai@chenmedia.no"
+            href={`mailto:${contactEmail}`}
             className="text-sm underline decoration-sand underline-offset-4 hover:text-butter"
           >
-            kai@chenmedia.no
+            {contactEmail}
           </a>
+
+          <p className="meta-label pt-4 text-sand">{dict.contact.addressLabel}</p>
+          <p className="text-sm text-sand">{postalAddressLine}</p>
 
           <p className="meta-label pt-4 text-sand">{dict.footer.followLabel}</p>
           <ul className="space-y-1.5 text-sm">
@@ -93,6 +109,11 @@ export default function Footer({
                 {VIDEO_UI.nav[locale]}
               </Link>
             </li>
+            <li>
+              <Link href={`${base}${CONTENT_BASE_PATH}`} className="hover:text-butter">
+                {CONTENT_UI.nav[locale]}
+              </Link>
+            </li>
           </ul>
         </div>
 
@@ -102,9 +123,17 @@ export default function Footer({
           <ul className="space-y-1 text-sm">
             {[
               { href: `${base}/prosjekter`, label: dict.nav.projects },
+              ...(SHOW_NEWS ? [{ href: newsPath(locale), label: dict.nav.news }] : []),
               { href: `${home}#om`, label: dict.nav.about },
-              { href: `${base}/nyheter`, label: dict.nav.news },
               { href: `${home}#kontakt`, label: dict.nav.contact },
+              {
+                href: privacyPath(locale),
+                label: locale === "no" ? "Personvern" : "Privacy",
+              },
+              {
+                href: aiPolicyPath(locale),
+                label: locale === "no" ? "AI-policy" : "AI policy",
+              },
             ].map((link) => (
               <li key={link.href}>
                 <Link href={link.href} className="hover:text-butter">
@@ -118,7 +147,10 @@ export default function Footer({
 
       <div className="border-t border-cream/15">
         <p className="meta-label mx-auto max-w-6xl px-4 py-4 text-sand sm:px-6">
-          © 2026 {dict.footer.orgLabel}. {dict.footer.rights}
+          © {new Date().getFullYear()} {dict.footer.orgLabel}
+          {" · "}
+          {locale === "no" ? "org.nr. 830 162 232" : "organisation number 830 162 232"}
+          . {dict.footer.rights}
         </p>
       </div>
     </footer>

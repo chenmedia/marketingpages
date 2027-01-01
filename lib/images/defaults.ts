@@ -23,10 +23,10 @@ export const photo = {
   deterministiske fallback-bildene på nyheter og kundecase.
 */
 export const obfPhoto = {
-  exhibition: "/portfolio/oslo-business-forum-exhibition.jpg",
-  branding: "/portfolio/oslo-business-forum-branding.jpg",
-  redCarpet: "/portfolio/oslo-business-forum-red-carpet.jpg",
-  entrance: "/portfolio/oslo-business-forum-entrance.jpg",
+  exhibition: "/portfolio/oslo-business-forum-exhibition.webp",
+  branding: "/portfolio/oslo-business-forum-branding.webp",
+  redCarpet: "/portfolio/oslo-business-forum-red-carpet.webp",
+  entrance: "/portfolio/oslo-business-forum-entrance.webp",
 } as const;
 
 export const portfolioPhotos = Object.values(photo);

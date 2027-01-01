@@ -1,22 +1,23 @@
 import type { Dictionary } from "./types";
+import { REPLY_PROMISE } from "@/lib/claims";
 
 export const no: Dictionary = {
   meta: {
     siteName: "Chen Media",
     home: {
-      title: "Chen Media | Eventfoto og film for bedrifter",
+      title: "Eventfoto og film for bedrifter i Oslo | Chen Media",
       description:
-        "Chen Media tar bilder og film på konferanser, lanseringer og firmaevents. Du får innhold du faktisk får brukt.",
+        "Chen Media dokumenterer konferanser, kick-offs, lanseringer og festivaler med foto og film. Fotograf og videograf i Oslo.",
     },
     film: {
       title: "Eventfilm | Chen Media",
       description:
-        "Eventfilm med høy produksjonskvalitet. Fra pitchkvelder til lanseringer, klippet for å engasjere.",
+        "Eventfilm for konferanser, kick-offs og prisutdelinger. Hovedfilm og korte klipp til sosiale medier, fra Chen Media i Oslo.",
     },
     projects: {
-      title: "Prosjekter | Chen Media",
+      title: "Prosjekter innen foto og film | Chen Media",
       description:
-        "Et utvalg av oppdragene våre innen eventfoto og eventfilm, fra Snap Session for Snapchat til lanseringer og kundearrangementer.",
+        "Utvalgte foto- og filmoppdrag fra Chen Media i Oslo for bedrifter og arrangementer. Se studio, runway, konferanser, biler og sport på prosjektsiden.",
     },
     news: {
       title: "Nyheter | Chen Media",
@@ -51,23 +52,26 @@ export const no: Dictionary = {
     ctaPrimary: "Be om et uforpliktende tilbud",
     ctaSecondary: "Se arbeidet",
     clientsLabel: "Én fotograf, én videograf eller et helt medieteam, etter behov.",
-    polaroidBadge: "10+ års erfaring",
+    polaroidBadge: "",
   },
   clients: {
     label: "Noen av kundene vi har jobbet for",
+    scrollLabel: "Kunder vi har jobbet for",
   },
   services: {
     label: "Hva vi gjør",
     heading: "Tjenestene våre",
     lead: "Foto, video og digital markedsføring. Innhold som får merkevaren din sett, og kanalene som når ut med det.",
+    leadWithoutDigital: "Foto og film for bedrifter og arrangementer. Innhold som får merkevaren din sett.",
     cards: [
       {
+        id: "fotografering",
         title: "Fotografering",
         body: "Bilder som løfter merkevaren din, fra studio og kampanje til event, eiendom, bil og sport.",
         points: [
-          "Kampanje- og studiofotografering",
+          "Portrett og studio",
           "Eventfotografering",
-          "Fashion og eCommerce",
+          "Mote og netthandel",
           "Interiør- og eiendomsfotografering",
           "Bilfotografering",
           "Sportsfotografering",
@@ -76,6 +80,7 @@ export const no: Dictionary = {
         slug: "fotografering",
       },
       {
+        id: "videoproduksjon",
         title: "Videoproduksjon",
         body: "Film som forteller historien din, fra idé og regi til ferdig klipp med farger og lyd.",
         points: [
@@ -83,7 +88,6 @@ export const no: Dictionary = {
           "Eventfilm",
           "Intervjuer",
           "Idéutvikling og regi",
-          "Sosiale medier (Instagram og TikTok)",
           "Annonsevideoer",
           "Klipp, color grading og lyd",
         ],
@@ -91,6 +95,21 @@ export const no: Dictionary = {
         slug: "videoproduksjon",
       },
       {
+        id: "innholdsproduksjon",
+        title: "Innholdsproduksjon",
+        body: "Vi kommer til dere hver måned og lager foto og film til kanalene deres.",
+        points: [
+          "Fast månedlig opptak hos dere",
+          "Foto og korte filmer fra samme opptak",
+          "Plan for innholdet før hvert opptak",
+          "Sosiale medier (Instagram og TikTok)",
+          "Formater for nettside og sosiale medier",
+        ],
+        linkLabel: "Mer om innholdsproduksjon",
+        slug: "innholdsproduksjon",
+      },
+      {
+        id: "digital-markedsforing",
         title: "Digital markedsføring",
         body: "Innhold og kanaler som jobber sammen, fra nettside og nyhetsbrev til CRM og strategi.",
         points: [
@@ -126,73 +145,76 @@ export const no: Dictionary = {
   },
   work: {
     label: "Arbeidet vårt",
-    heading: "Fra store merkevarer til små frokostmøter",
-    lead: "Se arbeidet etter tjeneste, eller alle prosjektene samlet.",
-    cards: [
-      { title: "Fotografering", sub: "Snapchat · DNT · OBOS · JCP", slug: "fotografering" },
-      {
-        title: "Videoproduksjon",
-        sub: "Optiver · Varner x Levi's · Nordisk Film Kino",
-        slug: "videoproduksjon",
-      },
-      { title: "Alle prosjekter", sub: "Foto og film på ett sted", slug: "prosjekter" },
+    heading: "Utvalgte oppdrag",
+    lead: "Eventfoto, portrett, mote, bil, interiør, sport og film for bedrifter i Oslo.",
+    fact: "Vi har fotografert og filmet for blant annet Startuplab, Slottsfjell, Nordisk Film Kino, Voyah og OBOS.",
+    tiles: [
+      { label: "Eventfotografering", client: "Startuplab · Oslo Innovation Week", category: "event" },
+      { label: "Konsert og festival", client: "Slottsfjell 2026", category: "event" },
+      { label: "Portrett", client: "Oslo Business Region", category: "studio" },
+      { label: "Motefotografering", client: "Shaping New Tomorrow", category: "fashion" },
+      { label: "Bilfotografering", client: "Voyah", category: "bil" },
+      { label: "Interiørfotografering", client: "Nordisk Film Kino, Colosseum", category: "interior" },
+      { label: "Sportsfotografering", client: "OBOS · Summer League 3x3", category: "sport" },
+      { label: "Film", client: "ODA Network, vinnerfilm" },
     ],
-    linkLabel: "Se arbeidet",
+    allProjects: "Se alle prosjekter",
+    swipeHint: "Sveip for flere →",
+    caseLink: "Se prosjektet",
   },
   process: {
     label: "Prosessen",
     heading: "Slik jobber vi",
-    // NB: fristene under er utgangspunkt. Kai justerer dem til det han faktisk lover.
-    lead: "Løftet vårt er enkelt: hvert steg skal være lettere for deg enn det forrige.",
+    lead: "Du forteller oss om arrangementet. Vi tar oss av resten, fra planlegging til ferdige bilder og film.",
     steps: [
       {
         number: "01",
         when: "Når du tar kontakt",
         title: "Forespørsel",
-        body: "Gi oss dato, sted og tidspunkt. Så sier vi hva vi ville gjort med det, og hva det koster.",
-        promise: "Kai svarer personlig innen én virkedag",
+        body: "Send oss dato, sted og tidspunkt. Du får et forslag til løsning og en tydelig pris.",
+        promise: "Uforpliktende tilbud",
       },
       {
         number: "02",
-        when: "Ca. en måned før",
+        when: "Før arrangementet",
         title: "Planlegging",
-        body: "Cirka en måned før går vi gjennom kjøreplanen og lager en shot list over øyeblikkene, personene og detaljene som må sikres.",
-        promise: "Shot list på plass før arrangementet",
+        body: "Når avtalen er signert, går vi gjennom programmet sammen og lager en liste over øyeblikkene, personene og detaljene som må med.",
+        promise: "Bildeliste klar før dagen",
       },
       {
         number: "03",
         when: "Arrangementsdagen",
         highlight: true,
         title: "På stedet",
-        body: "Vi er på plass i god tid, ferdig rigget før dørene åpner. Så dokumenterer vi arrangementet mens det skjer, uten å komme i veien for det.",
-        promise: "Rigget og klar før første gjest",
+        body: "Vi kommer i god tid og er ferdig rigget når dørene åpner. Så fanger vi det som skjer, uten å være i veien.",
+        promise: "Klare før første gjest",
       },
       {
         number: "04",
         when: "Etter arrangementet",
-        title: "Levering og evaluering",
-        body: "Vi velger ut og redigerer det beste, leverer i et privat album dere enkelt kan dele videre, og tar en evaluering uken etter.",
-        promise: "Levering til avtalt tid, hver gang",
+        title: "Levering",
+        body: "Du får et ferdig redigert utvalg i et nettgalleri som er enkelt å dele. Én tilbakemeldingsrunde er inkludert.",
+        promise: "Levering til avtalt tid",
       },
     ],
-    note: "Det er aldri farvel hos oss. Det er på gjensyn.",
-    cta: "Start med steg 01",
+    cta: "Be om tilbud",
   },
   about: {
-    label: "Fotografen",
-    heading: "Hei, jeg er Kai Chen.",
-    body: [
-      "Det er meg du møter bak kameraet. Bak meg står Chen Media AS, som gjør eventfoto og merkevarefoto for bedrifter og arrangører.",
-      "Jeg mener et godt arrangement fortjener mer enn en mappe full av bilder. Derfor bygger jeg Chen Media rundt to ting samtidig: håndverket foran kamera, og innholdet dere sitter igjen med etterpå.",
-    ],
-    quote: "Når det er som travlest, er jeg allerede på plass. Når alle venter på høydepunktet, har jeg det allerede.",
-    facts: [
-      { value: "10+ år", caption: "Erfaring bak kameraet" },
-      { value: "Ett team", caption: "Foto og film under ett tak" },
-      { value: "Oslo", caption: "Base i Oslo, oppdrag i Norge, Europa og resten av verden" },
-    ],
-    portraitCaption: "Kai Chen · Grunnlegger av Chen Media",
-    cta: "Ta en prat med Kai",
+    label: "Hvem er Chen Media",
+    heading: "Hver produksjon.",
+    headingAccent: "Et håndplukket team av spesialister.",
+    body: "Chen Media ledes av Kai Chen med hans erfaring i front, støttet av et stort utvidet nettverk av fotografer, filmskapere og fagfolk. Hver og en er spesialist på sitt felt. Sammen tar vi ansvar for hele produksjonen fra A til Å, fra planlegging og opptak til ferdig levering.",
+    workLabel: "Teamet rundt deg",
+    workLead:
+      "Du får én fast kontaktperson og et team som skaleres etter oppdraget, enten det er portretter, et lanseringsevent eller en flerdagers konferanse. Se ",
+    projectsLink: "utvalgte prosjekter",
+    workJoin: " eller ",
+    contactLink: "ta kontakt for en prat",
+    workEnd: ".",
+    portraitCaption: "Kai Chen, Oslo Business Forum",
+    portraitAlt: "Kai Chen i dress med to kameraer og adgangskort på Oslo Business Forum",
+    photoCredit: "Foto: Marius Pettersen",
+    footnote: ["Foto · film · etterarbeid", "Planlegging til ferdig levering"],
   },
   audience: {
     label: "Hvem vi jobber for",
@@ -225,15 +247,31 @@ export const no: Dictionary = {
     lead: "Dato, sted og tidspunkt holder. Resten tar vi i en prat.",
     photographerRole: "Eventfotograf · Chen Media",
     agenda: {
-      label: "Kommende kalender",
+      label: "Kommende agenda",
       confirmedLabel: "bekreftet",
-      pendingLabel: "avventer",
+      pendingLabel: "reservert",
       freeLabel: "ledige",
       freeOneLabel: "ledig",
       fullLabel: "fullbooket",
-      emptyLabel: "Ingen datoer publisert ennå.",
-      note: "Tallet til høyre viser hvor mange av oss som fortsatt er ledige den datoen.",
-      autoNote: "Offentlige datoer framover. Nye bookinger dukker opp her automatisk.",
+      emptyLabel: "Ingen kommende datoer publisert ennå.",
+      note: "Ledige plasser vises bare når oppdraget sier hvor mange som er booket, av {team} i teamet.",
+      autoNote: "Nye bekreftede oppdrag oppdateres automatisk fra kalenderen vår.",
+      tabsLabel: "Kalender",
+      tabUpcoming: "Kommende",
+      tabYear: "I år",
+      tabAvailability: "Tilgjengelighet",
+      yearSummary: "leverte offentlige oppdrag i {year}",
+      yearSummaryOne: "levert offentlig oppdrag i {year}",
+      yearEmpty: "Ingen offentlige oppdrag er registrert som levert i år ennå.",
+      availEyebrow: "Kapasitet",
+      availTitle: "Plass til ditt arrangement",
+      availBody:
+        "Kai setter sammen teamet av fotografer og videografer etter hva oppdraget krever. Skriv dato, sted og tidspunkt i skjemaet, så svarer vi på om vi kan ta det.",
+      availCta: "Sjekk din dato",
+      statusConfirmed: "Bekreftet",
+      statusPending: "Reservert",
+      statusDelivered: "Levert",
+      scrollHint: "scroll ▾",
     },
     form: {
       name: "Navn",
@@ -245,7 +283,7 @@ export const no: Dictionary = {
       message: "Fortell oss om arrangementet",
       messageHint: "(dato, sted og tidspunkt er nok)",
       messagePh: "F.eks. årskonferanse 12. mars 2027, Oslo kongressenter, kl. 09 til 17",
-      points: ["Uforpliktende", "Svar innen én virkedag", "Foto og film samlet"],
+      points: ["Uforpliktende", REPLY_PROMISE.no, "Foto og film samlet"],
       submit: "Be om et uforpliktende tilbud",
       sending: "Sender …",
       consent:
@@ -253,8 +291,7 @@ export const no: Dictionary = {
       privacy:
         "Når du sender inn, lagrer vi opplysningene dine for å kunne svare på henvendelsen.",
       successTitle: "Takk, vi har fått henvendelsen din.",
-      successBody:
-        "Kai ser på den og svarer deg som regel innen én virkedag. Haster det, ring gjerne.",
+      successBody: `${REPLY_PROMISE.no}. Haster det, send en e-post til kai@chenmedia.no.`,
       errors: {
         invalid: "Sjekk at navn, e-post og melding er fylt ut riktig.",
         rate: "Du har sendt inn flere henvendelser nå nettopp. Prøv igjen om noen minutter.",
@@ -263,14 +300,15 @@ export const no: Dictionary = {
       },
     },
     direct: "Eller send e-post direkte:",
-    reply: "Kai svarer personlig, som regel innen én virkedag.",
+    reply: `${REPLY_PROMISE.no}.`,
     emailLabel: "E-post",
+    addressLabel: "Adresse",
   },
   sticky: {
     available: "Ledig for arrangementet ditt",
     cta: "Be om tilbud",
     openNow: "Vi er på kontoret nå",
-    closedNow: "Utenfor kontortid, vi svarer neste virkedag",
+    closedNow: "Utenfor kontortid",
   },
   footer: {
     tagline: "Eventfoto og film for bedrifter",
@@ -278,18 +316,18 @@ export const no: Dictionary = {
     orgLabel: "Chen Media AS",
     pagesLabel: "Sider",
     followLabel: "Følg oss",
-    location: "Base i Oslo. Oppdrag i Norge, Europa og resten av verden.",
+    location: "Base i Oslo. Oppdrag i Norge og internasjonalt.",
   },
   filmPage: {
     kicker: "Eventfilm",
-    title: "Skap minneverdige opplevelser med video.",
-    lead: "Vi fanger stemningen, energien og de viktigste øyeblikkene fra arrangementet ditt, og klipper det til en film som forsterker budskapet.",
+    title: "Eventfilm for konferanser, kick-offs og prisutdelinger.",
+    lead: "Vi filmer arrangementet og klipper en hovedfilm og korte klipp til sosiale medier, så innholdet kan brukes lenge etter at lysene er slått av.",
     craft: {
       label: "Håndverket",
       heading: "Mer enn dokumentasjon",
       body: [
         "En eventfilm skal gjøre mer enn å bevise at arrangementet fant sted. Vi kombinerer dynamiske klipp, god historiefortelling og høy produksjonskvalitet, så filmen får frem atmosfæren og energien i rommet.",
-        "Resultatet er en film folk faktisk ser ferdig. Internt som et bevis på kulturen deres, eksternt som en grunn til å være med neste gang.",
+        "Vi planlegger kamerapunkter og intervjuer på forhånd, filmer i rommet og klipper en film som kan brukes internt, eksternt og som invitasjon til neste gang.",
       ],
     },
     formats: {
@@ -311,47 +349,22 @@ export const no: Dictionary = {
     },
     galleryLabel: "Arbeid",
     galleryHeading: "Fra produksjonene",
-    caseHighlights: [
-      {
-        client: "Optiver",
-        project: "Pitch Event",
-        kind: "Eventfilm",
-        context: "Pitchkveld fanget på film, med energien i rommet og øyeblikkene som definerte kvelden.",
-      },
-      {
-        client: "Aktiv Eiendomsmegling",
-        project: "Pitch Event",
-        kind: "Eventfilm",
-        context: "Pitchkveld dokumentert med film til intern og ekstern bruk.",
-      },
-      {
-        client: "Nordisk Film Kino",
-        project: "Eventfilm",
-        kind: "Eventfilm",
-        context: "Filmproduksjon for Nordisk Film Kino.",
-      },
-      {
-        client: "Av-og-til",
-        project: "Kampanjearrangement",
-        kind: "Eventfilm",
-        context: "Film for alkovettorganisasjonen Av-og-til.",
-      },
-    ],
+    caseHighlights: [],
     faq: {
       label: "Spørsmål vi ofte får",
       heading: "Før du spør",
       items: [
         {
           q: "Hvor lang blir filmen?",
-          a: "Det kommer an på hva filmen skal gjøre. En hovedfilm lander som regel på ett til tre minutter. Lang nok til å fortelle historien, kort nok til at folk ser den ferdig.",
+          a: "Det avtaler vi i tilbudet ut fra hva filmen skal brukes til. Hovedfilm og korte klipp kan ha ulik lengde.",
         },
         {
           q: "Hva med musikk og rettigheter?",
-          a: "Vi bruker lisensiert musikk som er klarert for kanalene filmen skal brukes i. Bruksrettighetene for selve filmen står tydelig i tilbudet.",
+          a: "Musikk og rettigheter avklares i tilbudet, så filmen kan brukes i kanalene dere trenger.",
         },
         {
           q: "Kan vi få korte klipp til sosiale medier raskt?",
-          a: "Ja. Vertikale kutt kan prioriteres i leveransen, så dere har innhold å publisere mens arrangementet fortsatt er ferskt.",
+          a: "Ja. Vertikale klipp kan prioriteres i leveransen. Fristen avtales i tilbudet.",
         },
         {
           q: "Trenger dere mye utstyr og plass?",
@@ -369,57 +382,7 @@ export const no: Dictionary = {
     title: "Arbeidet, samlet.",
     lead: "Et utvalg av oppdragene våre, sortert etter type fotografering. Fra studio og runway til konferanser, biler og sport.",
     filterAll: "Alle",
-    items: [
-      {
-        client: "Oslo Business Forum",
-        project: "Oslo Business Forum 2026",
-        kind: "Eventfoto",
-        context:
-          "Konferansen dokumentert fra hovedscenen til nettverksområdene og møtene mellom deltakerne.",
-      },
-      {
-        client: "Startuplab",
-        project: "CEO Lunch Roundtable",
-        kind: "Eventfoto",
-        context:
-          "En tett ledersamling dokumentert med samtalene, menneskene og miljøet rundt bordet.",
-      },
-      {
-        client: "Snapchat",
-        project: "Snap Session Frokostmøte",
-        kind: "Eventfoto",
-        context:
-          "Frokostmøte i Oslo for annonsører og byråer, dokumentert fra første foredrag til siste kaffekopp.",
-      },
-      {
-        client: "Slottsfjell",
-        project: "Slottsfjell 2026",
-        kind: "Festivalfoto",
-        context:
-          "Festivaldagene dokumentert med artistene, publikum, lysene og stemningen foran scenen.",
-      },
-      {
-        client: "Startuplab",
-        project: "Summer Pitch Party",
-        kind: "Eventfoto",
-        context:
-          "Pitchene og sommerfesten fanget i en serie som viser både presentasjonene og livet mellom dem.",
-      },
-      {
-        client: "Oslo Business Forum",
-        project: "Partner kick-off 2026",
-        kind: "Eventfoto",
-        context:
-          "Partnerarrangement dokumentert med foredrag, relasjoner og stemningen i rommet.",
-      },
-      {
-        client: "Nordisk Film Kino",
-        project: "Colosseum og Gimle kino",
-        kind: "Interiørfoto",
-        context:
-          "Kinoenes særpreg dokumentert gjennom arkitektur, saler og detaljer fra Colosseum og Gimle.",
-      },
-    ],
+    items: [],
   },
   newsPage: {
     kicker: "Nyheter",
@@ -429,20 +392,23 @@ export const no: Dictionary = {
     entries: [
       {
         tag: "Eventfoto",
-        title: "Snap Session: slik dokumenterer du et frokostmøte uten å forstyrre det",
-        body: "Under frokostmøtet til Snapchat i Oslo jobbet vi langs kantene av rommet, uten blits og timet etter programmet. Resultatet ble bilder der ingen poserer og stemningen er ekte.",
+        title: "Snap Focus: konferansen fra scenen, workshopene og salen",
+        body: "På Snap Focus fotograferte vi scenen, workshopene og salen. Bildene viser foredraget og folkene i rommet.",
       },
       {
         tag: "Eventfilm",
-        title: "Pitchkvelder på film: energien er poenget",
-        body: "To pitchkvelder, for Optiver og Aktiv Eiendomsmegling, lærte oss det samme. Filmen skal ikke gjenfortelle programmet, den skal gjenskape følelsen av å være i rommet.",
+        title: "Eventfilm: stemningen i rommet, ikke bare programmet",
+        body: "En eventfilm skal vise hvordan det var å være der. Vi filmer foredrag, folk og rom, og klipper høydepunkter som kan deles etterpå.",
       },
       {
         tag: "Bak kamera",
-        title: "Derfor lager vi alltid shot list",
-        body: "Kjøreplanen din blir til en konkret liste over øyeblikk som må sikres. Det gir oss ro til å improvisere, for de planlagte bildene er allerede i boks.",
+        title: "Shot list før arrangementet",
+        body: "Før arrangementet går vi gjennom kjøreplanen og lager en shot list over øyeblikkene, personene og detaljene som må sikres.",
       },
     ],
   },
-  ticker: { alt: "Utvalg fra arbeidet vårt" },
+  ticker: {
+    alt: "Utvalg fra arbeidet vårt",
+    scrollLabel: "Bilder fra oppdrag",
+  },
 };

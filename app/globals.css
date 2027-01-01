@@ -2,8 +2,7 @@
 
 /*
   Chen Media design tokens — fra ChenMedia_Brand_Guideline_V1.
-  Display: Garet (self-hostet i public/fonts/garet, koblet i layout.tsx).
-  Brød/labels: Space Mono.
+  Display og brød: Plus Jakarta Sans, lastet i layout.
 */
 /*
   Monokrom palett (svart/hvitt) etter Kais ønske — tokennavnene beholdes så
@@ -102,38 +101,109 @@ body {
   }
 }
 
-/* Rullende fototicker */
+/*
+  Rullende fototicker og logostripe.
+
+  Animasjonen er ren CSS og starter uten JavaScript. Sporet flyttes med
+  translate3d, og innholdet ligger to like kopier etter hverandre, så -50 %
+  lander kopi to der kopi én startet. Klippeboksen har bare overflow: hidden.
+  Stripene pauses ikke ved hover eller trykk.
+
+  Ved redusert bevegelse står animasjonen, kopi to skjules, og stripen kan
+  sveipes eller scrolles vannrett. Da er den ett fokusområde, så piltaster
+  og sveip når fram til bildene og logoene.
+*/
 @keyframes ticker {
   from {
-    transform: translateX(0);
+    -webkit-transform: translate3d(0, 0, 0);
+    transform: translate3d(0, 0, 0);
   }
   to {
-    transform: translateX(-50%);
+    -webkit-transform: translate3d(-50%, 0, 0);
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
+.marquee-viewport {
+  overflow: hidden;
+}
+
+/* Skjult for vanlige besøk. Vises bare ved redusert bevegelse, se under. */
+.marquee-swipe-hint {
+  display: none;
+}
+
+.marquee-viewport:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: -2px;
+}
+
 .ticker-track {
+  -webkit-animation: ticker 46s linear infinite;
   animation: ticker 46s linear infinite;
 }
 
 /*
   Logoveggen ruller på samme keyframes, men egen fart: sporet er kortere enn
   fotostripens, og 46s ville gjort logoene merkbart tregere enn bildene over.
-  Den stopper under musepekeren, ellers er fargen på hover et blinkskudd mot
-  et mål som flytter seg.
 */
 .logo-ticker {
+  -webkit-animation: ticker 40s linear infinite;
   animation: ticker 40s linear infinite;
 }
 
-.logo-ticker:hover {
-  animation-play-state: paused;
-}
-
 @media (prefers-reduced-motion: reduce) {
+  .marquee-viewport {
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+
+  .marquee-viewport::-webkit-scrollbar {
+    display: none;
+  }
+
   .ticker-track,
   .logo-ticker {
+    -webkit-animation: none;
     animation: none;
+  }
+
+  .marquee-copy[aria-hidden="true"] {
+    display: none;
+  }
+
+  .marquee-copy > * {
+    scroll-snap-align: start;
+  }
+
+  /*
+    Høyre kant tones ut, så det synes at stripen fortsetter. Masken ligger
+    bare på når stripen står stille og kan sveipes.
+  */
+  .marquee-viewport {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      #000 0,
+      #000 calc(100% - 2.75rem),
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      #000 0,
+      #000 calc(100% - 2.75rem),
+      transparent 100%
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) and (max-width: 767px),
+  (prefers-reduced-motion: reduce) and (hover: none),
+  (prefers-reduced-motion: reduce) and (pointer: coarse) {
+  .marquee-swipe-hint {
+    display: block;
   }
 }
 

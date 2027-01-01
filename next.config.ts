@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { SHOW_NEWS } from "./lib/public-flags";
 
 /*
   Content-Security-Policy.
@@ -30,7 +31,15 @@ const csp = [
   "img-src 'self' data: blob:",
   "font-src 'self' data:",
   "style-src 'self' 'unsafe-inline'",
-  "script-src 'self' 'unsafe-inline'",
+  /*
+    React bruker eval i utvikling for å gjenskape kallstakker. Uten
+    unsafe-eval hydrerer ikke klientkomponentene, og fanene i kalenderen
+    kan ikke klikkes. Produksjon bruker ikke eval, så det slippes ikke inn
+    der.
+  */
+  process.env.NODE_ENV === "development"
+    ? "script-src 'self' 'unsafe-inline' 'unsafe-eval'"
+    : "script-src 'self' 'unsafe-inline'",
   "connect-src 'self' https://*.supabase.co",
   "upgrade-insecure-requests",
 ].join("; ");
@@ -64,6 +73,9 @@ const supabaseHost = process.env.NEXT_PUBLIC_SUPABASE_URL
   : "*.supabase.co";
 
 const nextConfig: NextConfig = {
+  experimental: {
+    globalNotFound: true,
+  },
   images: {
     remotePatterns: [
       {
@@ -82,11 +94,99 @@ const nextConfig: NextConfig = {
     kjøres før proxy.ts, så språk-rewriten ser bare den nye adressen.
   */
   async redirects() {
+    /*
+      Kategori-nøkler som ikke er URL-en. /fotografering/interior er den
+      kjente 404-en. De andre er samme type avvik (nøkkel eller kortnavn
+      mot ekte slug). Interne lenker bruker slug-en fra lib/photography.ts
+      og lib/video.ts.
+    */
+    const alias = (source: string, destination: string) => [
+      { source, destination, permanent: true as const },
+      { source: `/en${source}`, destination: `/en${destination}`, permanent: true as const },
+    ];
+
     return [
       { source: "/eventfoto", destination: "/fotografering/event", permanent: true },
       { source: "/en/eventfoto", destination: "/en/fotografering/event", permanent: true },
       { source: "/eventfilm", destination: "/videoproduksjon", permanent: true },
       { source: "/en/eventfilm", destination: "/en/videoproduksjon", permanent: true },
+      ...alias("/fotografering/interior", "/fotografering/interior-og-eiendom"),
+      ...alias("/fotografering/fashion", "/fotografering/fashion-og-ecommerce"),
+      ...alias("/fotografering/studio", "/fotografering/kampanje-og-studio"),
+      ...alias("/videoproduksjon/event", "/videoproduksjon/eventfilm"),
+      ...alias("/videoproduksjon/innhold", "/videoproduksjon/merkevarefilm"),
+      {
+        source: "/videoproduksjon/innholdsproduksjon",
+        destination: "/videoproduksjon/merkevarefilm",
+        statusCode: 301,
+      },
+      {
+        source: "/en/videoproduksjon/innholdsproduksjon",
+        destination: "/en/videoproduksjon/merkevarefilm",
+        statusCode: 301,
+      },
+      ...alias("/videoproduksjon/mat", "/videoproduksjon/mat-og-drikke"),
+      { source: "/privacy", destination: "/personvern", permanent: true },
+      { source: "/en/personvern", destination: "/en/privacy", permanent: true },
+      ...(SHOW_NEWS
+        ? [
+            { source: "/news", destination: "/nyheter", permanent: true },
+            { source: "/en/nyheter", destination: "/en/news", permanent: true },
+          ]
+        : [
+            { source: "/news", destination: "/", permanent: false },
+            { source: "/nyheter", destination: "/", permanent: false },
+            { source: "/en/news", destination: "/en", permanent: false },
+            { source: "/en/nyheter", destination: "/en", permanent: false },
+          ]),
+      /*
+        Gamle Squarespace-adresser. chenphoto.space og chenmedia.no sendte
+        undersidene videre med samme sti.
+      */
+      { source: "/contact", destination: "/#kontakt", statusCode: 301 },
+      { source: "/about", destination: "/#om", statusCode: 301 },
+      { source: "/selected-clients", destination: "/prosjekter", statusCode: 301 },
+      { source: "/events", destination: "/fotografering/event", statusCode: 301 },
+      { source: "/cars", destination: "/fotografering/bil", statusCode: 301 },
+      { source: "/portraits", destination: "/fotografering/kampanje-og-studio", statusCode: 301 },
+      { source: "/audi-q7", destination: "/fotografering/bil", statusCode: 301 },
+      { source: "/audi-etron", destination: "/fotografering/bil", statusCode: 301 },
+      { source: "/hongqi-ehs9", destination: "/fotografering/bil", statusCode: 301 },
+      { source: "/marcusbil", destination: "/fotografering/bil", statusCode: 301 },
+      { source: "/new-gallery-2", destination: "/fotografering/event", statusCode: 301 },
+      { source: "/oslo-business-forum-2022", destination: "/fotografering/event", statusCode: 301 },
+      { source: "/mfo-kanalbattle-2022", destination: "/fotografering/event", statusCode: 301 },
+      { source: "/black-lives-matter-demonstrasjon-oslo-2020", destination: "/fotografering/event", statusCode: 301 },
+      { source: "/lga-sommerfest-2019", destination: "/fotografering/event", statusCode: 301 },
+      { source: "/lanseringsfest-1054-entertainement", destination: "/fotografering/event", statusCode: 301 },
+      { source: "/mangfoldsledelse-2018", destination: "/fotografering/event", statusCode: 301 },
+      { source: "/venture-cup-2018-oslo-local-finale", destination: "/fotografering/event", statusCode: 301 },
+      { source: "/matoma-one-in-a-million-documentary-premiere", destination: "/fotografering/event", statusCode: 301 },
+      { source: "/science-for-society", destination: "/fotografering/event", statusCode: 301 },
+      { source: "/sensibel-panasound-intimkonsert", destination: "/fotografering/event", statusCode: 301 },
+      { source: "/opplevoslo2018-oslo-bymiljetaten", destination: "/fotografering/event", statusCode: 301 },
+      { source: "/oslo-bymiljetaten", destination: "/fotografering/event", statusCode: 301 },
+      { source: "/festival-uten-navn-2019", destination: "/fotografering/event", statusCode: 301 },
+      { source: "/hvalstrandfestivalen-2019", destination: "/fotografering/event", statusCode: 301 },
+      { source: "/pepsi-max-x-yafestivalen-ringnes-as", destination: "/fotografering/event", statusCode: 301 },
+      { source: "/start-challenge", destination: "/fotografering/event", statusCode: 301 },
+      { source: "/awan-the-plus-runway-show-2022", destination: "/fotografering/fashion-og-ecommerce", statusCode: 301 },
+      { source: "/nmwushu2018", destination: "/fotografering/sport", statusCode: 301 },
+      { source: "/asif-portrait", destination: "/fotografering/kampanje-og-studio", statusCode: 301 },
+      { source: "/asif-fazli-portrait", destination: "/fotografering/kampanje-og-studio", statusCode: 301 },
+      { source: "/iselin-angelika-tale-portrait", destination: "/fotografering/kampanje-og-studio", statusCode: 301 },
+      { source: "/jasmin-portrait", destination: "/fotografering/kampanje-og-studio", statusCode: 301 },
+      { source: "/turab-awan", destination: "/fotografering/kampanje-og-studio", statusCode: 301 },
+      { source: "/new-gallery", destination: "/prosjekter", statusCode: 301 },
+      { source: "/new-gallery-1", destination: "/prosjekter", statusCode: 301 },
+      { source: "/aker-brygge-by-day", destination: "/prosjekter", statusCode: 301 },
+      { source: "/aker-brygge-by-night", destination: "/prosjekter", statusCode: 301 },
+      { source: "/golden-hour-frognerfrognerparken", destination: "/prosjekter", statusCode: 301 },
+      { source: "/london-january-2018", destination: "/prosjekter", statusCode: 301 },
+      { source: "/stre-july-2018", destination: "/prosjekter", statusCode: 301 },
+      { source: "/opera-sunny-shoot", destination: "/prosjekter", statusCode: 301 },
+      { source: "/smoke-effects", destination: "/prosjekter", statusCode: 301 },
+      { source: "/stilyagi-team-shoot", destination: "/prosjekter", statusCode: 301 },
     ];
   },
 };

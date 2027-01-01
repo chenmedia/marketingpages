@@ -1,4 +1,4 @@
-import { obfPhoto, photo } from "@/lib/images/defaults";
+import { obfPhoto } from "@/lib/images/defaults";
 import {
   HUB_IMAGES,
   PHOTO_CATEGORIES,
@@ -14,11 +14,17 @@ import {
 import {
   VIDEO_CATEGORIES,
   VIDEO_PROJECTS,
+  publicVideoProjectsIn,
   videoCategorySlot,
   videoPosterFallback,
   videoPosterSlot,
-  videoProjectsIn,
 } from "@/lib/video";
+import {
+  CONTENT_AREAS,
+  contentHeroSlot,
+  contentImage,
+  contentTileSlot,
+} from "@/lib/content";
 
 /*
   Hver bildeflate på nettsiden har et navn. Navnet er kontrakten mellom
@@ -46,6 +52,8 @@ export type SlotDef = {
   fallback: string;
   /** Alt-tekst til fallback-bildet. Byttes med bildet. */
   fallbackAlt: string;
+  /** Engelsk alt-tekst når den skiller seg fra den norske. */
+  fallbackAltEn?: string;
   /** Kun hero-polaroidene viser bildetekst */
   hasCaption?: boolean;
   /** Rent dekorativ flate: alt="" og aria-hidden */
@@ -63,16 +71,54 @@ export type SlotDef = {
 function fromImage(ref: ReturnType<typeof imageRef>) {
   return ref
     ? { fallback: ref.src, fallbackAlt: ref.alt.no, fallbackFocal: ref.focal }
-    : { fallback: photo.lightshow, fallbackAlt: "Bilde fra et oppdrag" };
+    : { fallback: obfPhoto.exhibition, fallbackAlt: "Oslo Business Forum" };
 }
 
+function fromImageBoth(ref: ReturnType<typeof imageRef>) {
+  return ref
+    ? {
+        fallback: ref.src,
+        fallbackAlt: ref.alt.no,
+        fallbackAltEn: ref.alt.en,
+        fallbackFocal: ref.focal,
+      }
+    : { fallback: obfPhoto.exhibition, fallbackAlt: "Oslo Business Forum" };
+}
+
+const CONTENT_SLOTS: SlotDef[] = [
+  {
+    slot: "innhold-hero",
+    group: "Innholdsproduksjon, oversikt",
+    label: "Toppbilde",
+    ratio: "4:5",
+    ...fromImageBoth(contentImage(["handmadedresses", 1])),
+  },
+  ...CONTENT_AREAS.flatMap((area) => [
+    {
+      slot: contentTileSlot(area),
+      group: "Innholdsproduksjon, områder",
+      label: area.title.no,
+      ratio: "3:2",
+      ...fromImageBoth(contentImage(area.tile)),
+    },
+    {
+      slot: contentHeroSlot(area),
+      group: "Innholdsproduksjon, områder",
+      label: `${area.title.no}, toppbilde`,
+      ratio: "4:5",
+      ...fromImageBoth(contentImage(area.hero)),
+    },
+  ]),
+];
+
 /*
-  Plakatene til filmene. Standardbildet er lånt fra et fotooppdrag, derfor
-  «midlertidig» i etiketten, til et ekte stillbilde fra filmen er lastet opp.
+  Plakatene til filmene. Når filmen har sitt eget stillbilde, brukes det.
+  Ellers er standardbildet lånt fra et fotooppdrag, og etiketten sier
+  «midlertidig» til et stillbilde fra filmen er lastet opp.
 */
 const VIDEO_SLOTS: SlotDef[] = [
   ...VIDEO_CATEGORIES.map((category) => {
-    const first = videoProjectsIn(category.key)[0];
+    const first = publicVideoProjectsIn(category.key).find((project) => project.poster);
     return {
       slot: videoCategorySlot(category),
       group: "Videoproduksjon, kategorier",
@@ -84,7 +130,7 @@ const VIDEO_SLOTS: SlotDef[] = [
   ...VIDEO_PROJECTS.map((project) => ({
     slot: videoPosterSlot(project),
     group: "Videoproduksjon, filmplakater",
-    label: `${project.client}, ${project.project.no} (midlertidig bilde)`,
+    label: `${project.client}, ${project.project.no}${project.ownPoster ? "" : " (midlertidig bilde)"}`,
     ratio: "16:9",
     ...fromImage(videoPosterFallback(project)),
   })),
@@ -106,13 +152,13 @@ const PHOTO_SLOTS: SlotDef[] = [
     ...fromImage(imageRef(ref[0], ref[1])),
   })),
   ...PHOTO_CATEGORIES.map((category) => {
-    const first = projectsIn(category.key)[0];
+    const first = projectsIn(category.key).find((project) => project.rightsCleared);
     return {
       slot: categorySlot(category),
       group: "Fotografering, kategorier",
       label: category.title.no,
       ratio: "3:2",
-      ...fromImage(first ? imageRef(first.id, 1) : undefined),
+      ...fromImage(first ? imageRef(first.id, 1) : imageRef("obf", 1)),
     };
   }),
   ...PHOTO_CATEGORIES.map((category) => ({
@@ -136,34 +182,47 @@ const PHOTO_SLOTS: SlotDef[] = [
 ];
 
 export const SLOTS: SlotDef[] = [
-  // Forsiden, hero
+  // Forsiden, åpningsbilde. Mennesker og rom i samme utsnitt.
+  {
+    slot: "hero-wide",
+    group: "Forsiden, hero",
+    label: "Åpningsbilde",
+    ratio: "bred",
+    fallback: "/portfolio/event/obf-1.webp",
+    fallbackAlt: "Panelsamtale på scenen under Oslo Business Forum foran en fullsatt sal",
+    fallbackFocal: [0.45, 0.55],
+  },
   {
     slot: "hero-1",
     group: "Forsiden, hero",
     label: "Polaroid 1",
-    ratio: "4:5",
-    fallback: photo.meetCrowd,
-    fallbackAlt: "Artist strekker hånden ut mot publikum under konsert",
+    ratio: "3:2",
+    fallback: "/portfolio/event/slottsfjell-3.webp",
+    fallbackAlt: "Stort festivalpublikum foran Slottsfjell-skiltet med grønne trær bak",
+    fallbackAltEn: "Large festival crowd in front of the Slottsfjell sign with green trees behind",
+    fallbackFocal: [0.5, 0.55],
     hasCaption: true,
   },
   {
     slot: "hero-2",
     group: "Forsiden, hero",
     label: "Polaroid 2",
-    ratio: "4:3",
-    // Oslo Proptech Summit, Glasshallen sett ovenfra
-    fallback: "/portfolio/event/ops-hero.webp",
-    fallbackAlt: "Fullsatt Glasshallen under Oslo Proptech Summit, sett ovenfra mot scenen",
-    fallbackFocal: [0.5, 0.55],
+    ratio: "3:2",
+    fallback: "/portfolio/startuplab-oiw/startuplab-oiw-1.webp",
+    fallbackAlt: "Fullsatt sal og balkong under et arrangement i Oslo Innovation Week",
+    fallbackAltEn: "A full hall and balcony during an event at Oslo Innovation Week",
+    fallbackFocal: [0.5, 0.45],
     hasCaption: true,
   },
   {
     slot: "hero-3",
     group: "Forsiden, hero",
     label: "Polaroid 3",
-    ratio: "4:5",
-    fallback: photo.redbull,
-    fallbackAlt: "Merkevareaktivering med publikum rundt",
+    ratio: "3:2",
+    fallback: "/portfolio/event/obf-2.webp",
+    fallbackAlt: "Foredragsholder gestikulerer på scenen foran skjermen med ordet «Leadership»",
+    fallbackAltEn: "A speaker gesturing on stage in front of a screen with the word “Leadership”",
+    fallbackFocal: [0.5, 0.45],
     hasCaption: true,
   },
 
@@ -173,27 +232,40 @@ export const SLOTS: SlotDef[] = [
     group: "Forsiden, tjenester",
     label: "Tjenestekort 1, Fotografering",
     ratio: "3:2",
-    // Snap Focus i Vulkan Arena: scene, lys og publikum i ett bilde
-    ...fromImage(imageRef("snap-focus", 1)),
+    fallback: "/portfolio/event/snap-focus-1.webp",
+    fallbackAlt: "Snapchat-scene med gule lyskastere og statistikk på storskjerm foran fullt publikum på Vulkan Arena",
+    fallbackAltEn: "Snapchat stage with yellow light beams and stats on the big screen in front of a full audience at Vulkan Arena",
+    fallbackFocal: [0.52, 0.45],
   },
   {
     slot: "tjeneste-2",
     group: "Forsiden, tjenester",
     label: "Tjenestekort 2, Videoproduksjon",
     ratio: "3:2",
-    // Bak kamera under et intervjuopptak: viser crewet i arbeid
     fallback: "/portfolio/video/intervju-opptak.webp",
     fallbackAlt: "Videokamera på stativ foran et intervju med tre personer i et opplyst studio",
-    fallbackFocal: [0.55, 0.6],
+    fallbackAltEn: "Video camera on a tripod in front of an interview with three people in a lit studio",
+    fallbackFocal: [0.55, 0.55],
+  },
+  {
+    slot: "tjeneste-innhold",
+    group: "Forsiden, tjenester",
+    label: "Tjenestekort, Innholdsproduksjon",
+    ratio: "3:2",
+    fallback: "/portfolio/hospitality/mr-fish-sushi-oppdekking.webp",
+    fallbackAlt: "To kokker i svart legger ut sushi på grønne blader på et langt bord",
+    fallbackAltEn: "Two chefs in black arranging sushi on green leaves along a long table",
+    fallbackFocal: [0.5, 0.5],
   },
   {
     slot: "tjeneste-3",
     group: "Forsiden, tjenester",
     label: "Tjenestekort 3, Digital markedsføring",
     ratio: "3:2",
-    // Via Vika, bentoboks ovenfra: matinnhold i reklamestil
     fallback: "/portfolio/hospitality/via-vika-bento.webp",
     fallbackAlt: "Bentoboks med sushi, laks, edamame og soyasaus sett ovenfra",
+    fallbackAltEn: "Bento box with sushi, salmon, edamame and soy sauce seen from above",
+    fallbackFocal: [0.5, 0.5],
   },
 
   // Forsiden, leveranse
@@ -202,57 +274,129 @@ export const SLOTS: SlotDef[] = [
     group: "Forsiden, leveranse",
     label: "Hovedbilde",
     ratio: "4:3",
-    fallback: obfPhoto.exhibition,
-    fallbackAlt: "Lyst messeområde med Oslo Business Forum-profilering",
+    fallback: "/portfolio/obf-2026/obf-2026-1.webp",
+    fallbackAlt: "Fullsatt inngangshall med rød løper under Oslo Business Forum",
+    fallbackAltEn: "A packed entrance hall with a red carpet at Oslo Business Forum",
+    fallbackFocal: [0.45, 0.5],
   },
   {
     slot: "leveranse-some",
     group: "Forsiden, leveranse",
     label: "Utsnitt til sosiale medier",
     ratio: "9:16",
-    fallback: obfPhoto.branding,
-    fallbackAlt: "Navnebånd med Oslo Business Forum-profilering",
+    fallback: "/portfolio/obf-2026/obf-2026-4.webp",
+    fallbackAlt: "Smilende foredragsholder på scenen mot blå bakgrunn",
+    fallbackAltEn: "A smiling speaker on stage against a blue background",
+    fallbackFocal: [0.55, 0.3],
   },
   {
     slot: "leveranse-web",
     group: "Forsiden, leveranse",
     label: "Utsnitt til web",
     ratio: "16:9",
-    fallback: obfPhoto.redCarpet,
-    fallbackAlt: "Gjester ankommer Oslo Business Forum langs den røde løperen",
+    fallback: "/portfolio/obf-2026/obf-2026-9.webp",
+    fallbackAlt: "To personer i samtale på hovedscenen under Oslo Business Forum",
+    fallbackAltEn: "Two people in conversation on the main stage at Oslo Business Forum",
+    fallbackFocal: [0.5, 0.5],
   },
   {
     slot: "leveranse-trykk",
     group: "Forsiden, leveranse",
     label: "Utsnitt til trykk",
     ratio: "A4 (1:1,41)",
-    fallback: obfPhoto.entrance,
-    fallbackAlt: "To gjester tar en selfie ved inngangen til Oslo Business Forum",
+    fallback: "/portfolio/obf-2026/obf-2026-10.webp",
+    fallbackAlt: "Oslo Business Forum-logoen lyser over publikum i hovedsalen",
+    fallbackAltEn: "The Oslo Business Forum logo lit up above the audience in the main hall",
+    fallbackFocal: [0.5, 0.5],
   },
 
-  // Forsiden, arbeidet vårt
-  ...[1, 2, 3, 4].map((n) => ({
-    slot: `arbeid-${n}`,
+  // Forsiden, arbeidet vårt: bildevegg med åtte fliser, fagområde stort og kunde under
+  ...(
+    [
+      {
+        label: "Flis 1, Eventfotografering, Startuplab · Oslo Innovation Week",
+        ratio: "liggende, stor (ca. 4:3)",
+        fallback: "/portfolio/startuplab-oiw/startuplab-oiw-4.webp",
+        fallbackAlt: "Mingling i expo-området under Oslo Innovation Week",
+        fallbackAltEn: "Networking in the expo area during Oslo Innovation Week",
+        fallbackFocal: [0.5, 0.5],
+      },
+      {
+        label: "Flis 2, Konsert og festival, Slottsfjell 2026",
+        ratio: "liggende, bred (ca. 2,6:1)",
+        fallback: "/portfolio/event/slottsfjell-2026-publikum.webp",
+        fallbackAlt: "Bandet står arm i arm på scenen og ser ut over et fullsatt publikum i rosa lys",
+        fallbackAltEn: "The band stands arm in arm on stage, looking out over a packed audience in pink light",
+        fallbackFocal: [0.5, 0.7],
+      },
+      {
+        label: "Flis 3, Portrett, Oslo Business Region",
+        ratio: "liggende (ca. 4:3)",
+        fallback: "/portfolio/obr-laiout/obr-laiout-3.webp",
+        fallbackAlt: "Portrett av en smilende mann i hvit høyhalset genser foran en moderne bygning",
+        fallbackAltEn: "Portrait of a smiling man in a white turtleneck in front of a modern building",
+        fallbackFocal: [0.5, 0.25],
+      },
+      {
+        label: "Flis 4, Motefotografering, Shaping New Tomorrow",
+        ratio: "liggende (ca. 4:3)",
+        fallback: "/portfolio/fashion/shaping-new-tomorrow-1.webp",
+        fallbackAlt: "Mann i hvit langermet genser sitter på en steinsokkel i lavt kveldslys",
+        fallbackAltEn: "Man in a white long-sleeve top sitting on a stone plinth in low evening sun",
+        fallbackFocal: [0.5, 0.3],
+      },
+      {
+        label: "Flis 5, Bilfotografering, Voyah",
+        ratio: "liggende (ca. 4:3)",
+        fallback: "/portfolio/voyah-forde/voyah-forde-4.webp",
+        fallbackAlt: "Svart Voyah SUV parkert ved fjorden på turen til Førde",
+        fallbackAltEn: "Black Voyah SUV parked by the fjord on the trip to Førde",
+        fallbackFocal: [0.6, 0.6],
+      },
+      {
+        label: "Flis 6, Interiørfotografering, Nordisk Film Kino, Colosseum",
+        ratio: "liggende (ca. 4:3)",
+        fallback: "/portfolio/interior/nfk-colosseum-1.webp",
+        fallbackAlt: "Kinosalen på Colosseum med røde seterader under kuppeltaket, der et stort øye er projisert",
+        fallbackAltEn: "The Colosseum cinema auditorium with rows of red seats beneath the domed ceiling, where a large eye is projected",
+        fallbackFocal: [0.45, 0.5],
+      },
+      {
+        label: "Flis 7, Sportsfotografering, OBOS · Summer League 3x3",
+        ratio: "liggende (ca. 4:3)",
+        fallback: "/portfolio/sport/obos-3x3-1.webp",
+        fallbackAlt: "Basketballspiller driver mot kurven forbi forsvarer på utendørsbane med OBOS-flagg",
+        fallbackAltEn: "Basketball player driving past a defender on an outdoor court lined with OBOS flags",
+        fallbackFocal: [0.5, 0.35],
+      },
+      {
+        label: "Flis 8, Film, ODA Network",
+        ratio: "liggende (ca. 4:3)",
+        fallback: "/portfolio/video/oda-vinnerfilm-kristine.webp",
+        fallbackAlt: "Tittelkort fra ODA-vinnerfilmen med ODA Network-logoen mot rød og lilla bakgrunn",
+        fallbackAltEn: "Title card from the ODA winning film with the ODA Network logo on a red and purple background",
+        fallbackFocal: [0.5, 0.5],
+      },
+    ] as const
+  ).map((tile, i) => ({
+    slot: `arbeid-${i + 1}`,
     group: "Forsiden, arbeidet vårt",
-    label: `Prosjektkort ${n}`,
-    ratio: "4:3",
-    fallback: [photo.meetCrowd, photo.epicStage, photo.redbull, photo.festivalLife][n - 1],
-    fallbackAlt: [
-      "Artist møter publikum foran scenen",
-      "Scenen sett bakfra med fullt publikum",
-      "Merkevareaktivering med kø av gjester",
-      "Festivalområdet med folk ved bordene",
-    ][n - 1],
+    ...tile,
   })),
 
-  // Forsiden, om oss
+  /*
+    Forsiden, om oss. Ikke bruk karpeworld-karpe-vocalist.jpg her.
+    Det er en artist, ikke Kai. Bildet hører hjemme i KarpeWorld-casen.
+  */
   {
     slot: "om-portrett",
     group: "Forsiden, om oss",
-    label: "Portrett av Kai",
-    ratio: "4:5",
-    fallback: photo.vocalist,
-    fallbackAlt: "Kai Chen, portrett",
+    label: "Kai Chen på jobb i «Hvem er Chen Media»",
+    ratio: "3:4",
+    fallback: "/images/team/kai-obf-to-kameraer.webp",
+    fallbackAlt: "Kai Chen i dress med to kameraer og adgangskort på Oslo Business Forum",
+    fallbackAltEn: "Kai Chen in a suit with two cameras and an event badge at Oslo Business Forum",
+    fallbackFocal: [0.48, 0.5],
   },
 
   // Forsiden, publikum: ett bilde per målgruppe, valgt så bildet viser det tittelen sier
@@ -261,29 +405,40 @@ export const SLOTS: SlotDef[] = [
     group: "Forsiden, publikum",
     label: "Målgruppe 1, Konferanser og fagdager",
     ratio: "4:3",
-    ...fromImage(imageRef("obf", 1)),
+    fallback: "/portfolio/snap-session-carls/snap-session-carls-3.webp",
+    fallbackAlt: "Foredragsholder på scenen foran publikum under Snap Session",
+    fallbackAltEn: "A speaker on stage in front of the audience at Snap Session",
+    fallbackFocal: [0.55, 0.4],
   },
   {
     slot: "publikum-2",
     group: "Forsiden, publikum",
     label: "Målgruppe 2, Firmaevents og fester",
     ratio: "4:3",
-    ...fromImage(imageRef("via-vika", 3)),
+    fallback: "/portfolio/event/obf-vip-kveld.webp",
+    fallbackAlt: "Fullt festlokale med discokule og lilla lys under VIP-kvelden til Oslo Business Forum",
+    fallbackAltEn: "A packed party venue with a disco ball and purple light during the Oslo Business Forum VIP evening",
+    fallbackFocal: [0.5, 0.5],
   },
   {
     slot: "publikum-3",
     group: "Forsiden, publikum",
     label: "Målgruppe 3, Lanseringer og merkevarer",
     ratio: "4:3",
-    ...fromImage(imageRef("nio-foma", 1)),
+    fallback: "/portfolio/bil/nio-foma-1.webp",
+    fallbackAlt: "Blå NIO EL7 elbil utstilt i lyst showroom i NIO House mens gjester snakker i bakgrunnen",
+    fallbackAltEn: "Blue NIO EL7 electric SUV on display in the bright NIO House showroom as guests talk in the background",
+    fallbackFocal: [0.4, 0.55],
   },
   {
     slot: "publikum-4",
     group: "Forsiden, publikum",
     label: "Målgruppe 4, Byråer og organisasjoner",
     ratio: "4:3",
-    // Ikke ops-hero: det bildet er allerede polaroid 2 øverst på siden
-    ...fromImage(imageRef("snap-focus", 2)),
+    fallback: "/portfolio/osloco-careerd/osloco-careerd-4.webp",
+    fallbackAlt: "Mingling under Oslo&Co Career Day",
+    fallbackAltEn: "Networking at Oslo&Co Career Day",
+    fallbackFocal: [0.5, 0.45],
   },
 
   // Fotostripen
@@ -293,24 +448,34 @@ export const SLOTS: SlotDef[] = [
     label: `Ramme ${n}`,
     ratio: "liggende",
     fallback: [
-      photo.epicStage,
-      photo.ringnesImsdal,
-      photo.vocalist,
-      photo.festivalLife,
-      photo.lightshow,
-      photo.meetCrowd,
-      photo.redbull,
-      photo.crewLogistics,
+      "/portfolio/snap-session-carls/snap-session-carls-4.webp",
+      "/portfolio/startuplab-oiw/startuplab-oiw-4.webp",
+      "/portfolio/osloco-careerd/osloco-careerd-3.webp",
+      "/portfolio/snap-session-carls/snap-session-carls-5.webp",
+      "/portfolio/mfo-styret-2026/mfo-styret-2026-1.webp",
+      "/portfolio/bil/nio-foma-4.webp",
+      "/portfolio/interior/via-vika-2.webp",
+      "/portfolio/bil/hongqi-1.webp",
     ][n - 1],
     fallbackAlt: [
-      "Scenen og publikum i skumring",
-      "Merkevareaktivering med produkt i hånd",
-      "Vokalist på scenen",
-      "Festivalområdet",
-      "Lysshow over publikum",
-      "Artist møter publikum",
-      "Aktivering med skumbasseng",
-      "Crew og produksjon i arbeid",
+      "Fullsatt sal sett ovenfra under Snap Session på Carls",
+      "Mingling i expo-området under Oslo Innovation Week",
+      "Panelsamtale under Oslo&Co Career Day",
+      "Salen før start, med Snapchat på storskjermen",
+      "Gruppebilde av MFOs styre på en takterrasse",
+      "Publikum sitter på trappen under NIO-logoen og følger med på foredrag",
+      "Full mathall med gjester ved lange trebord under hengende planter og lyslenker",
+      "Hvit Hongqi EHS7 elbil parkert på brostein foran mørk bygning med trær",
+    ][n - 1],
+    fallbackAltEn: [
+      "A full room seen from above during Snap Session at Carls",
+      "Networking in the expo area during Oslo Innovation Week",
+      "Panel discussion at Oslo&Co Career Day",
+      "The room before the start, with Snapchat on the big screen",
+      "Group portrait of the MFO board on a rooftop terrace",
+      "Audience seated on the staircase beneath the NIO logo listening to a talk",
+      "Packed food hall with guests at long wooden tables under hanging plants and string lights",
+      "White Hongqi EHS7 electric SUV parked on cobblestones in front of a dark building with trees",
     ][n - 1],
   })),
 
@@ -320,17 +485,19 @@ export const SLOTS: SlotDef[] = [
     group: "Kontaktseksjonen",
     label: "Bakgrunn",
     ratio: "fri",
-    fallback: photo.epicStage,
+    fallback: "/portfolio/rebus/rebus-1.webp",
     fallbackAlt: "",
     decorative: true,
   },
   {
     slot: "kontakt-portrett",
     group: "Kontaktseksjonen",
-    label: "Portrett",
+    label: "Kai Chen bak kulissene",
     ratio: "fri",
-    fallback: photo.meetCrowd,
-    fallbackAlt: "Kai Chen bak kamera under et oppdrag",
+    fallback: "/images/team/kai-bak-kulissene-obf.webp",
+    fallbackAlt: "Kai Chen bak kulissene på Oslo Business Forum",
+    fallbackAltEn: "Kai Chen behind the scenes at Oslo Business Forum",
+    fallbackFocal: [0.52, 0.4],
   },
 
   /*
@@ -342,12 +509,13 @@ export const SLOTS: SlotDef[] = [
     group: "Videoproduksjon, oversikt",
     label: "Toppbilde",
     ratio: "bred",
-    fallback: photo.epicStage,
-    fallbackAlt: "Stillbilde fra eventfilm, scene og publikum",
+    fallback: "/portfolio/event/obf-2.webp",
+    fallbackAlt: "Hovedscenen under Oslo Business Forum",
   },
 
   ...PHOTO_SLOTS,
   ...VIDEO_SLOTS,
+  ...CONTENT_SLOTS,
 ];
 
 export const SLOT_BY_KEY = new Map(SLOTS.map((s) => [s.slot, s]));

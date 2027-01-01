@@ -9,8 +9,13 @@ const FADE_MS = 300;
 /*
   Aksentordet i heroen, med ord som byttes i fast rekkefølge.
 
-  Serveren og brukere med redusert bevegelse ser bare første ord. Krusedullen
-  følger ordets bredde, siden spennet er inline-block rundt ordet.
+  Alle ordene ligger usynlig i samme rute, så bredden følger det lengste
+  ordet og linjen ikke hopper når ordet byttes. Ordene er presentasjon:
+  H1-en har én fast setning, så skjermlesere ikke får hele ordlisten.
+
+  Serveren og brukere med redusert bevegelse ser bare første ord.
+  Streken ligger i det synlige ordet, så den følger ordets bredde og
+  tones ut sammen med ordet.
 */
 export default function RotatingWord({ words }: { words: readonly string[] }) {
   const [index, setIndex] = useState(0);
@@ -18,7 +23,8 @@ export default function RotatingWord({ words }: { words: readonly string[] }) {
 
   useEffect(() => {
     if (words.length < 2) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (motion.matches) return;
 
     let swap: ReturnType<typeof setTimeout> | undefined;
     const tick = setInterval(() => {
@@ -36,15 +42,21 @@ export default function RotatingWord({ words }: { words: readonly string[] }) {
   }, [words.length]);
 
   return (
-    <span className="relative inline-block">
+    <span aria-hidden className="relative inline-grid justify-items-start pb-[0.7em]">
+      {words.map((word) => (
+        <span key={word} aria-hidden className="invisible col-start-1 row-start-1">
+          {word}
+        </span>
+      ))}
       <span
-        className={`inline-block transition-[opacity,transform] duration-300 ease-out ${
+        aria-hidden
+        className={`relative col-start-1 row-start-1 transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none ${
           visible ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"
         }`}
       >
         {words[index]}
+        <Underline className="pointer-events-none absolute left-0 top-[calc(100%+0.16em)] w-full text-ink opacity-60" />
       </span>
-      <Underline className="absolute -bottom-4 left-0 h-3.5 w-full text-ink opacity-60" />
     </span>
   );
 }

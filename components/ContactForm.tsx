@@ -1,10 +1,18 @@
 "use client";
 
 import { useActionState, useEffect, useRef } from "react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { publicPath } from "@/lib/i18n";
 import type { Dictionary, Locale } from "@/lib/i18n";
+import { contactEmail, privacyPath } from "@/lib/site";
 import { submitEnquiry, type EnquiryState } from "@/app/[locale]/actions";
+
+export type ContactFormFields = {
+  message: string;
+  messageHint: string;
+  messagePh: string;
+};
 
 /*
   Skjemakort à la TONs kontaktseksjon: eget kort med skygge, TON-feltstil,
@@ -15,7 +23,10 @@ import { submitEnquiry, type EnquiryState } from "@/app/[locale]/actions";
   embed-snutt: den tegner sitt eget skjema og ville byttet ut designet her, i
   tillegg til å bryte script-src og connect-src i next.config.ts.
 
-  Vanlig <form action>, så skjemaet virker også uten JavaScript.
+  Vanlig <form method="POST">, så skjemaet virker også uten JavaScript.
+  action="" er Next sin Server Action: posten går til samme URL med
+  action-id i skjulte felt, ikke til et manglende endepunkt. Lagring krever
+  Supabase. Uten den får den besøkende feilmeldingen og e-postlenken under.
 */
 /*
   Hvor besøket startet, fanget ved første sidevisning i fanen.
@@ -59,11 +70,17 @@ function firstTouch(): string {
 export default function ContactForm({
   dict,
   locale,
+  fields,
 }: {
   dict: Dictionary;
   locale: Locale;
+  /** Overstyrer meldingsfeltet på tjenestesider. Forsiden bruker ordboken. */
+  fields?: ContactFormFields;
 }) {
   const { form } = dict.contact;
+  const messageLabel = fields?.message ?? form.message;
+  const messageHint = fields?.messageHint ?? form.messageHint;
+  const messagePh = fields?.messagePh ?? form.messagePh;
   const [state, action, pending] = useActionState<EnquiryState, FormData>(
     submitEnquiry,
     {}
@@ -89,14 +106,14 @@ export default function ContactForm({
   const sourcePath = publicPath(usePathname());
 
   const card =
-    "flex h-full flex-col gap-4 rounded-2xl border border-cream/15 bg-cream/5 p-8 shadow-2xl shadow-black/40";
+    "flex h-full flex-col gap-4 rounded-2xl border border-cream/[0.12] bg-ink/80 p-8 shadow-2xl shadow-black/40 backdrop-blur-md";
 
   const field =
     "w-full rounded-lg border border-cream/20 bg-cream/10 px-4 py-3 text-sm text-cream placeholder:text-sand focus:border-transparent focus:outline-none focus:ring-2 focus:ring-cream";
 
   if (state.ok) {
     return (
-      <div className={`${card} items-center justify-center text-center`}>
+      <div id="kontaktskjema" role="status" className={`${card} items-center justify-center text-center`}>
         <p className="text-2xl" aria-hidden="true">
           <span className="text-green-400">✓</span>
         </p>
@@ -107,7 +124,7 @@ export default function ContactForm({
   }
 
   return (
-    <form action={action} className={card}>
+    <form id="kontaktskjema" action={action} className={card}>
       <input type="hidden" name="locale" value={locale} />
       <input type="hidden" name="sourcePath" value={sourcePath} />
       <input type="hidden" name="renderedAt" ref={renderedAt} defaultValue="" />
@@ -161,15 +178,15 @@ export default function ContactForm({
       </div>
       <div className="flex min-h-[120px] flex-1 flex-col">
         <label htmlFor="contact-message" className="mb-1.5 block text-sm font-medium text-cream">
-          {form.message}{" "}
-          <span className="text-sand">{form.messageHint}</span>
+          {messageLabel}{" "}
+          <span className="text-sand">{messageHint}</span>
         </label>
         <textarea
           id="contact-message"
           name="message"
           required
           maxLength={5000}
-          placeholder={form.messagePh}
+          placeholder={messagePh}
           className={`${field} flex-1 resize-none`}
         />
       </div>
@@ -230,15 +247,20 @@ export default function ContactForm({
         {pending ? form.sending : `${form.submit} →`}
       </button>
 
-      <p className="text-center text-xs text-sand">{form.privacy}</p>
+      <p className="text-center text-xs text-sand">
+        {form.privacy}{" "}
+        <Link href={privacyPath(locale)} className="underline transition-colors hover:text-cream">
+          {locale === "no" ? "Les personvernerklæringen." : "Read the privacy policy."}
+        </Link>
+      </p>
 
       <p className="text-center text-xs text-sand">
         {dict.contact.reply} {dict.contact.direct}{" "}
         <a
-          href="mailto:kai@chenmedia.no"
+          href={`mailto:${contactEmail}`}
           className="underline transition-colors hover:text-cream"
         >
-          kai@chenmedia.no
+          {contactEmail}
         </a>
       </p>
     </form>

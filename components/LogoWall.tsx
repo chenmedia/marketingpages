@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { CLIENT_LOGOS } from "@/lib/logos/clients";
+import { publicLogos } from "@/lib/logos/clients";
 import { getLogoFiles } from "@/lib/logos/files";
 
 /*
@@ -23,7 +23,17 @@ import { getLogoFiles } from "@/lib/logos/files";
   Mangler filen, står kundenavnet i display-fonten i stedet. Se
   lib/logos/clients for hvordan en logo legges til.
 */
-export default async function LogoWall({ label }: { label: string }) {
+export default async function LogoWall({
+  label,
+  scrollLabel,
+  swipeHint,
+}: {
+  label: string;
+  scrollLabel: string;
+  swipeHint: string;
+}) {
+  const logos = publicLogos();
+  if (logos.length === 0) return null;
   const files = await getLogoFiles();
 
   return (
@@ -40,11 +50,20 @@ export default async function LogoWall({ label }: { label: string }) {
         logo med scale over 1 er høyere enn cellen sin — uten luften her ble
         Nordisk Film og Oslo Business Forum kappet på topp og bunn.
       */}
-      <div className="mt-4 overflow-hidden py-2">
+      <div
+        className="marquee-viewport mt-4 py-2"
+        tabIndex={0}
+        role="region"
+        aria-label={scrollLabel}
+      >
         <div className="logo-ticker flex w-max">
           {[0, 1].map((copy) => (
-            <ul key={copy} aria-hidden={copy === 1} className="flex">
-              {CLIENT_LOGOS.map((client) => {
+            <ul
+              key={copy}
+              aria-hidden={copy === 1}
+              className="marquee-copy flex shrink-0"
+            >
+              {logos.map((client) => {
                 const src = files.get(client.file);
 
                 return (
@@ -87,6 +106,12 @@ export default async function LogoWall({ label }: { label: string }) {
           ))}
         </div>
       </div>
+      <p
+        aria-hidden
+        className="marquee-swipe-hint meta-label mt-2.5 px-4 text-smoke sm:px-6"
+      >
+        {swipeHint}
+      </p>
     </div>
   );
 }

@@ -98,7 +98,7 @@ export function parseEnquiryForm(form: FormData): ParseResult {
   const message = String(form.get("message") ?? "").trim();
   const org = String(form.get("org") ?? "").trim();
 
-  if (!name || !email || !message) return { ok: false, error: "invalid" };
+  if (!name || !org || !email || !message) return { ok: false, error: "invalid" };
   if (name.length > 200 || org.length > 200 || message.length > 5000) {
     return { ok: false, error: "invalid" };
   }

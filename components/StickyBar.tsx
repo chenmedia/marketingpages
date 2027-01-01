@@ -23,8 +23,20 @@ import LiveDot from "./LiveDot";
 /** Hvor langt man må ha scrollet før baren dukker opp. */
 const REVEAL_AT = 240;
 
-/* Ingen locale-prop: lenken er et rent fragment, så språket spiller ingen rolle. */
-export default function StickyBar({ dict }: { dict: Dictionary }) {
+/*
+  Ingen locale-prop på lenken: den er et rent fragment.
+
+  «Ledig for arrangementet ditt» og kontortid-teksten vises bare når den
+  offentlige kalenderen har en dato med ledig kapasitet. Uten det er
+  banneret ikke dekket av ekte data, og det skal ikke stå i HTML-en.
+*/
+export default function StickyBar({
+  dict,
+  showAvailability,
+}: {
+  dict: Dictionary;
+  showAvailability: boolean;
+}) {
   const [shown, setShown] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -45,24 +57,40 @@ export default function StickyBar({ dict }: { dict: Dictionary }) {
   }, []);
 
   return (
-    <div
-      className={`fixed bottom-4 right-4 z-40 hidden items-center gap-3 rounded-full border border-ink/10 bg-ink py-2 pl-5 pr-2 text-cream shadow-lg transition-all duration-300 md:flex ${
+    <>
+    <Link
+      href="#kontakt"
+      tabIndex={shown ? undefined : -1}
+      className={`meta-label fixed inset-x-4 bottom-4 z-40 flex items-center justify-center whitespace-nowrap rounded-full bg-ink px-5 py-3 text-cream shadow-lg transition-all duration-300 md:hidden ${
         shown
           ? "translate-y-0 opacity-100"
           : "pointer-events-none translate-y-3 opacity-0"
       }`}
     >
-      <span className="meta-label flex items-center gap-2">
-        <LiveDot live={open} />
-        {/*
-          Fargen alene kan ikke bære informasjonen, jf. WCAG 1.4.1. Prikken er
-          aria-hidden, så tilstanden står som tekst for skjermlesere.
-        */}
-        <span className="sr-only">
-          {open ? dict.sticky.openNow : dict.sticky.closedNow}
+      {dict.sticky.cta}
+    </Link>
+    <div
+      className={`fixed bottom-4 right-4 z-40 hidden items-center gap-3 rounded-full border border-ink/10 bg-ink text-cream shadow-lg transition-all duration-300 md:flex ${
+        showAvailability ? "py-2 pl-5 pr-2" : "p-2"
+      } ${
+        shown
+          ? "translate-y-0 opacity-100"
+          : "pointer-events-none translate-y-3 opacity-0"
+      }`}
+    >
+      {showAvailability && (
+        <span className="meta-label flex items-center gap-2">
+          <LiveDot live={open} />
+          {/*
+            Fargen alene kan ikke bære informasjonen, jf. WCAG 1.4.1. Prikken er
+            aria-hidden, så tilstanden står som tekst for skjermlesere.
+          */}
+          <span className="sr-only">
+            {open ? dict.sticky.openNow : dict.sticky.closedNow}
+          </span>
+          {dict.sticky.available}
         </span>
-        {dict.sticky.available}
-      </span>
+      )}
       {/*
         Rent fragment med vilje: ContactCTA ligger på alle fem sider, og
         lenken skal peke på sidens egen kontaktseksjon.
@@ -75,5 +103,6 @@ export default function StickyBar({ dict }: { dict: Dictionary }) {
         {dict.sticky.cta} →
       </Link>
     </div>
+    </>
   );
 }
