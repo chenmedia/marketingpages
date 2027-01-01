@@ -307,7 +307,7 @@ export const no: Dictionary = {
           "Noe gikk galt hos oss, og henvendelsen ble ikke sendt. Prøv igjen, eller send en e-post direkte.",
       },
     },
-    direct: "Eller send e-post direkte:",
+    direct: "Kai svarer personlig, så raskt vi kan. Eller send e-post direkte:",
     reply: `${REPLY_PROMISE.no}.`,
     emailLabel: "E-post",
     addressLabel: "Adresse",

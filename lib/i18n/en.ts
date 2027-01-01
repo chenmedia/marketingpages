@@ -308,7 +308,7 @@ export const en: Dictionary = {
           "Something went wrong on our end and the enquiry was not sent. Please try again, or email us directly.",
       },
     },
-    direct: "Or email directly:",
+    direct: "Kai replies personally, as quickly as we can. Or email directly:",
     reply: `${REPLY_PROMISE.en}.`,
     emailLabel: "Email",
     addressLabel: "Address",

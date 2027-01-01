@@ -119,9 +119,8 @@ export default async function ContactCTA({
             )}
           </div>
 
-          <div className="flex h-full min-w-0 flex-col gap-4">
+          <div className="flex h-full min-w-0 flex-col">
             <ContactForm dict={dict} locale={locale} fields={fields} />
-            {calendarOn ? <ContactCard dict={dict} /> : null}
           </div>
         </div>
       </div>

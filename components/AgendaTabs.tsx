@@ -5,6 +5,7 @@ import type { Dictionary, Locale } from "@/lib/i18n";
 import type { AgendaEvent } from "@/lib/agenda/types";
 import { chipLabel, shortDate, yearOf } from "@/lib/agenda/date";
 import LiveDot from "./LiveDot";
+import { teamMarkColor } from "@/lib/agenda/team-colors";
 
 type AgendaCopy = Dictionary["contact"]["agenda"];
 type TabId = "upcoming" | "year" | "availability";
@@ -412,13 +413,12 @@ function TeamMarks({
   if (assigned.length === 0) return null;
   return (
     <span className="inline-flex shrink-0 items-center -space-x-1">
-      {assigned.map((person, index) => (
+      {assigned.map((person) => (
         <span
           key={person.initials + person.name}
           title={person.name}
-          className={`inline-flex size-5 items-center justify-center rounded-full text-[9px] font-bold text-ink ring-1 ring-ink ${
-            index % 2 === 0 ? "bg-bone" : "bg-sand"
-          }`}
+          className="inline-flex size-5 items-center justify-center rounded-full text-[9px] font-bold text-ink ring-1 ring-ink"
+          style={{ backgroundColor: teamMarkColor(person.initials) }}
         >
           {person.initials}
         </span>

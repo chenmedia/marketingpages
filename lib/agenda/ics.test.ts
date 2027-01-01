@@ -14,6 +14,7 @@ import {
 } from "../public-flags.ts";
 import { publicAgendaView } from "./public.ts";
 import { expandAgendaDays } from "./days.ts";
+import { teamMarkColor } from "./team-colors.ts";
 import { PREVIEW_AGENDA_ICS } from "./preview-fixture.ts";
 import { agendaStats, cityFromAddress, clientFromTitle, countryKey, formatAgendaPlace } from "./stats.ts";
 import { resolveStatTiles, storedStatValue } from "../stats/tiles.ts";
@@ -446,6 +447,14 @@ test("preview-eksempelet brukes bare på Vercel-preview uten feed", () => {
     published.confirmed.find((row) => row.title_no.startsWith("Partnerdag"))?.location_en,
     "Barcelona, Spain"
   );
+});
+
+test("kjente initialer har fast farge, og ukjente får samme farge hver gang", () => {
+  assert.equal(teamMarkColor("KC"), teamMarkColor("kc"));
+  assert.notEqual(teamMarkColor("KC"), teamMarkColor("NP"));
+  assert.notEqual(teamMarkColor("NP"), teamMarkColor("TW"));
+  assert.equal(teamMarkColor("ZZ"), teamMarkColor("zz"));
+  assert.match(teamMarkColor("AB"), /^#[0-9a-f]{6}$/i);
 });
 
 test("flerdagers oppdrag blir én rad per dag, og telleren følger oppdraget", () => {
