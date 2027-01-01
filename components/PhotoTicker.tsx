@@ -5,18 +5,27 @@ import type { Locale } from "@/lib/i18n";
 const frames = [1, 2, 3, 4, 5, 6, 7, 8].map((n) => `stripe-${n}`);
 
 // Full-bredde rullende fotostripe. Innholdet dupliseres for sømløs loop.
+// Ved redusert bevegelse skjules kopien, og stripen kan sveipes.
 export default function PhotoTicker({
-  alt,
+  scrollLabel,
   locale = "no",
 }: {
-  alt: string;
+  scrollLabel: string;
   locale?: Locale;
 }) {
   return (
-    <section aria-label={alt} className="marquee-viewport border-y border-ink/10 bg-shell">
+    <section
+      aria-label={scrollLabel}
+      tabIndex={0}
+      className="marquee-viewport border-y border-ink/10 bg-shell"
+    >
       <div className="ticker-track flex w-max">
         {[0, 1].map((copy) => (
-          <div key={copy} aria-hidden={copy === 1} className="flex shrink-0">
+          <div
+            key={copy}
+            aria-hidden={copy === 1}
+            className="marquee-copy flex shrink-0"
+          >
             {frames.map((slot) => (
               <PlaceholderImage
                 key={`${copy}-${slot}`}

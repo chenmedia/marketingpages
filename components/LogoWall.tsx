@@ -23,7 +23,13 @@ import { getLogoFiles } from "@/lib/logos/files";
   Mangler filen, står kundenavnet i display-fonten i stedet. Se
   lib/logos/clients for hvordan en logo legges til.
 */
-export default async function LogoWall({ label }: { label: string }) {
+export default async function LogoWall({
+  label,
+  scrollLabel,
+}: {
+  label: string;
+  scrollLabel: string;
+}) {
   const logos = publicLogos();
   if (logos.length === 0) return null;
   const files = await getLogoFiles();
@@ -42,10 +48,19 @@ export default async function LogoWall({ label }: { label: string }) {
         logo med scale over 1 er høyere enn cellen sin — uten luften her ble
         Nordisk Film og Oslo Business Forum kappet på topp og bunn.
       */}
-      <div className="marquee-viewport mt-4 py-2">
+      <div
+        className="marquee-viewport mt-4 py-2"
+        tabIndex={0}
+        role="region"
+        aria-label={scrollLabel}
+      >
         <div className="logo-ticker flex w-max">
           {[0, 1].map((copy) => (
-            <ul key={copy} aria-hidden={copy === 1} className="flex shrink-0">
+            <ul
+              key={copy}
+              aria-hidden={copy === 1}
+              className="marquee-copy flex shrink-0"
+            >
               {logos.map((client) => {
                 const src = files.get(client.file);
 

@@ -56,6 +56,7 @@ export const en: Dictionary = {
   },
   clients: {
     label: "Some of the clients we have worked for",
+    scrollLabel: "Clients we have worked for",
   },
   services: {
     label: "What we do",
@@ -407,5 +408,8 @@ export const en: Dictionary = {
       },
     ],
   },
-  ticker: { alt: "A selection of our work" },
+  ticker: {
+    alt: "A selection of our work",
+    scrollLabel: "Photos from assignments",
+  },
 };

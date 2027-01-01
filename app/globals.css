@@ -107,8 +107,11 @@ body {
   Animasjonen er ren CSS og starter uten JavaScript. Sporet flyttes med
   translate3d, og innholdet ligger to like kopier etter hverandre, så -50 %
   lander kopi to der kopi én startet. Klippeboksen har bare overflow: hidden.
-  Stripene pauses ikke ved hover eller trykk. Bare redusert bevegelse slår
-  animasjonen av.
+  Stripene pauses ikke ved hover eller trykk.
+
+  Ved redusert bevegelse står animasjonen, kopi to skjules, og stripen kan
+  sveipes eller scrolles vannrett. Da er den ett fokusområde, så piltaster
+  og sveip når fram til bildene og logoene.
 */
 @keyframes ticker {
   from {
@@ -123,6 +126,11 @@ body {
 
 .marquee-viewport {
   overflow: hidden;
+}
+
+.marquee-viewport:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: -2px;
 }
 
 .ticker-track {
@@ -140,10 +148,30 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .marquee-viewport {
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+
+  .marquee-viewport::-webkit-scrollbar {
+    display: none;
+  }
+
   .ticker-track,
   .logo-ticker {
     -webkit-animation: none;
     animation: none;
+  }
+
+  .marquee-copy[aria-hidden="true"] {
+    display: none;
+  }
+
+  .marquee-copy > * {
+    scroll-snap-align: start;
   }
 }
 

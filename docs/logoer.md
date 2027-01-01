@@ -38,7 +38,8 @@ kundelisten to ganger.
 Farten er 40 s per runde, satt i `.logo-ticker`. Fotostripen bruker 46 s på et lengre spor, så
 tallene skal ikke være like — det er piksler per sekund som skal ligne, ikke rundetiden.
 Stripen ruller av seg selv, også på berøringsskjerm. Den pauses ikke ved hover eller trykk.
-Ved `prefers-reduced-motion` står den stille.
+Ved `prefers-reduced-motion` står animasjonen, kopi to skjules, og stripen kan sveipes eller
+scrolles vannrett.
 
 Luften over og under stripen (`py-2`) er ikke pynt: `overflow-hidden` klipper i padding-kanten,
 og en logo med `scale` over 1 er høyere enn cellen sin. Uten den ble Nordisk Film og Oslo

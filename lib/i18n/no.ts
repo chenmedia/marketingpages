@@ -56,6 +56,7 @@ export const no: Dictionary = {
   },
   clients: {
     label: "Noen av kundene vi har jobbet for",
+    scrollLabel: "Kunder vi har jobbet for",
   },
   services: {
     label: "Hva vi gjør",
@@ -406,5 +407,8 @@ export const no: Dictionary = {
       },
     ],
   },
-  ticker: { alt: "Utvalg fra arbeidet vårt" },
+  ticker: {
+    alt: "Utvalg fra arbeidet vårt",
+    scrollLabel: "Bilder fra oppdrag",
+  },
 };

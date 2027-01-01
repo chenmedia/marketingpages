@@ -75,6 +75,8 @@ export interface Dictionary {
   /** Logoveggen, som står som eget bånd etter «Arbeidet vårt» */
   clients: {
     label: string;
+    /** Navn på logostripen når den kan sveipes, ved redusert bevegelse */
+    scrollLabel: string;
   };
   services: {
     label: string;
@@ -263,5 +265,9 @@ export interface Dictionary {
     readLabel: string;
     entries: { tag: string; title: string; body: string }[];
   };
-  ticker: { alt: string };
+  ticker: {
+    alt: string;
+    /** Navn på fotostripen når den kan sveipes, ved redusert bevegelse */
+    scrollLabel: string;
+  };
 }

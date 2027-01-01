@@ -13,7 +13,6 @@ import ProcessTimeline from "@/components/ProcessTimeline";
 import ContactCTA from "@/components/ContactCTA";
 import CtaButton from "@/components/CtaButton";
 import LogoWall from "@/components/LogoWall";
-import MotionDebug from "@/components/MotionDebug";
 import Underline from "@/components/Underline";
 import RotatingWord from "@/components/RotatingWord";
 
@@ -199,8 +198,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         </div>
       </section>
 
-      <MotionDebug />
-      <PhotoTicker alt={dict.ticker.alt} locale={locale} />
+      <PhotoTicker scrollLabel={dict.ticker.scrollLabel} locale={locale} />
 
       <section className="mx-auto max-w-6xl px-4 pb-24 pt-20 sm:px-6">
         <div className="grid gap-x-12 gap-y-4 md:grid-cols-[1fr_1fr] md:items-end">
@@ -429,7 +427,10 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       </section>
 
       <section className="pb-24">
-        <LogoWall label={dict.clients.label} />
+        <LogoWall
+          label={dict.clients.label}
+          scrollLabel={dict.clients.scrollLabel}
+        />
       </section>
 
       <section id="om" className="scroll-mt-24 border-y border-ink/50 bg-shell text-ink">
