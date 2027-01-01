@@ -296,8 +296,8 @@ export const no: Dictionary = {
       sending: "Sender …",
       consent:
         "Jeg vil gjerne motta e-post fra Chen Media om tjenester og relevant innhold. Du kan melde deg av når som helst.",
-      privacy:
-        "Når du sender inn, lagrer vi opplysningene dine for å kunne svare på henvendelsen.",
+      privacy: "Ved å sende inn godtar du at vi lagrer henvendelsen.",
+      privacyLink: "Personvern",
       successTitle: "Takk, vi har fått henvendelsen din.",
       successBody: `${REPLY_PROMISE.no}. Haster det, send en e-post til kai@chenmedia.no.`,
       errors: {

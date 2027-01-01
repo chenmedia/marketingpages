@@ -297,8 +297,8 @@ export const en: Dictionary = {
       sending: "Sending …",
       consent:
         "I'd like to receive emails from Chen Media about services and relevant content. You can unsubscribe at any time.",
-      privacy:
-        "When you submit, we store your details so we can reply to your enquiry.",
+      privacy: "By sending you agree that we store your enquiry.",
+      privacyLink: "Privacy",
       successTitle: "Thanks, we have your enquiry.",
       successBody: `${REPLY_PROMISE.en}. If it is urgent, email kai@chenmedia.no.`,
       errors: {

@@ -248,22 +248,26 @@ export default function ContactForm({
         {pending ? form.sending : `${form.submit} →`}
       </button>
 
-      <p className="text-center text-xs text-sand">
-        {form.privacy}{" "}
-        <Link href={privacyPath(locale)} className="underline transition-colors hover:text-cream">
-          {locale === "no" ? "Les personvernerklæringen." : "Read the privacy policy."}
-        </Link>
-      </p>
-
-      <p className="text-center text-xs text-sand">
-        {dict.contact.direct}{" "}
-        <a
-          href={`mailto:${contactEmail}`}
-          className="underline transition-colors hover:text-cream"
-        >
-          {contactEmail}
-        </a>
-      </p>
+      <div className="-mt-1 flex flex-col items-center gap-1.5">
+        <p className="text-center text-xs leading-snug text-sand">
+          {dict.contact.direct}{" "}
+          <a
+            href={`mailto:${contactEmail}`}
+            className="underline decoration-sand/40 underline-offset-2 transition-colors hover:text-cream"
+          >
+            {contactEmail}
+          </a>
+        </p>
+        <p className="text-center text-[11px] leading-snug text-sand">
+          {form.privacy}{" "}
+          <Link
+            href={privacyPath(locale)}
+            className="underline decoration-sand/50 underline-offset-2 transition-colors hover:text-cream"
+          >
+            {form.privacyLink}
+          </Link>
+        </p>
+      </div>
     </form>
   );
 }
