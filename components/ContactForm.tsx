@@ -255,7 +255,7 @@ export default function ContactForm({
       </p>
 
       <p className="text-center text-xs text-sand">
-        {dict.contact.reply} {dict.contact.direct}{" "}
+        {dict.contact.direct}{" "}
         <a
           href={`mailto:${contactEmail}`}
           className="underline transition-colors hover:text-cream"

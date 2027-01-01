@@ -33,6 +33,12 @@ export const siteUrl = resolveSiteUrl();
 /** E-post som allerede står på nettstedet. */
 export const contactEmail = "kai@chenmedia.no";
 
+/**
+ * Kundeportal for kunder med faste prisavtaler. Null skjuler lenken.
+ * Adressen er vårt eget underdomene og åpnes i samme fane.
+ */
+export const CLIENT_PORTAL_URL: string | null = "https://booking.chenmedia.no";
+
 /** Besøks- og postadresse for Chen Media AS. Ingen telefon publiseres. */
 export const postalAddress = {
   streetAddress: "Østerdalsgata 1B",

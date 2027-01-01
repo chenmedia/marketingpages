@@ -244,7 +244,7 @@ export const no: Dictionary = {
     label: "Kontakt",
     heading: "Få et tilbud tilpasset",
     headingAccent: "arrangementet ditt",
-    lead: "Dato, sted og tidspunkt holder. Resten tar vi i en prat.",
+    lead: "Dato, sted og tidspunkt holder.",
     photographerRole: "Eventfotograf · Chen Media",
     agenda: {
       label: "Kommende agenda",
@@ -303,6 +303,9 @@ export const no: Dictionary = {
     reply: `${REPLY_PROMISE.no}.`,
     emailLabel: "E-post",
     addressLabel: "Adresse",
+    portalLabel: "Kundeportal",
+    portalBody: "Kunder med fast prisavtale bruker egen bookingportal",
+    portalLink: "booking.chenmedia.no",
   },
   sticky: {
     available: "Ledig for arrangementet ditt",
@@ -311,12 +314,12 @@ export const no: Dictionary = {
     closedNow: "Utenfor kontortid",
   },
   footer: {
-    tagline: "Eventfoto og film for bedrifter",
+    tagline: "Innholdsbyrå i Oslo. Foto, film og innhold for bedrifter og merkevarer.",
     rights: "Alle rettigheter forbeholdt.",
     orgLabel: "Chen Media AS",
     pagesLabel: "Sider",
     followLabel: "Følg oss",
-    location: "Base i Oslo. Oppdrag i Norge og internasjonalt.",
+    location: "Basert i Oslo, på oppdrag i hele Norge og internasjonalt.",
   },
   filmPage: {
     kicker: "Eventfilm",

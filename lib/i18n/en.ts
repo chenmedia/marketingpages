@@ -245,7 +245,7 @@ export const en: Dictionary = {
     label: "Contact",
     heading: "Get a quote tailored to",
     headingAccent: "your event",
-    lead: "Date, venue and times are enough. We'll sort out the rest in a conversation.",
+    lead: "Date, venue and times are enough.",
     photographerRole: "Event photographer · Chen Media",
     agenda: {
       label: "Upcoming agenda",
@@ -304,6 +304,9 @@ export const en: Dictionary = {
     reply: `${REPLY_PROMISE.en}.`,
     emailLabel: "Email",
     addressLabel: "Address",
+    portalLabel: "Client portal",
+    portalBody: "Clients with a fixed price agreement use their own booking portal",
+    portalLink: "booking.chenmedia.no",
   },
   sticky: {
     available: "Available for your event",
@@ -312,12 +315,12 @@ export const en: Dictionary = {
     closedNow: "Outside office hours",
   },
   footer: {
-    tagline: "Event photography and film for businesses",
+    tagline: "Content agency in Oslo. Photo, film and content for businesses and brands.",
     rights: "All rights reserved.",
     orgLabel: "Chen Media AS",
     pagesLabel: "Pages",
     followLabel: "Follow us",
-    location: "Based in Oslo. Working in Norway and abroad.",
+    location: "Based in Oslo, working across Norway and internationally.",
   },
   filmPage: {
     kicker: "Event film",

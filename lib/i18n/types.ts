@@ -220,6 +220,9 @@ export interface Dictionary {
     reply: string;
     emailLabel: string;
     addressLabel: string;
+    portalLabel: string;
+    portalBody: string;
+    portalLink: string;
   };
   sticky: {
     available: string;
