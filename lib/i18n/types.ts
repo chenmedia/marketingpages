@@ -155,6 +155,12 @@ export interface Dictionary {
     headingAccent: string;
     lead: string;
     photographerRole: string;
+    portraitName: string;
+    portraitAccent: string;
+    portraitRole: string;
+    statsAssignments: string;
+    statsClients: string;
+    statsCountries: string;
     agenda: {
       label: string;
       confirmedLabel: string;
@@ -167,7 +173,8 @@ export interface Dictionary {
       emptyLabel: string;
       /** Vises bare når AGENDA_TEAM_SIZE er satt. {team} byttes ut. */
       note: string;
-      autoNote: string;
+      roomNote: string;
+      roomNoteTeam: string;
       tabsLabel: string;
       tabUpcoming: string;
       tabYear: string;

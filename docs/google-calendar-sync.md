@@ -66,7 +66,26 @@ LOCATION_EN: English location
 CREW: 2
 TEAM: KC, TW
 STATUS: requested
+CLIENT: Kundenavn
+COUNTRY: Norge
 ```
+
+Tallflisene over kalenderen telles fra bekreftede oppdrag i inneværende
+kalenderår, både avholdte og kommende:
+
+- **Oppdrag i år**: antall bekreftede oppdrag.
+- **Kunder i år**: ulike kunder. `CLIENT:` brukes når den finnes. Ellers
+  brukes teksten etter siste ` – ` eller ` - ` i tittelen, og ellers hele
+  tittelen. Samme navn telles én gang, uavhengig av store og små bokstaver.
+- **Land i år**: ulike land. `COUNTRY:` brukes når den finnes. Ellers leses
+  landet fra siste ledd i adressen, for eksempel `..., Norge`, `..., Norway`
+  eller `..., Spain`. Norge og Norway telles som samme land. Når adressen
+  finnes, men landet ikke kan leses, telles oppdraget som Norge.
+
+Kundenavn, adresser og land brukes bare til tellingen. De vises ikke på
+flisene. Forespurte oppdrag telles ikke, og adressen deres sendes ikke til
+nettleseren. `SHOW_AGENDA_STATS=false` skjuler flisene. På
+`/admin/statistikk` kan en flis skjules eller overstyres med et annet tall.
 
 `TEAM: KC, TW` viser initialene. `TEAM: Kai Chen, Tim Werner` blir `KC` og
 `TW`, og navnet vises når man holder over initialene. Uten `TEAM` står raden

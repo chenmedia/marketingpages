@@ -247,6 +247,12 @@ export const en: Dictionary = {
     headingAccent: "your event",
     lead: "Date, venue and times are enough.",
     photographerRole: "Event photographer · Chen Media",
+    portraitName: "Kai",
+    portraitAccent: "Chen",
+    portraitRole: "Event photographer & filmmaker · Chen Media",
+    statsAssignments: "Events this year",
+    statsClients: "Clients this year",
+    statsCountries: "Countries this year",
     agenda: {
       label: "Upcoming agenda",
       confirmedLabel: "confirmed",
@@ -256,7 +262,9 @@ export const en: Dictionary = {
       fullLabel: "fully booked",
       emptyLabel: "No upcoming dates published yet.",
       note: "Open places are shown only when the assignment says how many are booked, out of {team}.",
-      autoNote: "New confirmed assignments update automatically from our calendar.",
+      roomNote: "There is still room for your event on these dates too.",
+      roomNoteTeam:
+        "Team of {team} photographers and videographers — There is still room for your event on these dates too.",
       tabsLabel: "Calendar",
       tabUpcoming: "Upcoming",
       tabYear: "This year",

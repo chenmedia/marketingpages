@@ -91,8 +91,8 @@ til `admin` i `profiles` før de får tilgang til `/admin`.
 ## Testdata
 
 Ryddet. Alle testradene er borte, og kalenderen inneholder kun Kais faktiske oppdrag.
-Statistikkflisene ligger i `site_stats` med hans egne tall og redigeres på
-`/admin/statistikk`, ikke i ordbøkene.
+Statistikkflisene telles fra kalenderen. `/admin/statistikk` kan skjule en
+flis eller overstyre tallet.
 
 ## Offentlig visning
 

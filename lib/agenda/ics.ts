@@ -19,6 +19,10 @@ export type IcsEvent = {
   status: IcsStatus;
   titleEn: string | null;
   locationEn: string | null;
+  /** Valgfri CLIENT:-linje. Brukes bare til å telle kunder, aldri vist. */
+  client: string | null;
+  /** Valgfri COUNTRY:-linje. Brukes bare til å telle land, aldri vist. */
+  country: string | null;
   /** Antall bookede når DESCRIPTION har CREW. null når feltet mangler. */
   crew: number | null;
   assigned: { initials: string; name: string }[];
@@ -290,6 +294,8 @@ function materialize(event: RawEvent): IcsEvent | null {
     status: requested ? "requested" : "confirmed",
     titleEn: keys.titleEn,
     locationEn: keys.locationEn,
+    client: keys.client,
+    country: keys.country,
     crew: keys.crew,
     assigned: keys.assigned,
   };
@@ -303,24 +309,30 @@ function isCancelled(status: string): boolean {
 function readDescriptionKeys(description: string): {
   titleEn: string | null;
   locationEn: string | null;
+  client: string | null;
+  country: string | null;
   crew: number | null;
   assigned: { initials: string; name: string }[];
   requested: boolean;
 } {
   let titleEn: string | null = null;
   let locationEn: string | null = null;
+  let client: string | null = null;
+  let country: string | null = null;
   let crew: number | null = null;
   let assigned: { initials: string; name: string }[] = [];
   let requested = false;
 
   for (const raw of description.split("\n")) {
     const line = raw.trim();
-    const match = /^(EN|LOCATION_EN|CREW|STATUS|TEAM)\s*:\s*(.*)$/i.exec(line);
+    const match = /^(EN|LOCATION_EN|CREW|STATUS|TEAM|CLIENT|COUNTRY)\s*:\s*(.*)$/i.exec(line);
     if (!match) continue;
     const key = match[1].toUpperCase();
     const value = match[2].trim();
     if (key === "EN" && value) titleEn = value;
     else if (key === "LOCATION_EN" && value) locationEn = value;
+    else if (key === "CLIENT" && value) client = value;
+    else if (key === "COUNTRY" && value) country = value;
     else if (key === "CREW") {
       const n = /^(\d+)/.exec(value);
       if (n && Number(n[1]) > 0) crew = Number(n[1]);
@@ -331,7 +343,7 @@ function readDescriptionKeys(description: string): {
     }
   }
 
-  return { titleEn, locationEn, crew, assigned, requested };
+  return { titleEn, locationEn, client, country, crew, assigned, requested };
 }
 
 function parseTeam(value: string): { initials: string; name: string }[] {

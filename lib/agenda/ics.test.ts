@@ -14,6 +14,8 @@ import {
 } from "../public-flags.ts";
 import { publicAgendaView } from "./public.ts";
 import { PREVIEW_AGENDA_ICS } from "./preview-fixture.ts";
+import { agendaStats, clientFromTitle, countryKey } from "./stats.ts";
+import { resolveStatTiles, storedStatValue } from "../stats/tiles.ts";
 import type { AgendaEvent } from "./types.ts";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -443,6 +445,153 @@ test("teamstørrelse leses bare når den er et positivt heltall", () => {
   assert.equal(parseAgendaTeamSize("-2"), null);
   assert.equal(parseAgendaTeamSize("8.5"), null);
   assert.equal(parseAgendaTeamSize(" 6 "), 6);
+});
+
+test("CLIENT og COUNTRY leses fra beskrivelsen", () => {
+  const events = parseIcs(
+    calendar(
+      vevent([
+        "UID:keys-client@chenmedia.no",
+        "SUMMARY:Partnerdag – Iberia Media",
+        "LOCATION:Barcelona\\, Spain",
+        "DTSTART;VALUE=DATE:20270702",
+        "DESCRIPTION:client:  Iberia Media \\ncountry: Spain",
+      ])
+    )
+  );
+  assert.equal(events[0].client, "Iberia Media");
+  assert.equal(events[0].country, "Spain");
+});
+
+test("årstallene teller bekreftede oppdrag, kunder og land i kalenderåret", () => {
+  const stats = agendaStats(
+    [
+      {
+        status: "confirmed",
+        startsOn: "2027-01-07",
+        endsOn: "2027-01-09",
+        title: "Aktiv kick-off 2027 – Pitchevent",
+        location: "Oslo Spektrum, Oslo, Norge",
+        client: "Aktiv",
+        country: null,
+      },
+      {
+        status: "confirmed",
+        startsOn: "2027-03-08",
+        endsOn: "2027-03-09",
+        title: "Alkovettkonferansen 2027 – Av-og-til",
+        location: "Oslo, Norway",
+        client: "  aktiv ",
+        country: null,
+      },
+      {
+        status: "confirmed",
+        startsOn: "2026-12-30",
+        endsOn: "2027-01-02",
+        title: "Nyttårsoppdrag",
+        location: "Bergen",
+        client: null,
+        country: null,
+      },
+      {
+        status: "confirmed",
+        startsOn: "2027-07-02",
+        endsOn: "2027-07-03",
+        title: "Partnerdag – Iberia Media",
+        location: "Barcelona, Spain",
+        client: null,
+        country: null,
+      },
+      {
+        status: "confirmed",
+        startsOn: "2027-08-01",
+        endsOn: "2027-08-02",
+        title: "Messe",
+        location: "Oslo, Norge",
+        client: null,
+        country: "España",
+      },
+      {
+        status: "requested",
+        startsOn: "2027-04-15",
+        endsOn: "2027-04-16",
+        title: "Hemmelig lansering – Fjordlys",
+        location: "Madrid, Spain",
+        client: "Fjordlys",
+        country: "Spain",
+      },
+      {
+        status: "confirmed",
+        startsOn: "2026-09-16",
+        endsOn: "2026-09-17",
+        title: "I fjor – Vestland Media",
+        location: "Bergen, Norge",
+        client: "Vestland Media",
+        country: null,
+      },
+    ],
+    "2027-01-01"
+  );
+  // Aktiv telles én gang. Spania telles én gang selv om både Spain og España brukes.
+  // Oppdraget uten land i adressen telles som Norge. Forespurt og fjoråret telles ikke.
+  assert.deepEqual(stats, { assignments: 5, clients: 4, countries: 2 });
+  const payload = JSON.stringify(stats);
+  assert.equal(payload.includes("Fjordlys"), false);
+  assert.equal(payload.includes("Madrid"), false);
+  assert.equal(payload.includes("Hemmelig"), false);
+  assert.equal(payload.includes("Iberia"), false);
+});
+
+test("kunde og land leses fra tittel og adresse", () => {
+  assert.equal(clientFromTitle("Aktiv kick-off 2027 – Pitchevent"), "Pitchevent");
+  assert.equal(clientFromTitle("Lansering - Fjordkraft"), "Fjordkraft");
+  assert.equal(clientFromTitle("Oslo Business Forum 2027"), "Oslo Business Forum 2027");
+  assert.equal(countryKey(null, "Karl Johans gate 1, 0154 Oslo, Norge"), "NO");
+  assert.equal(countryKey(null, "Oslo, Norway"), "NO");
+  assert.equal(countryKey(null, "Barcelona, España"), "ES");
+  assert.equal(countryKey("Østerrike", ""), "AT");
+  assert.equal(countryKey(null, "Oslo"), "NO");
+  assert.equal(countryKey("Sweden", "Oslo, Norge"), "SE");
+  assert.equal(countryKey(null, ""), null);
+});
+
+test("admin kan skjule eller overstyre en flis", () => {
+  const labels = {
+    assignments: "Oppdrag i år",
+    clients: "Kunder i år",
+    countries: "Land i år",
+  };
+  const stats = { assignments: 6, clients: 4, countries: 2 };
+  const shown = resolveStatTiles({
+    stats,
+    labels,
+    admin: {
+      available: true,
+      rows: [
+        {
+          value: "12",
+          caption_no: "eventer i år",
+          caption_en: "events this year",
+          sort_order: 0,
+        },
+        {
+          value: "=80+",
+          caption_no: "glade kunder",
+          caption_en: "happy clients",
+          sort_order: 1,
+        },
+      ],
+    },
+  });
+  assert.deepEqual(
+    shown.map((tile) => [tile.label, tile.value]),
+    [
+      ["Oppdrag i år", "6"],
+      ["Kunder i år", "80+"],
+    ]
+  );
+  assert.equal(storedStatValue(false, "12"), "auto");
+  assert.equal(storedStatValue(true, "80+"), "=80+");
 });
 
 test("kalenderbryteren er av som standard", () => {

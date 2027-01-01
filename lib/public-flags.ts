@@ -33,6 +33,13 @@ export function publicCalendarVisible(
   return calendarEnabled(env) && Boolean(env.AGENDA_ICS_URL?.trim());
 }
 
+/** Tallflisene over kalenderen. Skjules med SHOW_AGENDA_STATS=false. */
+export function agendaStatsVisible(
+  env: NodeJS.ProcessEnv = process.env
+): boolean {
+  return env.SHOW_AGENDA_STATS !== "false";
+}
+
 export const SHOW_CALENDAR = calendarEnabled();
 export const SHOW_NEWS = false;
 export const SHOW_DIGITAL_MARKETING = false;

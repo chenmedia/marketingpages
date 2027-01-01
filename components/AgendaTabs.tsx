@@ -161,7 +161,9 @@ function UpcomingPanel({
       />
 
       <p className="mt-auto border-t border-cream/10 pt-3 text-[11px] leading-relaxed text-sand">
-        {copy.autoNote}
+        {teamSize !== null
+          ? copy.roomNoteTeam.replace("{team}", String(teamSize))
+          : copy.roomNote}
       </p>
       {teamSize !== null && (
         <p className="mt-1 text-[11px] leading-relaxed text-sand">

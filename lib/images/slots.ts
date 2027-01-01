@@ -389,6 +389,16 @@ export const SLOTS: SlotDef[] = [
     Det er en artist, ikke Kai. Bildet hører hjemme i KarpeWorld-casen.
   */
   {
+    slot: "kontakt-portrett",
+    group: "Kontaktseksjonen",
+    label: "Kai Chen i kontaktseksjonen",
+    ratio: "liggende (ca. 16:9)",
+    fallback: "/images/team/kai-obf-to-kameraer.webp",
+    fallbackAlt: "Kai Chen i dress med to kameraer og adgangskort på Oslo Business Forum",
+    fallbackAltEn: "Kai Chen in a suit with two cameras and an event badge at Oslo Business Forum",
+    fallbackFocal: [0.5, 0.28],
+  },
+  {
     slot: "om-portrett",
     group: "Forsiden, om oss",
     label: "Kai Chen på jobb i «Hvem er Chen Media»",

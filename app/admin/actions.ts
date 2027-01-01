@@ -6,6 +6,7 @@ import { requireAdmin } from "@/lib/auth/dal";
 import { createClient } from "@/lib/supabase/server";
 import { AGENDA_TAG } from "@/lib/agenda/queries";
 import { STATS_TAG } from "@/lib/stats/queries";
+import { storedStatValue } from "@/lib/stats/tiles";
 import { IMAGES_TAG } from "@/lib/images/queries";
 import { SLOT_BY_KEY } from "@/lib/images/slots";
 import { forwardToHubspot } from "@/lib/hubspot/forms";
@@ -161,10 +162,12 @@ export async function saveSiteStat(form: FormData) {
   await requireAdmin();
 
   const id = Number(String(form.get("id") ?? ""));
-  const value = String(form.get("value") ?? "").trim();
+  const override = form.get("override") === "on";
+  const value = storedStatValue(override, String(form.get("value") ?? ""));
   const caption_no = String(form.get("caption_no") ?? "").trim();
   const caption_en = String(form.get("caption_en") ?? "").trim();
-  if (!Number.isInteger(id) || !value || !caption_no || !caption_en) return;
+  if (!Number.isInteger(id) || !caption_no || !caption_en) return;
+  if (override && value === "auto") return;
 
   const supabase = await createClient();
   await supabase

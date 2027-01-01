@@ -246,6 +246,12 @@ export const no: Dictionary = {
     headingAccent: "arrangementet ditt",
     lead: "Dato, sted og tidspunkt holder.",
     photographerRole: "Eventfotograf · Chen Media",
+    portraitName: "Kai",
+    portraitAccent: "Chen",
+    portraitRole: "Eventfotograf og filmskaper · Chen Media",
+    statsAssignments: "Oppdrag i år",
+    statsClients: "Kunder i år",
+    statsCountries: "Land i år",
     agenda: {
       label: "Kommende agenda",
       confirmedLabel: "bekreftet",
@@ -255,7 +261,9 @@ export const no: Dictionary = {
       fullLabel: "fullbooket",
       emptyLabel: "Ingen kommende datoer publisert ennå.",
       note: "Ledige plasser vises bare når oppdraget sier hvor mange som er booket, av {team} i teamet.",
-      autoNote: "Nye bekreftede oppdrag oppdateres automatisk fra kalenderen vår.",
+      roomNote: "Det er fortsatt plass til ditt arrangement på disse datoene også.",
+      roomNoteTeam:
+        "Team på {team} fotografer og videografer — Det er fortsatt plass til ditt arrangement på disse datoene også.",
       tabsLabel: "Kalender",
       tabUpcoming: "Kommende",
       tabYear: "I år",
