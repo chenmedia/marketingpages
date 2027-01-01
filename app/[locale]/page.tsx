@@ -13,6 +13,7 @@ import ProcessTimeline from "@/components/ProcessTimeline";
 import ContactCTA from "@/components/ContactCTA";
 import CtaButton from "@/components/CtaButton";
 import LogoWall from "@/components/LogoWall";
+import MarqueeResume from "@/components/MarqueeResume";
 import Underline from "@/components/Underline";
 import RotatingWord from "@/components/RotatingWord";
 
@@ -198,6 +199,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         </div>
       </section>
 
+      <MarqueeResume />
       <PhotoTicker alt={dict.ticker.alt} locale={locale} />
 
       <section className="mx-auto max-w-6xl px-4 pb-24 pt-20 sm:px-6">

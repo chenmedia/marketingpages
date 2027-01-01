@@ -101,38 +101,72 @@ body {
   }
 }
 
-/* Rullende fototicker */
+/*
+  Rullende fototicker og logostripe.
+
+  iOS Safari maler ikke alltid et transform-animert spor inne i overflow:hidden
+  når starttilstanden er transform: none, og translateX uten eget lag kan stå
+  stille på mobil. translate3d tvinger et kompositorlag, og klippeboksen får
+  samme grep så overflow faktisk klipper mens sporet flytter seg.
+
+  Prosenten i translate3d er av sporets egen bredde. Innholdet ligger to like
+  kopier etter hverandre, så -50 % lander kopi to der kopi én startet.
+*/
 @keyframes ticker {
   from {
-    transform: translateX(0);
+    -webkit-transform: translate3d(0, 0, 0);
+    transform: translate3d(0, 0, 0);
   }
   to {
-    transform: translateX(-50%);
+    -webkit-transform: translate3d(-50%, 0, 0);
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
+.marquee-viewport {
+  overflow: hidden;
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
+}
+
+.ticker-track,
+.logo-ticker {
+  -webkit-transform: translate3d(0, 0, 0);
+  transform: translate3d(0, 0, 0);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  will-change: transform;
+}
+
 .ticker-track {
+  -webkit-animation: ticker 46s linear infinite;
   animation: ticker 46s linear infinite;
 }
 
 /*
   Logoveggen ruller på samme keyframes, men egen fart: sporet er kortere enn
   fotostripens, og 46s ville gjort logoene merkbart tregere enn bildene over.
-  Den stopper under musepekeren, ellers er fargen på hover et blinkskudd mot
-  et mål som flytter seg.
+  Pause under musepekeren gjelder bare ekte pekere. På iPhone blir :hover
+  ofte stående etter et trykk, og da ville stripen blitt stående stille.
 */
 .logo-ticker {
+  -webkit-animation: ticker 40s linear infinite;
   animation: ticker 40s linear infinite;
 }
 
-.logo-ticker:hover {
-  animation-play-state: paused;
+@media (hover: hover) and (pointer: fine) {
+  .logo-ticker:hover {
+    -webkit-animation-play-state: paused;
+    animation-play-state: paused;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .ticker-track,
   .logo-ticker {
+    -webkit-animation: none;
     animation: none;
+    will-change: auto;
   }
 }
 

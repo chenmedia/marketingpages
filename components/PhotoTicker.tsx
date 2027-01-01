@@ -13,10 +13,10 @@ export default function PhotoTicker({
   locale?: Locale;
 }) {
   return (
-    <section aria-label={alt} className="overflow-hidden border-y border-ink/10 bg-shell">
+    <section aria-label={alt} className="marquee-viewport border-y border-ink/10 bg-shell">
       <div className="ticker-track flex w-max">
         {[0, 1].map((copy) => (
-          <div key={copy} aria-hidden={copy === 1} className="flex">
+          <div key={copy} aria-hidden={copy === 1} className="flex shrink-0">
             {frames.map((slot) => (
               <PlaceholderImage
                 key={`${copy}-${slot}`}
