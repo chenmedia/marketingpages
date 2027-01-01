@@ -214,6 +214,8 @@ export interface Dictionary {
       consent: string;
       /** Hva som skjer med opplysningene. Står under knappen, ingen boks. */
       privacy: string;
+      /** Lenketeksten etter personvernlinjen, «Personvern» / «Privacy». */
+      privacyLink: string;
       successTitle: string;
       successBody: string;
       /** Nøklene svarer til EnquiryError i lib/enquiries/validate.ts. */

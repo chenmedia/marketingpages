@@ -3,19 +3,14 @@
 
   «10+ års erfaring» er tatt bort. Kai har sagt nei til tallet.
 
-  TODO(kai): Svartid er fortsatt uten fast frist. Se REPLY_PROMISE under.
+  Svartid er bekreftet av Kai: normalt innen 4 timer.
 */
 
 /*
-  Svartid uten fast frist. Brukes i skjemaet, prosessteg 01, linjen under
-  skjemaet, suksessmeldingen og ledeteksten på tjenestesidene.
-
-  For å love en frist igjen, bytt strengene under. Det som sto her før:
-
-    no: "Svar innen én virkedag"
-    en: "Reply within one business day"
+  Svartid. Brukes i suksessmeldingen og ledeteksten på tjenestesidene.
+  Haken i skjemaet har sin egen, kortere ordlyd.
 */
 export const REPLY_PROMISE = {
-  no: "Vi svarer så raskt vi kan",
-  en: "We reply as soon as we can",
+  no: "Vi svarer normalt innen 4 timer",
+  en: "We usually reply within 4 hours",
 } as const;

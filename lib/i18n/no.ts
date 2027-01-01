@@ -291,13 +291,13 @@ export const no: Dictionary = {
       message: "Fortell oss om arrangementet",
       messageHint: "(dato, sted og tidspunkt er nok)",
       messagePh: "F.eks. årskonferanse 12. mars 2027, Oslo kongressenter, kl. 09 til 17",
-      points: ["Uforpliktende", REPLY_PROMISE.no, "Foto og film samlet"],
+      points: ["Uforpliktende", "Svar normalt innen 4 timer", "Foto og film samlet"],
       submit: "Be om et uforpliktende tilbud",
       sending: "Sender …",
       consent:
         "Jeg vil gjerne motta e-post fra Chen Media om tjenester og relevant innhold. Du kan melde deg av når som helst.",
-      privacy:
-        "Når du sender inn, lagrer vi opplysningene dine for å kunne svare på henvendelsen.",
+      privacy: "Ved å sende inn godtar du at vi lagrer henvendelsen.",
+      privacyLink: "Personvern",
       successTitle: "Takk, vi har fått henvendelsen din.",
       successBody: `${REPLY_PROMISE.no}. Haster det, send en e-post til kai@chenmedia.no.`,
       errors: {
@@ -307,7 +307,7 @@ export const no: Dictionary = {
           "Noe gikk galt hos oss, og henvendelsen ble ikke sendt. Prøv igjen, eller send en e-post direkte.",
       },
     },
-    direct: "Kai svarer personlig, så raskt vi kan. Eller send e-post direkte:",
+    direct: "Kai svarer personlig, normalt innen 4 timer. Eller send e-post direkte:",
     reply: `${REPLY_PROMISE.no}.`,
     emailLabel: "E-post",
     addressLabel: "Adresse",
