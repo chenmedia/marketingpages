@@ -31,7 +31,7 @@ export type AgendaEvent = {
   title_en: string;
   location_no: string;
   location_en: string | null;
-  status: "confirmed" | "pending";
+  status: "confirmed" | "requested";
   /**
    * Bookede personer når kilden faktisk oppgir det (CREW eller tildelte
    * fotografer). null betyr at vi ikke vet, og da vises ingen ledig-telling.
@@ -49,10 +49,18 @@ export type AgendaError =
   | "parse"
   | "unavailable";
 
+export type AgendaStats = {
+  assignments: number;
+  clients: number;
+  countries: number;
+};
+
 export type AgendaData = {
   source: AgendaSource;
   upcoming: AgendaEvent[];
   completedThisYear: AgendaEvent[];
+  /** Bekreftede oppdrag, kunder og land i inneværende kalenderår. Bare tall. */
+  stats: AgendaStats;
   /** Kun satt når AGENDA_TEAM_SIZE er et positivt heltall. */
   teamSize: number | null;
   error: AgendaError | null;

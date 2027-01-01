@@ -20,6 +20,7 @@ export default function AgendaTabs({
   year,
   teamSize,
   upcoming,
+  requestedCount,
   completed,
 }: {
   copy: AgendaCopy;
@@ -27,6 +28,7 @@ export default function AgendaTabs({
   year: number;
   teamSize: number | null;
   upcoming: AgendaEvent[];
+  requestedCount: number;
   completed: AgendaEvent[];
 }) {
   const [tab, setTab] = useState<TabId>("upcoming");
@@ -93,6 +95,7 @@ export default function AgendaTabs({
             year={year}
             teamSize={teamSize}
             rows={upcoming}
+            requestedCount={requestedCount}
           />
         )}
         {tab === "year" && (
@@ -110,15 +113,16 @@ function UpcomingPanel({
   year,
   teamSize,
   rows,
+  requestedCount,
 }: {
   copy: AgendaCopy;
   locale: Locale;
   year: number;
   teamSize: number | null;
   rows: AgendaEvent[];
+  requestedCount: number;
 }) {
-  const confirmed = rows.filter((row) => row.status === "confirmed").length;
-  const pending = rows.length - confirmed;
+  const confirmed = rows.length;
 
   return (
     <>
@@ -129,20 +133,22 @@ function UpcomingPanel({
             {copy.label} · {year}
           </span>
         </div>
-        <div className="flex items-center gap-1.5">
-          {confirmed > 0 && (
-            <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-emerald-400/20 bg-emerald-400/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">
-              <span className="size-1.5 rounded-full bg-emerald-300" />
-              {confirmed} {copy.confirmedLabel}
-            </span>
-          )}
-          {pending > 0 && (
-            <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-amber-300/20 bg-amber-300/10 px-2 py-0.5 text-[10px] font-semibold text-amber-200">
-              <span className="size-1.5 rounded-full bg-amber-200" />
-              {pending} {copy.pendingLabel}
-            </span>
-          )}
-        </div>
+        {(confirmed > 0 || requestedCount > 0) && (
+          <div className="flex flex-wrap items-center gap-1.5">
+            {confirmed > 0 && (
+              <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-emerald-400/25 bg-emerald-400/15 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">
+                <span aria-hidden>✓</span>
+                {confirmed} {copy.confirmedLabel}
+              </span>
+            )}
+            {requestedCount > 0 && (
+              <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-amber-300/25 bg-amber-300/15 px-2 py-0.5 text-[10px] font-semibold text-amber-200">
+                <span aria-hidden>◔</span>
+                {requestedCount} {copy.requestedLabel}
+              </span>
+            )}
+          </div>
+        )}
       </div>
 
       <EventList
@@ -155,7 +161,9 @@ function UpcomingPanel({
       />
 
       <p className="mt-auto border-t border-cream/10 pt-3 text-[11px] leading-relaxed text-sand">
-        {copy.autoNote}
+        {teamSize !== null
+          ? copy.roomNoteTeam.replace("{team}", String(teamSize))
+          : copy.roomNote}
       </p>
       {teamSize !== null && (
         <p className="mt-1 text-[11px] leading-relaxed text-sand">
@@ -274,11 +282,11 @@ function EventList({
   empty: string;
   delivered?: boolean;
 }) {
-  const canScroll = rows.length > 4;
+  const canScroll = rows.length > 5;
 
   return (
     <div className="relative">
-      <div className="max-h-[236px] overflow-y-auto pr-1.5 [scrollbar-width:thin]">
+      <div className="max-h-[340px] overflow-y-auto pr-1.5 [scrollbar-width:thin]">
         {rows.length === 0 ? (
           <p className="py-10 text-center text-sm text-sand">{empty}</p>
         ) : (
@@ -430,8 +438,8 @@ function RowStatus({
   }
   return (
     <StatusMark
-      label={status === "confirmed" ? copy.statusConfirmed : copy.statusPending}
-      tone={status === "confirmed" ? "ok" : "wait"}
+      label={status === "confirmed" ? copy.statusConfirmed : copy.statusRequested}
+      tone={status === "confirmed" ? "ok" : "open"}
     />
   );
 }
@@ -441,15 +449,17 @@ function StatusMark({
   tone,
 }: {
   label: string;
-  tone: "ok" | "wait" | "muted";
+  tone: "ok" | "wait" | "muted" | "open";
 }) {
   const dot =
     tone === "ok"
       ? "bg-emerald-300/80"
       : tone === "wait"
         ? "bg-amber-200/80"
-        : "bg-sand";
-  const text = tone === "muted" ? "text-sand" : "text-bone";
+        : tone === "open"
+          ? "border border-sand/80 bg-transparent"
+          : "bg-sand";
+  const text = tone === "muted" || tone === "open" ? "text-sand" : "text-bone";
 
   return (
     <span className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-[11px] font-medium ${text}`}>

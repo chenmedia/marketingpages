@@ -4,13 +4,16 @@ import ContactForm, { type ContactFormFields } from "./ContactForm";
 import { Suspense } from "react";
 import AgendaWidget, { AgendaSkeleton } from "./AgendaWidget";
 import { CLIENT_PORTAL_URL, contactEmail, postalAddressLine } from "@/lib/site";
-import { SHOW_CALENDAR } from "@/lib/public-flags";
+import { agendaStatsVisible, publicCalendarVisible } from "@/lib/public-flags";
+import { getAgendaData } from "@/lib/agenda/queries";
+import { getSiteStats } from "@/lib/stats/queries";
+import { resolveStatTiles } from "@/lib/stats/tiles";
 
 /*
-  Booking-seksjonen à la TON: kontaktkort og kommende kalender til
-  venstre, skjema til høyre. Mørk avslutning på alle sider (id="kontakt").
+  Booking-seksjonen à la TON: portrett, tall og kalender til venstre,
+  skjema til høyre. Mørk avslutning på alle sider (id="kontakt").
 */
-export default function ContactCTA({
+export default async function ContactCTA({
   dict,
   locale,
   heading,
@@ -24,13 +27,19 @@ export default function ContactCTA({
   fields?: ContactFormFields;
 }) {
   const { contact } = dict;
-  /*
-    Kalenderen vises bare når flagget er på og feeden finnes. Da beholder
-    kontaktkortet naturlig høyde, og kalenderen fyller resten av kolonnen.
-    Uten kalender strekker kortet seg til samme høyde som skjemaet på lg+.
-  */
-  const calendarOn =
-    SHOW_CALENDAR && Boolean(process.env.AGENDA_ICS_URL?.trim());
+  const calendarOn = publicCalendarVisible();
+  const tiles =
+    calendarOn && agendaStatsVisible()
+      ? resolveStatTiles({
+          stats: (await getAgendaData()).stats,
+          labels: {
+            assignments: contact.statsAssignments,
+            clients: contact.statsClients,
+            countries: contact.statsCountries,
+          },
+          admin: await getSiteStats(),
+        })
+      : [];
 
   return (
     <section id="kontakt" className="scroll-mt-24 relative overflow-hidden bg-ink text-cream">
@@ -59,59 +68,113 @@ export default function ContactCTA({
         </div>
 
         <div className="grid items-stretch gap-8 md:grid-cols-2">
-          {/* Venstre: kontaktkort og agenda */}
           <div className="flex min-w-0 flex-col gap-4 lg:h-full">
-            {/*
-              Kortet «Kai Chen / Eventfotograf» er skjult til et portrett
-              finnes. Kontaktinformasjonen står som tekst.
-            */}
-            <div
-              className={`flex flex-col rounded-2xl border border-cream/15 bg-cream/5 p-5 ${
-                calendarOn ? "" : "lg:h-full lg:flex-1"
-              }`}
-            >
-              <p className="meta-label text-sand">{contact.emailLabel}</p>
-              <a
-                href={`mailto:${contactEmail}`}
-                className="mt-2 block text-lg font-bold leading-tight underline decoration-sand underline-offset-4"
-              >
-                {contactEmail}
-              </a>
-              <p className="meta-label mt-4 text-sand">{contact.addressLabel}</p>
-              <p className="mt-2 text-sm text-sand">{postalAddressLine}</p>
-              {CLIENT_PORTAL_URL ? (
-                <div
-                  className={`mt-4 border-t border-cream/15 pt-4 ${
-                    calendarOn ? "" : "lg:mt-auto"
-                  }`}
-                >
-                  <p className="meta-label text-sand">{contact.portalLabel}</p>
-                  <p className="mt-2 text-sm text-sand">{contact.portalBody}</p>
-                  <a
-                    href={CLIENT_PORTAL_URL}
-                    className="mt-2 inline-block text-sm text-sand underline decoration-sand underline-offset-4"
-                  >
-                    {contact.portalLink} <span aria-hidden>↗</span>
-                  </a>
-                </div>
-              ) : null}
-            </div>
-
             {calendarOn ? (
-              <div className="flex min-h-0 flex-col lg:flex-1 [&>*]:h-full">
-                <Suspense fallback={<AgendaSkeleton />}>
-                  <AgendaWidget dict={dict} locale={locale} />
-                </Suspense>
-              </div>
-            ) : null}
+              <>
+                <figure className="relative aspect-[4/3] overflow-hidden rounded-2xl">
+                  <PlaceholderImage
+                    slot="kontakt-portrett"
+                    locale={locale}
+                    label={dict.about.portraitAlt}
+                    sizes="(max-width: 768px) 100vw, 40vw"
+                    className="h-full w-full"
+                  />
+                  <div
+                    aria-hidden
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-ink/85 to-transparent"
+                  />
+                  <figcaption className="absolute inset-x-4 bottom-4 text-cream">
+                    <p className="text-lg font-bold leading-tight">
+                      {contact.portraitName}{" "}
+                      <span className="text-sand">{contact.portraitAccent}</span>
+                    </p>
+                    <p className="mt-0.5 text-sm text-cream/90">{contact.portraitRole}</p>
+                  </figcaption>
+                </figure>
+
+                {tiles.length > 0 ? (
+                  <div
+                    className={`grid gap-2 ${
+                      tiles.length === 1
+                        ? "grid-cols-1"
+                        : tiles.length === 2
+                          ? "grid-cols-2"
+                          : "grid-cols-3"
+                    }`}
+                  >
+                    {tiles.map((tile) => (
+                      <StatTile key={tile.key} value={tile.value} label={tile.label} />
+                    ))}
+                  </div>
+                ) : null}
+
+                <div className="flex min-h-0 flex-col lg:flex-1 [&>*]:h-full">
+                  <Suspense fallback={<AgendaSkeleton />}>
+                    <AgendaWidget dict={dict} locale={locale} />
+                  </Suspense>
+                </div>
+              </>
+            ) : (
+              <ContactCard dict={dict} stretch />
+            )}
           </div>
 
-          {/* Høyre: skjema */}
-          <div className="h-full min-w-0">
+          <div className="flex h-full min-w-0 flex-col gap-4">
             <ContactForm dict={dict} locale={locale} fields={fields} />
+            {calendarOn ? <ContactCard dict={dict} /> : null}
           </div>
         </div>
       </div>
     </section>
+  );
+}
+
+function StatTile({ value, label }: { value: string; label: string }) {
+  return (
+    <div className="rounded-2xl border border-cream/10 bg-cream/[0.04] px-2 py-3 text-center">
+      <p className="text-2xl font-bold tabular-nums leading-none">{value}</p>
+      <p className="mt-1.5 text-[10px] font-semibold uppercase tracking-wide text-sand">
+        {label}
+      </p>
+    </div>
+  );
+}
+
+function ContactCard({
+  dict,
+  stretch = false,
+}: {
+  dict: Dictionary;
+  stretch?: boolean;
+}) {
+  const { contact } = dict;
+  return (
+    <div
+      className={`flex flex-col rounded-2xl border border-cream/15 bg-cream/5 p-5 ${
+        stretch ? "lg:h-full lg:flex-1" : ""
+      }`}
+    >
+      <p className="meta-label text-sand">{contact.emailLabel}</p>
+      <a
+        href={`mailto:${contactEmail}`}
+        className="mt-2 block text-lg font-bold leading-tight underline decoration-sand underline-offset-4"
+      >
+        {contactEmail}
+      </a>
+      <p className="meta-label mt-4 text-sand">{contact.addressLabel}</p>
+      <p className="mt-2 text-sm text-sand">{postalAddressLine}</p>
+      {CLIENT_PORTAL_URL ? (
+        <div className={`mt-4 border-t border-cream/15 pt-4 ${stretch ? "lg:mt-auto" : ""}`}>
+          <p className="meta-label text-sand">{contact.portalLabel}</p>
+          <p className="mt-2 text-sm text-sand">{contact.portalBody}</p>
+          <a
+            href={CLIENT_PORTAL_URL}
+            className="mt-2 inline-block text-sm text-sand underline decoration-sand underline-offset-4"
+          >
+            {contact.portalLink} <span aria-hidden>↗</span>
+          </a>
+        </div>
+      ) : null}
+    </div>
   );
 }

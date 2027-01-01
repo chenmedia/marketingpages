@@ -155,10 +155,16 @@ export interface Dictionary {
     headingAccent: string;
     lead: string;
     photographerRole: string;
+    portraitName: string;
+    portraitAccent: string;
+    portraitRole: string;
+    statsAssignments: string;
+    statsClients: string;
+    statsCountries: string;
     agenda: {
       label: string;
       confirmedLabel: string;
-      pendingLabel: string;
+      requestedLabel: string;
       /** Radbadge i flertall, «6 ledige» */
       freeLabel: string;
       /** Radbadge i entall. Norsk skiller «1 ledig» fra «2 ledige». */
@@ -167,7 +173,8 @@ export interface Dictionary {
       emptyLabel: string;
       /** Vises bare når AGENDA_TEAM_SIZE er satt. {team} byttes ut. */
       note: string;
-      autoNote: string;
+      roomNote: string;
+      roomNoteTeam: string;
       tabsLabel: string;
       tabUpcoming: string;
       tabYear: string;
@@ -180,7 +187,7 @@ export interface Dictionary {
       availBody: string;
       availCta: string;
       statusConfirmed: string;
-      statusPending: string;
+      statusRequested: string;
       statusDelivered: string;
       scrollHint: string;
     };

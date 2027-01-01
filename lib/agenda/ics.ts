@@ -7,7 +7,7 @@
   hoppes over, og avlyste hendelser kommer aldri ut.
 */
 
-export type IcsStatus = "confirmed" | "pending";
+export type IcsStatus = "confirmed" | "requested";
 
 export type IcsEvent = {
   uid: string;
@@ -19,6 +19,10 @@ export type IcsEvent = {
   status: IcsStatus;
   titleEn: string | null;
   locationEn: string | null;
+  /** Valgfri CLIENT:-linje. Brukes bare til å telle kunder, aldri vist. */
+  client: string | null;
+  /** Valgfri COUNTRY:-linje. Brukes bare til å telle land, aldri vist. */
+  country: string | null;
   /** Antall bookede når DESCRIPTION har CREW. null når feltet mangler. */
   crew: number | null;
   assigned: { initials: string; name: string }[];
@@ -275,8 +279,8 @@ function materialize(event: RawEvent): IcsEvent | null {
   if (endsOn < start.date) endsOn = start.date;
 
   const keys = readDescriptionKeys(event.description);
-  const pending =
-    event.statusRaw.toUpperCase() === "TENTATIVE" || keys.pending;
+  const requested =
+    event.statusRaw.toUpperCase() === "TENTATIVE" || keys.requested;
 
   const uid = event.uid || `ics:${start.date}:${endsOn}:${event.summary}`;
 
@@ -287,9 +291,11 @@ function materialize(event: RawEvent): IcsEvent | null {
     description: event.description,
     startsOn: start.date,
     endsOn,
-    status: pending ? "pending" : "confirmed",
+    status: requested ? "requested" : "confirmed",
     titleEn: keys.titleEn,
     locationEn: keys.locationEn,
+    client: keys.client,
+    country: keys.country,
     crew: keys.crew,
     assigned: keys.assigned,
   };
@@ -303,35 +309,41 @@ function isCancelled(status: string): boolean {
 function readDescriptionKeys(description: string): {
   titleEn: string | null;
   locationEn: string | null;
+  client: string | null;
+  country: string | null;
   crew: number | null;
   assigned: { initials: string; name: string }[];
-  pending: boolean;
+  requested: boolean;
 } {
   let titleEn: string | null = null;
   let locationEn: string | null = null;
+  let client: string | null = null;
+  let country: string | null = null;
   let crew: number | null = null;
   let assigned: { initials: string; name: string }[] = [];
-  let pending = false;
+  let requested = false;
 
   for (const raw of description.split("\n")) {
     const line = raw.trim();
-    const match = /^(EN|LOCATION_EN|CREW|STATUS|TEAM)\s*:\s*(.*)$/i.exec(line);
+    const match = /^(EN|LOCATION_EN|CREW|STATUS|TEAM|CLIENT|COUNTRY)\s*:\s*(.*)$/i.exec(line);
     if (!match) continue;
     const key = match[1].toUpperCase();
     const value = match[2].trim();
     if (key === "EN" && value) titleEn = value;
     else if (key === "LOCATION_EN" && value) locationEn = value;
+    else if (key === "CLIENT" && value) client = value;
+    else if (key === "COUNTRY" && value) country = value;
     else if (key === "CREW") {
       const n = /^(\d+)/.exec(value);
       if (n && Number(n[1]) > 0) crew = Number(n[1]);
     } else if (key === "TEAM") {
       assigned = parseTeam(value);
-    } else if (key === "STATUS" && /^pending$/i.test(value)) {
-      pending = true;
+    } else if (key === "STATUS" && /^(pending|requested|forespurt|tentative)$/i.test(value)) {
+      requested = true;
     }
   }
 
-  return { titleEn, locationEn, crew, assigned, pending };
+  return { titleEn, locationEn, client, country, crew, assigned, requested };
 }
 
 function parseTeam(value: string): { initials: string; name: string }[] {
