@@ -163,8 +163,24 @@ export interface Dictionary {
       freeOneLabel: string;
       fullLabel: string;
       emptyLabel: string;
+      /** Vises bare når AGENDA_TEAM_SIZE er satt. {team} byttes ut. */
       note: string;
       autoNote: string;
+      tabsLabel: string;
+      tabUpcoming: string;
+      tabYear: string;
+      tabAvailability: string;
+      yearSummary: string;
+      yearSummaryOne: string;
+      yearEmpty: string;
+      availEyebrow: string;
+      availTitle: string;
+      availBody: string;
+      availCta: string;
+      statusConfirmed: string;
+      statusPending: string;
+      statusDelivered: string;
+      scrollHint: string;
     };
     form: {
       name: string;
