@@ -98,8 +98,16 @@ export interface Dictionary {
     label: string;
     heading: string;
     lead: string;
-    cards: { title: string; sub: string; slug: "fotografering" | "videoproduksjon" | "prosjekter" }[];
-    linkLabel: string;
+    /** Faktasetning under ingressen, med kunder som står på flisene */
+    fact: string;
+    tiles: {
+      label: string;
+      client: string;
+      category?: "event" | "studio" | "fashion" | "interior" | "bil" | "sport";
+    }[];
+    allProjects: string;
+    /** Vises bare på mobil, under sveiperaden */
+    swipeHint: string;
     caseLink: string;
   };
   process: {

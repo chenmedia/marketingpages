@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { getDictionary, isLocale, localeBase, localePath } from "@/lib/i18n";
+import { getDictionary, isLocale, localeBase, localePath, type Dictionary, type Locale } from "@/lib/i18n";
 import { SHOW_DIGITAL_MARKETING } from "@/lib/public-flags";
 import { alternatesFor } from "@/lib/site";
+import { categoryByKey, categoryPath } from "@/lib/photography";
 import SectionLabel from "@/components/SectionLabel";
 import PhotoTicker from "@/components/PhotoTicker";
 import PlaceholderImage from "@/components/PlaceholderImage";
@@ -44,6 +45,64 @@ const serviceSlots = {
   innholdsproduksjon: "tjeneste-innhold",
   "digital-markedsforing": "tjeneste-3",
 } as const;
+
+type WorkTileData = Dictionary["work"]["tiles"][number];
+
+function WorkTile({
+  tile,
+  index,
+  locale,
+  className = "",
+  as: Tag = "div",
+}: {
+  tile: WorkTileData;
+  index: number;
+  locale: Locale;
+  className?: string;
+  as?: "div" | "li";
+}) {
+  const big = index === 0;
+  const href = localePath(
+    locale,
+    tile.category ? categoryPath(categoryByKey(tile.category)) : "/videoproduksjon",
+  );
+  return (
+    <Tag className={`min-w-0 ${className}`}>
+      <Link
+        href={href}
+        className="group relative block h-full overflow-hidden rounded-[12px] bg-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+      >
+        <PlaceholderImage
+          slot={`arbeid-${index + 1}`}
+          locale={locale}
+          label={tile.label}
+          sizes={
+            big || index === 1
+              ? "(max-width: 768px) 100vw, 50vw"
+              : "(max-width: 768px) 62vw, 25vw"
+          }
+          className="h-full w-full transition-transform duration-500 group-hover:scale-[1.03]"
+        />
+        <span
+          className={`absolute inset-x-0 bottom-0 min-w-0 bg-gradient-to-t from-ink/[0.88] to-transparent text-cream ${
+            big ? "px-4 pb-4 pt-14 md:px-[22px] md:pb-5" : "px-3 pb-3 pt-11 md:px-3 md:pb-3.5 lg:px-4"
+          }`}
+        >
+          <h3
+            className={`display hyphens-manual ${
+              big ? "text-xl md:text-[26px]" : "text-base md:text-[0.9375rem] lg:text-lg"
+            }`}
+          >
+            {tile.label}
+          </h3>
+          <span className="mt-1 block text-xs leading-snug text-pretty text-cream/85 sm:text-sm">
+            {tile.client.replaceAll(" · ", "\u00a0· ")}
+          </span>
+        </span>
+      </Link>
+    </Tag>
+  );
+}
 
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
@@ -324,37 +383,46 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             {dict.work.lead}
           </p>
         </div>
-        <div
-          className={`mt-10 grid gap-6 sm:grid-cols-2 ${
-            dict.work.cards.length % 4 === 0 ? "lg:grid-cols-4" : "md:grid-cols-3"
-          }`}
-        >
-          {dict.work.cards.map((card, i) => (
-            <Link
-              key={card.title}
-              href={localePath(locale, `/${card.slug}`)}
-              className="group relative block overflow-hidden rounded-lg bg-ink"
-            >
-              <PlaceholderImage
-                slot={`arbeid-${(i % 4) + 1}`}
-                locale={locale}
-                label={card.title}
-                sizes="(max-width: 768px) 100vw, 25vw"
-                className="aspect-[4/5] w-full transition-transform duration-300 group-hover:scale-[1.02]"
-              />
-              <span className="absolute inset-x-0 bottom-0 min-w-0 bg-gradient-to-t from-ink via-ink/90 to-transparent p-5 pt-16 text-cream">
-                <span className="display block text-xl [overflow-wrap:anywhere]">
-                  {card.title}
-                </span>
-                <span className="meta-label mt-1.5 block leading-relaxed text-balance [overflow-wrap:anywhere] text-sand">
-                  {card.sub.replaceAll(" · ", "\u00a0· ")}
-                </span>
-                <span className="meta-label mt-3 inline-block max-w-full border-b border-cream pb-0.5 [overflow-wrap:anywhere]">
-                  {dict.work.linkLabel} →
-                </span>
-              </span>
-            </Link>
+        {/*
+          Bildevegg: første flis er stor (2 × 2) og andre bred (2 × 1) på desktop,
+          så event står øverst. På mobil står de to første i full bredde, og
+          flis 3–8 ligger i én sveiperad som går ut til høyre skjermkant.
+          Sveiperaden bruker display: contents fra md, så alle åtte blir
+          rutenettelementer på desktop og nettbrett.
+        */}
+        <div className="mt-10 md:grid md:grid-cols-4 md:gap-3.5 md:[grid-auto-rows:160px] lg:[grid-auto-rows:190px] xl:[grid-auto-rows:212px]">
+          {dict.work.tiles.slice(0, 2).map((tile, i) => (
+            <WorkTile key={tile.label} tile={tile} index={i} locale={locale} className={i === 0 ? "h-[200px] md:col-span-2 md:row-span-2 md:h-auto" : "mt-3 h-[180px] md:col-span-2 md:mt-0 md:h-auto"} />
           ))}
+          <ul className="-mr-4 mt-3 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1 pr-4 [-ms-overflow-style:none] [scrollbar-width:none] sm:-mr-6 sm:pr-6 md:contents [&::-webkit-scrollbar]:hidden">
+            {dict.work.tiles.slice(2).map((tile, j) => (
+              <WorkTile
+                key={tile.label}
+                tile={tile}
+                index={j + 2}
+                locale={locale}
+                as="li"
+                className="h-[230px] w-[62vw] shrink-0 snap-start md:h-auto md:w-auto"
+              />
+            ))}
+          </ul>
+        </div>
+        <p aria-hidden className="meta-label mt-2.5 text-smoke md:hidden">
+          {dict.work.swipeHint}
+        </p>
+        {/*
+          Faktasetningen står under rutenettet: på mobil mellom sveipeteksten og
+          knappen, fra md på samme linje som knappen, til høyre for den.
+        */}
+        <div className="mt-4 flex flex-col items-start md:mt-7 md:flex-row md:items-center md:gap-8">
+          <p className="max-w-[560px] text-base leading-relaxed text-pretty text-smoke md:order-2">
+            {dict.work.fact}
+          </p>
+          <div className="mt-6 md:order-1 md:mt-0 md:shrink-0">
+            <CtaButton href={localePath(locale, "/prosjekter")} variant="outline">
+              {dict.work.allProjects} →
+            </CtaButton>
+          </div>
         </div>
       </section>
 

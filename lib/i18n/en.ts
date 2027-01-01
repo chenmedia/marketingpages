@@ -145,18 +145,21 @@ export const en: Dictionary = {
   },
   work: {
     label: "Our work",
-    heading: "From big brands to small breakfast seminars",
-    lead: "See the work by service, or every project in one place.",
-    cards: [
-      { title: "Photography", sub: "Events · Portraits · Fashion · Interiors · Cars · Sport", slug: "fotografering" },
-      {
-        title: "Video production",
-        sub: "Event films · Brand films · Food & drink",
-        slug: "videoproduksjon",
-      },
-      { title: "All projects", sub: "Photo and film in one place", slug: "prosjekter" },
+    heading: "Selected work",
+    lead: "Event photography, portraits, fashion, cars, interiors, sport and film for businesses in Oslo.",
+    fact: "We have photographed and filmed for clients including Startuplab, Slottsfjell, Nordisk Film Kino, Voyah and OBOS.",
+    tiles: [
+      { label: "Event photography", client: "Startuplab · Oslo Innovation Week", category: "event" },
+      { label: "Concerts and festivals", client: "Slottsfjell 2026", category: "event" },
+      { label: "Portraits", client: "Oslo Business Region", category: "studio" },
+      { label: "Fashion photography", client: "Shaping New Tomorrow", category: "fashion" },
+      { label: "Car photography", client: "Voyah", category: "bil" },
+      { label: "Interior photography", client: "Nordisk Film Kino, Colosseum", category: "interior" },
+      { label: "Sports photography", client: "OBOS · Summer League 3x3", category: "sport" },
+      { label: "Film", client: "ODA Network, winning film" },
     ],
-    linkLabel: "See the work",
+    allProjects: "See all projects",
+    swipeHint: "Swipe for more →",
     caseLink: "See the project",
   },
   process: {

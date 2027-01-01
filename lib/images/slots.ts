@@ -310,36 +310,78 @@ export const SLOTS: SlotDef[] = [
     fallbackFocal: [0.5, 0.5],
   },
 
-  // Forsiden, arbeidet vårt
-  ...[1, 2, 3, 4].map((n) => ({
-    slot: `arbeid-${n}`,
+  // Forsiden, arbeidet vårt: bildevegg med åtte fliser, fagområde stort og kunde under
+  ...(
+    [
+      {
+        label: "Flis 1, Eventfotografering, Startuplab · Oslo Innovation Week",
+        ratio: "liggende, stor (ca. 4:3)",
+        fallback: "/portfolio/startuplab-oiw/startuplab-oiw-4.webp",
+        fallbackAlt: "Mingling i expo-området under Oslo Innovation Week",
+        fallbackAltEn: "Networking in the expo area during Oslo Innovation Week",
+        fallbackFocal: [0.5, 0.5],
+      },
+      {
+        label: "Flis 2, Konsert og festival, Slottsfjell 2026",
+        ratio: "liggende, bred (ca. 2,6:1)",
+        fallback: "/portfolio/event/slottsfjell-2026-publikum.webp",
+        fallbackAlt: "Bandet står arm i arm på scenen og ser ut over et fullsatt publikum i rosa lys",
+        fallbackAltEn: "The band stands arm in arm on stage, looking out over a packed audience in pink light",
+        fallbackFocal: [0.5, 0.7],
+      },
+      {
+        label: "Flis 3, Portrett, Oslo Business Region",
+        ratio: "liggende (ca. 4:3)",
+        fallback: "/portfolio/obr-laiout/obr-laiout-3.webp",
+        fallbackAlt: "Portrett av en smilende mann i hvit høyhalset genser foran en moderne bygning",
+        fallbackAltEn: "Portrait of a smiling man in a white turtleneck in front of a modern building",
+        fallbackFocal: [0.5, 0.25],
+      },
+      {
+        label: "Flis 4, Motefotografering, Shaping New Tomorrow",
+        ratio: "liggende (ca. 4:3)",
+        fallback: "/portfolio/fashion/shaping-new-tomorrow-1.webp",
+        fallbackAlt: "Mann i hvit langermet genser sitter på en steinsokkel i lavt kveldslys",
+        fallbackAltEn: "Man in a white long-sleeve top sitting on a stone plinth in low evening sun",
+        fallbackFocal: [0.5, 0.3],
+      },
+      {
+        label: "Flis 5, Bilfotografering, Voyah",
+        ratio: "liggende (ca. 4:3)",
+        fallback: "/portfolio/voyah-forde/voyah-forde-4.webp",
+        fallbackAlt: "Svart Voyah SUV parkert ved fjorden på turen til Førde",
+        fallbackAltEn: "Black Voyah SUV parked by the fjord on the trip to Førde",
+        fallbackFocal: [0.6, 0.6],
+      },
+      {
+        label: "Flis 6, Interiørfotografering, Nordisk Film Kino, Colosseum",
+        ratio: "liggende (ca. 4:3)",
+        fallback: "/portfolio/interior/nfk-colosseum-1.webp",
+        fallbackAlt: "Kinosalen på Colosseum med røde seterader under kuppeltaket, der et stort øye er projisert",
+        fallbackAltEn: "The Colosseum cinema auditorium with rows of red seats beneath the domed ceiling, where a large eye is projected",
+        fallbackFocal: [0.45, 0.5],
+      },
+      {
+        label: "Flis 7, Sportsfotografering, OBOS · Summer League 3x3",
+        ratio: "liggende (ca. 4:3)",
+        fallback: "/portfolio/sport/obos-3x3-1.webp",
+        fallbackAlt: "Basketballspiller driver mot kurven forbi forsvarer på utendørsbane med OBOS-flagg",
+        fallbackAltEn: "Basketball player driving past a defender on an outdoor court lined with OBOS flags",
+        fallbackFocal: [0.5, 0.35],
+      },
+      {
+        label: "Flis 8, Film, ODA Network",
+        ratio: "liggende (ca. 4:3)",
+        fallback: "/portfolio/video/oda-vinnerfilm-kristine.webp",
+        fallbackAlt: "Tittelkort fra ODA-vinnerfilmen med ODA Network-logoen mot rød og lilla bakgrunn",
+        fallbackAltEn: "Title card from the ODA winning film with the ODA Network logo on a red and purple background",
+        fallbackFocal: [0.5, 0.5],
+      },
+    ] as const
+  ).map((tile, i) => ({
+    slot: `arbeid-${i + 1}`,
     group: "Forsiden, arbeidet vårt",
-    label: `Prosjektkort ${n}`,
-    ratio: "4:5",
-    fallback: [
-      "/portfolio/event/snap-focus-3.webp",
-      "/portfolio/video/obos-bo-kompakt.webp",
-      "/portfolio/startuplab-oiw/startuplab-oiw-2.webp",
-      "/portfolio/event/obf-4.webp",
-    ][n - 1],
-    fallbackAlt: [
-      "Foredragsholder på scenen foran publikum, med en stor mobilskjerm på veggen bak",
-      "Stillbilde fra OBOS-filmen om Bo Kompakt",
-      "To foredragsholdere på den røde scenen, sett bakfra mot balkongene",
-      "Deltakere med navneskilt i samtale ved en utstillerstand på messeområdet",
-    ][n - 1],
-    fallbackAltEn: [
-      "Speaker on stage in front of an audience, with a large phone screen on the wall behind",
-      "Still from the OBOS film about Bo Kompakt",
-      "Two speakers on the red stage, seen from behind toward the balconies",
-      "Attendees with name badges chatting at an exhibitor stand in the expo area",
-    ][n - 1],
-    fallbackFocal: ([
-      [0.5, 0.4],
-      [0.48, 0.42],
-      [0.48, 0.45],
-      [0.62, 0.5],
-    ] as const)[n - 1],
+    ...tile,
   })),
 
   /*
