@@ -248,7 +248,7 @@ export const no: Dictionary = {
     photographerRole: "Eventfotograf · Chen Media",
     portraitName: "Kai",
     portraitAccent: "Chen",
-    portraitRole: "Eventfotograf og filmskaper · Chen Media",
+    portraitRole: "Eventfotograf · Chen Media",
     statsAssignments: "Oppdrag i år",
     statsClients: "Kunder i år",
     statsCountries: "Land i år",

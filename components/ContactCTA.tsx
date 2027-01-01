@@ -71,7 +71,7 @@ export default async function ContactCTA({
           <div className="flex min-w-0 flex-col gap-4 lg:h-full">
             {calendarOn ? (
               <>
-                <figure className="relative h-52 overflow-hidden rounded-2xl sm:h-56">
+                <figure className="relative aspect-[4/3] overflow-hidden rounded-2xl">
                   <PlaceholderImage
                     slot="kontakt-portrett"
                     locale={locale}
@@ -89,11 +89,6 @@ export default async function ContactCTA({
                       <span className="text-sand">{contact.portraitAccent}</span>
                     </p>
                     <p className="mt-0.5 text-sm text-cream/90">{contact.portraitRole}</p>
-                    {dict.about.photoCredit ? (
-                      <p className="mt-1 text-[10px] tracking-wide text-cream/70">
-                        {dict.about.photoCredit}
-                      </p>
-                    ) : null}
                   </figcaption>
                 </figure>
 
