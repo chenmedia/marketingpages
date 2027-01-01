@@ -7,6 +7,7 @@ import { contactEmail, defaultOgImage, logoPath, organisationNumber, postalAddre
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import StickyBar from "@/components/StickyBar";
+import { Analytics } from "@vercel/analytics/next";
 
 // Samme font som tonmedia.com: Plus Jakarta Sans, hele siden.
 const jakarta = Plus_Jakarta_Sans({
@@ -125,6 +126,7 @@ export default async function LocaleLayout({
         <Footer locale={locale} dict={dict} />
         {/* Tilgjengelighetslinjen er uten kilde, så den vises ikke. */}
         <StickyBar dict={dict} showAvailability={false} />
+        <Analytics />
       </body>
     </html>
   );
