@@ -53,12 +53,17 @@ function resolveLocale(request: NextRequest): Locale {
   return fromAcceptLanguage(request.headers.get("accept-language"));
 }
 
-/** Stier som krever Supabase-session. Alt annet er offentlige, statiske sider. */
-function needsSession(pathname: string) {
+/**
+ * Stier som ikke skal gjennom språk-rewriten. Admin krever session.
+ * Innlogging og passordflyten må også slippe gjennom uten å bli skrevet om
+ * til /no/..., og /auth/confirm må kunne åpnes uten session.
+ */
+function isAuthPath(pathname: string) {
   return (
     pathname.startsWith("/admin") ||
     pathname.startsWith("/auth") ||
-    pathname === "/logg-inn"
+    pathname === "/logg-inn" ||
+    pathname.startsWith("/logg-inn/")
   );
 }
 
@@ -79,7 +84,7 @@ export async function proxy(request: NextRequest) {
     offentlige sidene ville hengt Set-Cookie og no-store på dem, og dermed
     drept CDN-cachingen for hele nettstedet.
   */
-  if (needsSession(pathname)) {
+  if (isAuthPath(pathname)) {
     const { response, user } = await updateSession(request);
 
     if (pathname.startsWith("/admin") && !user) {
@@ -87,6 +92,11 @@ export async function proxy(request: NextRequest) {
       target.searchParams.set("neste", pathname);
       return withSessionCookies(NextResponse.redirect(target), response);
     }
+    /*
+      Bare selve innloggingssiden sender en innlogget bruker videre.
+      /logg-inn/glemt-passord og /auth/* må kunne åpnes mens man har session,
+      ellers rekker man ikke å velge nytt passord etter lenken i e-posten.
+    */
     if (pathname === "/logg-inn" && user) {
       return withSessionCookies(
         NextResponse.redirect(new URL("/admin", request.url)),

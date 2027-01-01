@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import Link from "next/link";
 import { signIn, type LoginState } from "./actions";
 
 const field =
@@ -57,6 +58,15 @@ export default function LoginForm({ next }: { next: string }) {
       >
         {pending ? "Logger inn …" : "Logg inn"}
       </button>
+
+      <p className="text-center text-sm text-smoke">
+        <Link
+          href="/logg-inn/glemt-passord"
+          className="underline decoration-smoke/50 underline-offset-4 hover:text-ink"
+        >
+          Glemt passord?
+        </Link>
+      </p>
     </form>
   );
 }
