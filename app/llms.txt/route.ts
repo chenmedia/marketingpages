@@ -19,6 +19,7 @@ Chen Media er medlem av Norges Fotografforbund.
 - Forside: ${origin}/
 - Fotografering: ${origin}/fotografering
 - Videoproduksjon: ${origin}/videoproduksjon
+- Merkevarefilm: ${origin}/videoproduksjon/merkevarefilm
 - Innholdsproduksjon: ${origin}/innholdsproduksjon
 - Prosjekter: ${origin}/prosjekter
 - AI-policy: ${origin}/ai-policy
@@ -35,6 +36,7 @@ Chen Media is a member of Norges Fotografforbund.
 - Home: ${origin}/en
 - Photography: ${origin}/en/fotografering
 - Video production: ${origin}/en/videoproduksjon
+- Brand film: ${origin}/en/videoproduksjon/merkevarefilm
 - Content production: ${origin}/en/innholdsproduksjon
 - Projects: ${origin}/en/prosjekter
 - AI policy: ${origin}/en/ai-policy

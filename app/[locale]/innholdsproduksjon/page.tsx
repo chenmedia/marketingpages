@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getDictionary, isLocale, localeBase } from "@/lib/i18n";
 import { alternatesFor } from "@/lib/site";
@@ -8,6 +9,7 @@ import {
   CONTENT_UI,
   contentTiles,
 } from "@/lib/content";
+import { VIDEO_CATEGORIES, videoCategoryPath } from "@/lib/video";
 import { enquiryFormFields } from "@/lib/enquiry-prompt";
 import SectionLabel from "@/components/SectionLabel";
 import PlaceholderImage from "@/components/PlaceholderImage";
@@ -38,6 +40,7 @@ export default async function ContentProductionPage({
   const dict = getDictionary(locale);
   const base = localeBase(locale);
   const ui = CONTENT_UI.hub;
+  const brandFilm = VIDEO_CATEGORIES.find((category) => category.key === "innhold");
 
   return (
     <>
@@ -61,6 +64,16 @@ export default async function ContentProductionPage({
             </h1>
             <p className="mt-8 max-w-xl text-base leading-relaxed text-smoke sm:text-lg">
               {ui.lead[locale]}
+            </p>
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-smoke">
+              {ui.brandFilmNote[locale]}{" "}
+              <Link
+                href={localePath(locale, brandFilm ? videoCategoryPath(brandFilm) : "/videoproduksjon/merkevarefilm")}
+                className="text-ink underline"
+              >
+                {ui.brandFilmLink[locale]}
+              </Link>
+              .
             </p>
             <div className="mt-10">
               <SectionLabel>{ui.deliver[locale]}</SectionLabel>

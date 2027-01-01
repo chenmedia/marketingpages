@@ -114,7 +114,17 @@ const nextConfig: NextConfig = {
       ...alias("/fotografering/fashion", "/fotografering/fashion-og-ecommerce"),
       ...alias("/fotografering/studio", "/fotografering/kampanje-og-studio"),
       ...alias("/videoproduksjon/event", "/videoproduksjon/eventfilm"),
-      ...alias("/videoproduksjon/innhold", "/videoproduksjon/innholdsproduksjon"),
+      ...alias("/videoproduksjon/innhold", "/videoproduksjon/merkevarefilm"),
+      {
+        source: "/videoproduksjon/innholdsproduksjon",
+        destination: "/videoproduksjon/merkevarefilm",
+        statusCode: 301,
+      },
+      {
+        source: "/en/videoproduksjon/innholdsproduksjon",
+        destination: "/en/videoproduksjon/merkevarefilm",
+        statusCode: 301,
+      },
       ...alias("/videoproduksjon/mat", "/videoproduksjon/mat-og-drikke"),
       { source: "/privacy", destination: "/personvern", permanent: true },
       { source: "/en/personvern", destination: "/en/privacy", permanent: true },

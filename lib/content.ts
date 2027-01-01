@@ -137,6 +137,11 @@ export const CONTENT_UI = {
       ],
     },
     cta: { no: "Ta en prat", en: "Let's talk" },
+    brandFilmNote: {
+      no: "Vil dere bare ha merkevarefilm, se",
+      en: "If you only want a brand film, see",
+    },
+    brandFilmLink: { no: "merkevarefilm", en: "brand film" },
     processLabel: { no: "Slik fungerer det", en: "How it works" },
     steps: [
       {

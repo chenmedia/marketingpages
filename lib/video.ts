@@ -85,7 +85,7 @@ export const VIDEO_CATEGORIES: VideoCategory[] = [
   },
   {
     key: "innhold",
-    slug: "innholdsproduksjon",
+    slug: "merkevarefilm",
     title: { no: "Merkevarefilm", en: "Brand film" },
     teaser: {
       no: "Merkevare- og produktfilm til nett, butikk og sosiale medier.",

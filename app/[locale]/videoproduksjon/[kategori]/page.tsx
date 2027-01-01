@@ -103,6 +103,17 @@ export default async function VideoCategoryPage({
             <p className="mt-8 max-w-xl text-base leading-relaxed text-smoke sm:text-lg">
               {category.lead[locale]}
             </p>
+            {category.key === "innhold" && (
+              <p className="mt-4 max-w-xl text-base leading-relaxed text-smoke">
+                {locale === "no"
+                  ? "Vil dere ha foto og film hver måned, se "
+                  : "If you want photos and film every month, see "}
+                <Link href={localePath(locale, "/innholdsproduksjon")} className="text-ink underline">
+                  {locale === "no" ? "innholdsproduksjon" : "content production"}
+                </Link>
+                .
+              </p>
+            )}
           </div>
           <div className="min-w-0 md:pt-3">
             <SectionLabel>{ui.deliver[locale]}</SectionLabel>
