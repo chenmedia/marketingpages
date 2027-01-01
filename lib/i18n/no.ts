@@ -303,6 +303,9 @@ export const no: Dictionary = {
     reply: `${REPLY_PROMISE.no}.`,
     emailLabel: "E-post",
     addressLabel: "Adresse",
+    portalLabel: "Kundeportal",
+    portalBody: "Kunder med fast prisavtale bruker egen bookingportal",
+    portalLink: "booking.chenmedia.no",
   },
   sticky: {
     available: "Ledig for arrangementet ditt",

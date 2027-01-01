@@ -3,7 +3,8 @@ import PlaceholderImage from "./PlaceholderImage";
 import ContactForm, { type ContactFormFields } from "./ContactForm";
 import { Suspense } from "react";
 import AgendaWidget, { AgendaSkeleton } from "./AgendaWidget";
-import { contactEmail, postalAddressLine } from "@/lib/site";
+import { CLIENT_PORTAL_URL, contactEmail, postalAddressLine } from "@/lib/site";
+import { SHOW_CALENDAR } from "@/lib/public-flags";
 
 /*
   Booking-seksjonen à la TON: kontaktkort og kommende kalender til
@@ -23,6 +24,13 @@ export default function ContactCTA({
   fields?: ContactFormFields;
 }) {
   const { contact } = dict;
+  /*
+    Kalenderen vises bare når flagget er på og feeden finnes. Da beholder
+    kontaktkortet naturlig høyde, og kalenderen fyller resten av kolonnen.
+    Uten kalender strekker kortet seg til samme høyde som skjemaet på lg+.
+  */
+  const calendarOn =
+    SHOW_CALENDAR && Boolean(process.env.AGENDA_ICS_URL?.trim());
 
   return (
     <section id="kontakt" className="scroll-mt-24 relative overflow-hidden bg-ink text-cream">
@@ -52,12 +60,16 @@ export default function ContactCTA({
 
         <div className="grid items-stretch gap-8 md:grid-cols-2">
           {/* Venstre: kontaktkort og agenda */}
-          <div className="flex min-w-0 flex-col gap-4">
+          <div className="flex min-w-0 flex-col gap-4 lg:h-full">
             {/*
               Kortet «Kai Chen / Eventfotograf» er skjult til et portrett
               finnes. Kontaktinformasjonen står som tekst.
             */}
-            <div className="rounded-2xl border border-cream/15 bg-cream/5 p-5">
+            <div
+              className={`flex flex-col rounded-2xl border border-cream/15 bg-cream/5 p-5 ${
+                calendarOn ? "" : "lg:h-full lg:flex-1"
+              }`}
+            >
               <p className="meta-label text-sand">{contact.emailLabel}</p>
               <a
                 href={`mailto:${contactEmail}`}
@@ -67,11 +79,31 @@ export default function ContactCTA({
               </a>
               <p className="meta-label mt-4 text-sand">{contact.addressLabel}</p>
               <p className="mt-2 text-sm text-sand">{postalAddressLine}</p>
+              {CLIENT_PORTAL_URL ? (
+                <div
+                  className={`mt-4 border-t border-cream/15 pt-4 ${
+                    calendarOn ? "" : "lg:mt-auto"
+                  }`}
+                >
+                  <p className="meta-label text-sand">{contact.portalLabel}</p>
+                  <p className="mt-2 text-sm text-sand">{contact.portalBody}</p>
+                  <a
+                    href={CLIENT_PORTAL_URL}
+                    className="mt-2 inline-block text-sm text-sand underline decoration-sand underline-offset-4"
+                  >
+                    {contact.portalLink} <span aria-hidden>↗</span>
+                  </a>
+                </div>
+              ) : null}
             </div>
 
-            <Suspense fallback={<AgendaSkeleton />}>
-              <AgendaWidget dict={dict} locale={locale} />
-            </Suspense>
+            {calendarOn ? (
+              <div className="flex min-h-0 flex-col lg:flex-1 [&>*]:h-full">
+                <Suspense fallback={<AgendaSkeleton />}>
+                  <AgendaWidget dict={dict} locale={locale} />
+                </Suspense>
+              </div>
+            ) : null}
           </div>
 
           {/* Høyre: skjema */}

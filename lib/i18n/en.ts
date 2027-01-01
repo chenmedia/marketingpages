@@ -304,6 +304,9 @@ export const en: Dictionary = {
     reply: `${REPLY_PROMISE.en}.`,
     emailLabel: "Email",
     addressLabel: "Address",
+    portalLabel: "Client portal",
+    portalBody: "Clients with a fixed price agreement use their own booking portal",
+    portalLink: "booking.chenmedia.no",
   },
   sticky: {
     available: "Available for your event",
