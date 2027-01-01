@@ -5,9 +5,11 @@ import { createAnonClient } from "@/lib/supabase/anon";
 import { todayInOslo } from "./date";
 import { normalizeCalendarUrl } from "./feed";
 import { parseIcs, type IcsEvent } from "./ics";
+import { PREVIEW_AGENDA_ICS } from "./preview-fixture";
 import { partitionAgenda } from "./select";
 import { parseAgendaTeamSize } from "./team-size";
 import type { AgendaData, AgendaError, AgendaEvent, AgendaRow } from "./types";
+import { previewCalendarFixtureEnabled } from "@/lib/public-flags";
 
 export const AGENDA_TAG = "agenda";
 
@@ -58,6 +60,17 @@ const loadAgenda = unstable_cache(
       };
     }
 
+    if (sourceKey === "preview-fixture") {
+      const events = parseIcs(PREVIEW_AGENDA_ICS).map(fromIcs);
+      const split = partitionAgenda(events, today);
+      return {
+        source: "ics",
+        upcoming: split.upcoming,
+        completedThisYear: split.completedThisYear,
+        error: null,
+      };
+    }
+
     const url = process.env.AGENDA_ICS_URL?.trim() ?? "";
     const fetched = await readIcsFeed(url);
     const split = partitionAgenda(fetched.events, today);
@@ -81,7 +94,11 @@ export async function getAgendaData(): Promise<AgendaData> {
   const teamSize = parseAgendaTeamSize(process.env.AGENDA_TEAM_SIZE);
   try {
     const url = process.env.AGENDA_ICS_URL?.trim() ?? "";
-    const key = url ? `ics:${hashUrl(url)}` : "supabase";
+    const key = url
+      ? `ics:${hashUrl(url)}`
+      : previewCalendarFixtureEnabled()
+        ? "preview-fixture"
+        : "supabase";
     const data = await loadAgenda(key);
     return { ...data, teamSize };
   } catch {
@@ -150,7 +167,7 @@ function fromIcs(event: IcsEvent): AgendaEvent {
 
 function fromSupabase(row: AgendaRow): AgendaEvent {
   const assigned = Array.isArray(row.assigned) ? row.assigned : [];
-  return {
+  const event: AgendaEvent = {
     id: row.id,
     starts_on: row.starts_on,
     ends_on: row.ends_on,
@@ -158,10 +175,11 @@ function fromSupabase(row: AgendaRow): AgendaEvent {
     title_en: row.title_en || row.title_no,
     location_no: row.location_no,
     location_en: row.location_en,
-    status: row.status === "confirmed" ? "confirmed" : "pending",
+    status: row.status === "confirmed" ? "confirmed" : "requested",
     crew: assigned.length > 0 ? assigned.length : null,
     assigned,
   };
+  return event;
 }
 
 function hashUrl(url: string): string {

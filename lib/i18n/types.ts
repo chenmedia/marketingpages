@@ -158,7 +158,7 @@ export interface Dictionary {
     agenda: {
       label: string;
       confirmedLabel: string;
-      pendingLabel: string;
+      requestedLabel: string;
       /** Radbadge i flertall, «6 ledige» */
       freeLabel: string;
       /** Radbadge i entall. Norsk skiller «1 ledig» fra «2 ledige». */
@@ -180,7 +180,7 @@ export interface Dictionary {
       availBody: string;
       availCta: string;
       statusConfirmed: string;
-      statusPending: string;
+      statusRequested: string;
       statusDelivered: string;
       scrollHint: string;
     };

@@ -14,6 +14,25 @@ export function calendarEnabled(env: NodeJS.ProcessEnv = process.env): boolean {
   return env.SHOW_CALENDAR === "true" || env.NEXT_PUBLIC_SHOW_CALENDAR === "true";
 }
 
+/**
+ * Forhåndsvisningen har ingen hemmelig feed. Da vises en fast eksempelkalender,
+ * bare når Vercel bygger en preview. Produksjon og lokal kjøring uten
+ * VERCEL_ENV=preview bruker aldri eksempeldata.
+ */
+export function previewCalendarFixtureEnabled(
+  env: NodeJS.ProcessEnv = process.env
+): boolean {
+  return env.VERCEL_ENV === "preview" && !env.AGENDA_ICS_URL?.trim();
+}
+
+/** Offentlig kalender: ekte feed når bryteren er på, ellers bare preview-eksempelet. */
+export function publicCalendarVisible(
+  env: NodeJS.ProcessEnv = process.env
+): boolean {
+  if (previewCalendarFixtureEnabled(env)) return true;
+  return calendarEnabled(env) && Boolean(env.AGENDA_ICS_URL?.trim());
+}
+
 export const SHOW_CALENDAR = calendarEnabled();
 export const SHOW_NEWS = false;
 export const SHOW_DIGITAL_MARKETING = false;

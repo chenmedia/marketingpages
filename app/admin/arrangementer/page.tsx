@@ -77,8 +77,9 @@ function CalendarSyncStatus({
       <p className="mt-3 text-sm text-smoke">
         Valgfritt i beskrivelsen på hendelsen: <code>TEAM: KC, TW</code> viser
         initialene. <code>CREW: 2</code> brukes bare når AGENDA_TEAM_SIZE er
-        satt. <code>STATUS: pending</code> viser raden som reservert. Uten
-        TEAM står raden uten initialer.
+        satt. <code>STATUS: pending</code>, <code>STATUS: requested</code> og
+        <code>STATUS: forespurt</code> telles som forespurt og vises ikke som
+        rad. Uten TEAM står raden uten initialer.
       </p>
     </section>
   );

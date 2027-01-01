@@ -249,7 +249,7 @@ export const no: Dictionary = {
     agenda: {
       label: "Kommende agenda",
       confirmedLabel: "bekreftet",
-      pendingLabel: "reservert",
+      requestedLabel: "forespurt",
       freeLabel: "ledige",
       freeOneLabel: "ledig",
       fullLabel: "fullbooket",
@@ -269,7 +269,7 @@ export const no: Dictionary = {
         "Kai setter sammen teamet av fotografer og videografer etter hva oppdraget krever. Skriv dato, sted og tidspunkt i skjemaet, så svarer vi på om vi kan ta det.",
       availCta: "Sjekk din dato",
       statusConfirmed: "Bekreftet",
-      statusPending: "Reservert",
+      statusRequested: "Forespurt",
       statusDelivered: "Levert",
       scrollHint: "scroll ▾",
     },

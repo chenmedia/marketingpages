@@ -250,7 +250,7 @@ export const en: Dictionary = {
     agenda: {
       label: "Upcoming agenda",
       confirmedLabel: "confirmed",
-      pendingLabel: "reserved",
+      requestedLabel: "requested",
       freeLabel: "free",
       freeOneLabel: "free",
       fullLabel: "fully booked",
@@ -270,7 +270,7 @@ export const en: Dictionary = {
         "Kai puts the team together from photographers and videographers based on what the assignment needs. Add the date, venue and times in the form, and we will tell you whether we can take it.",
       availCta: "Check your date",
       statusConfirmed: "Confirmed",
-      statusPending: "Reserved",
+      statusRequested: "Requested",
       statusDelivered: "Delivered",
       scrollHint: "scroll ▾",
     },

@@ -31,7 +31,7 @@ export type AgendaEvent = {
   title_en: string;
   location_no: string;
   location_en: string | null;
-  status: "confirmed" | "pending";
+  status: "confirmed" | "requested";
   /**
    * Bookede personer når kilden faktisk oppgir det (CREW eller tildelte
    * fotografer). null betyr at vi ikke vet, og da vises ingen ledig-telling.

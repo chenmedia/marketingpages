@@ -16,7 +16,7 @@ skal ikke brukes.
    - `AGENDA_ICS_URL` = den hemmelige lenken. Merk den **Sensitive**.
    - `SHOW_CALENDAR` = `true`. `NEXT_PUBLIC_SHOW_CALENDAR=true` gjør det samme.
    - `AGENDA_TEAM_SIZE` er valgfri. Uten den viser widgeten **Bekreftet** eller
-     **Reservert**, og aldri et oppdiktet antall ledige.
+     **Forespurt**, og aldri et oppdiktet antall ledige.
 3. Deploy på nytt. Etter det kan du trykke **Synkroniser kalender nå** på
    `/admin/arrangementer`. Kalenderen hentes ellers på nytt hvert 15. minutt.
 
@@ -34,9 +34,23 @@ Widgeten har tre faner:
 - **Tilgjengelighet**: tekst om at Kai setter sammen teamet etter oppdraget,
   og knappen **Sjekk din dato** som går til kontaktskjemaet.
 
-`STATUS:TENTATIVE` i kalenderen, eller linjen `STATUS: pending` i
-beskrivelsen, vises som **Reservert**. `STATUS:CANCELLED` vises ikke.
-Alt annet vises som **Bekreftet**.
+Det finnes to offentlige statuser:
+
+- **Bekreftet** / **Confirmed**: signert avtale. Dette er standard. Ingen
+  `STATUS`-linje trengs.
+- **Forespurt** / **Requested**: oppdraget står i kalenderen, men avtalen er
+  ikke signert. Gjelder forespørsler og tentative bookinger.
+
+`STATUS:TENTATIVE` i kalenderen, eller en av linjene `STATUS: pending`,
+`STATUS: requested`, `STATUS: forespurt` eller `STATUS: tentative` i
+beskrivelsen, telles som **Forespurt**.
+`STATUS:CANCELLED` vises ikke. Alt annet vises som **Bekreftet**.
+
+Listen under **Kommende** viser bare bekreftede oppdrag. Forespurte
+hendelser vises ikke som rader. De telles øverst, for eksempel
+**3 bekreftet · 2 forespurt**. Tittel, lokale og beskrivelse for et
+forespurt oppdrag sendes ikke til nettleseren. Kai skriver fortsatt full
+tittel i Google Calendar.
 
 Heldagshendelser bruker Googles eksklusive sluttdato. En hendelse fra 12. til
 14. mars lagres i iCal med `DTEND` 15. mars, og vises som 12.–14.
@@ -51,7 +65,7 @@ EN: English title
 LOCATION_EN: English location
 CREW: 2
 TEAM: KC, TW
-STATUS: pending
+STATUS: requested
 ```
 
 `TEAM: KC, TW` viser initialene. `TEAM: Kai Chen, Tim Werner` blir `KC` og
@@ -65,6 +79,9 @@ satt.
 ## Når feeden mangler
 
 Hvis `AGENDA_ICS_URL` ikke er satt, vises ikke kalenderen på nettstedet.
+Unntaket er Vercel-preview (`VERCEL_ENV=preview`): der vises en fast
+eksempelkalender slik at statusene kan ses før feeden er koblet til.
+Produksjon bruker aldri eksempeldata.
 Admin kan fortsatt lese Supabase `agenda_public` for kommende oppdrag.
 Fanen **I år** kommer bare fra iCal-feeden.
 
@@ -76,6 +93,10 @@ Når `AGENDA_ICS_URL` er satt, leses bare den feeden. En feil der faller ikke
 tilbake til Supabase.
 
 ## Personvern
+
+Forespurte oppdrag vises ikke med navn på den offentlige siden. Bare
+antallet går ut, slik at det ikke går an å se hvilke jobber som ennå ikke
+er avklart.
 
 Den hemmelige adressen er en hemmelighet. Hvem som helst med lenken kan lese
 kalenderen. Den skal ikke inn i klientkoden, i logger eller i admin-visningen.

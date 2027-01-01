@@ -1,0 +1,86 @@
+/*
+  Eksempelkalender for Vercel-preview når AGENDA_ICS_URL mangler.
+  Titlene på forespurte rader er med vilje ekte-lignende, slik at
+  forhåndsvisningen kan vise at de ikke kommer ut. Produksjon leser aldri
+  denne strengen.
+*/
+export const PREVIEW_AGENDA_ICS = `BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Chen Media//preview//NO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Chen Media preview
+X-WR-TIMEZONE:Europe/Oslo
+BEGIN:VEVENT
+UID:preview-kickoff@chenmedia.no
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270110
+SUMMARY:Aktiv kick-off 2027 – Pitchevent
+LOCATION:Oslo
+DESCRIPTION:TEAM: KC
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:preview-requested-conference@chenmedia.no
+DTSTART;VALUE=DATE:20270204
+DTEND;VALUE=DATE:20270205
+SUMMARY:Hemmelig kundekonferanse for Nordlys AS
+LOCATION:Oslo Spektrum\\, Oslo
+DESCRIPTION:STATUS: requested\\nTEAM: TW
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:preview-alkovett@chenmedia.no
+DTSTART;VALUE=DATE:20270308
+DTEND;VALUE=DATE:20270310
+SUMMARY:Alkovettkonferansen 2027 – Av-og-til
+LOCATION:Oslo
+DESCRIPTION:TEAM: KC, NP
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:preview-requested-launch@chenmedia.no
+DTSTART;VALUE=DATE:20270415
+DTEND;VALUE=DATE:20270416
+SUMMARY:Lansering av hemmelig produkt for Fjordlys
+LOCATION:Oslo
+DESCRIPTION:STATUS: pending
+STATUS:TENTATIVE
+END:VEVENT
+BEGIN:VEVENT
+UID:preview-requested-energy@chenmedia.no
+DTSTART;VALUE=DATE:20270518
+DTEND;VALUE=DATE:20270520
+SUMMARY:Energikonferansen 2027 for Statnett
+LOCATION:Bergen
+DESCRIPTION:STATUS: forespurt\\nTEAM: KC
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:preview-conference@chenmedia.no
+DTSTART;VALUE=DATE:20270610
+DTEND;VALUE=DATE:20270611
+SUMMARY:Konferanse i Oslo
+LOCATION:Oslo
+DESCRIPTION:TEAM: KC
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:preview-launch@chenmedia.no
+DTSTART;VALUE=DATE:20270819
+DTEND;VALUE=DATE:20270820
+SUMMARY:Lansering – Oslo
+LOCATION:Oslo
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:preview-forum@chenmedia.no
+DTSTART;VALUE=DATE:20270922
+DTEND;VALUE=DATE:20270924
+SUMMARY:Oslo Business Forum 2027
+LOCATION:Lillestrøm
+DESCRIPTION:TEAM: KC, TW
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR
+`;

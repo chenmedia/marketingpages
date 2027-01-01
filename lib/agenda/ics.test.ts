@@ -7,7 +7,13 @@ import { parseIcs, unfold, unescapeText } from "./ics.ts";
 import { normalizeCalendarUrl } from "./feed.ts";
 import { partitionAgenda } from "./select.ts";
 import { parseAgendaTeamSize } from "./team-size.ts";
-import { calendarEnabled } from "../public-flags.ts";
+import {
+  calendarEnabled,
+  previewCalendarFixtureEnabled,
+  publicCalendarVisible,
+} from "../public-flags.ts";
+import { publicAgendaView } from "./public.ts";
+import { PREVIEW_AGENDA_ICS } from "./preview-fixture.ts";
 import type { AgendaEvent } from "./types.ts";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -120,7 +126,7 @@ test("UTC-tid flyttes til dato i Europe/Oslo", () => {
   assert.equal(midnight[0].endsOn, "2026-01-15");
 });
 
-test("STATUS:TENTATIVE og DESCRIPTION STATUS: pending blir pending", () => {
+test("TENTATIVE, pending, requested og forespurt blir requested", () => {
   const tentative = parseIcs(
     calendar(
       vevent([
@@ -131,20 +137,88 @@ test("STATUS:TENTATIVE og DESCRIPTION STATUS: pending blir pending", () => {
       ])
     )
   );
-  assert.equal(tentative[0].status, "pending");
+  assert.equal(tentative[0].status, "requested");
 
-  const described = parseIcs(
+  for (const value of ["pending", "requested", "forespurt"]) {
+    const described = parseIcs(
+      calendar(
+        vevent([
+          `UID:desc-${value}@chenmedia.no`,
+          "SUMMARY:Forespurt",
+          "DTSTART;VALUE=DATE:20261103",
+          "STATUS:CONFIRMED",
+          `DESCRIPTION:STATUS: ${value}`,
+        ])
+      )
+    );
+    assert.equal(described[0].status, "requested");
+  }
+});
+
+test("forespurt oppdrag blir bare et tall, uten tittel, lokale eller beskrivelse", () => {
+  const [secret] = parseIcs(
     calendar(
       vevent([
-        "UID:desc-pending@chenmedia.no",
-        "SUMMARY:Reservert",
-        "DTSTART;VALUE=DATE:20261103",
+        "UID:secret@chenmedia.no",
+        "SUMMARY:Hemmelig kundekonferanse for Nordlys AS",
+        "LOCATION:Oslo Spektrum\\, Oslo",
+        "DTSTART;VALUE=DATE:20270204",
+        "DESCRIPTION:STATUS: requested\\nNotat: ring kunden",
         "STATUS:CONFIRMED",
-        "DESCRIPTION:STATUS: pending",
       ])
     )
   );
-  assert.equal(described[0].status, "pending");
+  const [open] = parseIcs(
+    calendar(
+      vevent([
+        "UID:open@chenmedia.no",
+        "SUMMARY:Aktiv kick-off 2027",
+        "LOCATION:Oslo",
+        "DTSTART;VALUE=DATE:20270107",
+        "STATUS:CONFIRMED",
+      ])
+    )
+  );
+  assert.equal(secret.status, "requested");
+  assert.match(secret.description, /ring kunden/);
+
+  const published = publicAgendaView([
+    {
+      id: open.uid,
+      starts_on: open.startsOn,
+      ends_on: open.endsOn,
+      title_no: open.summary,
+      title_en: open.summary,
+      location_no: open.location,
+      location_en: open.locationEn,
+      status: open.status,
+      crew: open.crew,
+      assigned: open.assigned,
+    },
+    {
+      id: secret.uid,
+      starts_on: secret.startsOn,
+      ends_on: secret.endsOn,
+      title_no: secret.summary,
+      title_en: secret.summary,
+      location_no: secret.location,
+      location_en: secret.locationEn,
+      status: secret.status,
+      crew: secret.crew,
+      assigned: secret.assigned,
+    },
+  ]);
+  const payload = JSON.stringify(published);
+  assert.equal(published.requestedCount, 1);
+  assert.deepEqual(
+    published.confirmed.map((row) => row.title_no),
+    ["Aktiv kick-off 2027"]
+  );
+  assert.equal(payload.includes("Nordlys"), false);
+  assert.equal(payload.includes("Spektrum"), false);
+  assert.equal(payload.includes("ring kunden"), false);
+  assert.equal(payload.includes("Hemmelig"), false);
+  assert.equal(payload.includes(secret.uid), false);
 });
 
 test("STATUS:CANCELLED hoppes over", () => {
@@ -294,7 +368,45 @@ test("fixture med norske tegn og avlyst hendelse", () => {
     events.some((event) => event.summary.includes("Avlyst")),
     false
   );
-  assert.ok(events.some((event) => event.status === "pending"));
+  assert.ok(events.some((event) => event.status === "requested"));
+});
+
+test("preview-eksempelet brukes bare på Vercel-preview uten feed", () => {
+  assert.equal(previewCalendarFixtureEnabled({}), false);
+  assert.equal(previewCalendarFixtureEnabled({ VERCEL_ENV: "production" }), false);
+  assert.equal(
+    previewCalendarFixtureEnabled({
+      VERCEL_ENV: "preview",
+      AGENDA_ICS_URL: "https://calendar.google.com/calendar/ical/x/basic.ics",
+    }),
+    false
+  );
+  assert.equal(previewCalendarFixtureEnabled({ VERCEL_ENV: "preview" }), true);
+  assert.equal(publicCalendarVisible({ VERCEL_ENV: "production" }), false);
+  assert.equal(publicCalendarVisible({ VERCEL_ENV: "preview" }), true);
+
+  const events = parseIcs(PREVIEW_AGENDA_ICS, { now: new Date("2027-01-01T12:00:00Z") });
+  const published = publicAgendaView(
+    events.map((event) => ({
+      id: event.uid,
+      starts_on: event.startsOn,
+      ends_on: event.endsOn,
+      title_no: event.summary,
+      title_en: event.summary,
+      location_no: event.location,
+      location_en: event.locationEn,
+      status: event.status,
+      crew: event.crew,
+      assigned: event.assigned,
+    }))
+  );
+  const payload = JSON.stringify(published);
+  assert.ok(published.requestedCount >= 2);
+  assert.ok(published.confirmed.length >= 3);
+  for (const event of events.filter((item) => item.status === "requested")) {
+    assert.equal(payload.includes(event.summary), false);
+    assert.equal(payload.includes(event.uid), false);
+  }
 });
 
 test("partitionAgenda deler kommende og levert i år", () => {

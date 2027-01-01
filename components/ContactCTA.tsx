@@ -4,7 +4,7 @@ import ContactForm, { type ContactFormFields } from "./ContactForm";
 import { Suspense } from "react";
 import AgendaWidget, { AgendaSkeleton } from "./AgendaWidget";
 import { CLIENT_PORTAL_URL, contactEmail, postalAddressLine } from "@/lib/site";
-import { SHOW_CALENDAR } from "@/lib/public-flags";
+import { publicCalendarVisible } from "@/lib/public-flags";
 
 /*
   Booking-seksjonen à la TON: kontaktkort og kommende kalender til
@@ -29,8 +29,7 @@ export default function ContactCTA({
     kontaktkortet naturlig høyde, og kalenderen fyller resten av kolonnen.
     Uten kalender strekker kortet seg til samme høyde som skjemaet på lg+.
   */
-  const calendarOn =
-    SHOW_CALENDAR && Boolean(process.env.AGENDA_ICS_URL?.trim());
+  const calendarOn = publicCalendarVisible();
 
   return (
     <section id="kontakt" className="scroll-mt-24 relative overflow-hidden bg-ink text-cream">
