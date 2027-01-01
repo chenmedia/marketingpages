@@ -2,13 +2,16 @@ import type { Dictionary, Locale } from "@/lib/i18n";
 import PlaceholderImage from "./PlaceholderImage";
 import ContactForm, { type ContactFormFields } from "./ContactForm";
 import { Suspense } from "react";
-import AgendaWidget, { AgendaSkeleton } from "./AgendaWidget";
-import { contactEmail, postalAddressLine } from "@/lib/site";
+import AgendaWidget from "./AgendaWidget";
+import { contactEmail } from "@/lib/site";
 import { REPLY_PROMISE } from "@/lib/claims";
+import { SHOW_CALENDAR } from "@/lib/public-flags";
 
 /*
-  Booking-seksjonen à la TON: portrettkort + stats + kommende kalender til
-  venstre, skjema til høyre. Mørk avslutning på alle sider (id="kontakt").
+  Kontaktseksjonen har én handling: skjemaet. Venstre kolonne har bare
+  e-post og svarteksten. Adressen står i bunnteksten. Kalenderen vises
+  bare når den er slått på, og tar ingen plass når den er tom.
+  Mørk avslutning på alle sider (id="kontakt").
 */
 export default function ContactCTA({
   dict,
@@ -24,6 +27,7 @@ export default function ContactCTA({
   fields?: ContactFormFields;
 }) {
   const { contact } = dict;
+  const calendarOn = SHOW_CALENDAR && Boolean(process.env.AGENDA_ICS_URL?.trim());
 
   return (
     <section id="kontakt" className="scroll-mt-24 relative overflow-hidden bg-ink text-cream">
@@ -51,14 +55,9 @@ export default function ContactCTA({
           <p className="text-xl text-sand">{lead ?? contact.lead}</p>
         </div>
 
-        <div className="grid items-stretch gap-8 md:grid-cols-2">
-          {/* Venstre: portrett, stats, agenda */}
-          <div className="flex min-w-0 flex-col gap-4">
-            {/*
-              Kortet «Kai Chen / Eventfotograf» er skjult til et portrett
-              finnes. Kontaktinformasjonen står som tekst.
-            */}
-            <div className="rounded-2xl border border-cream/15 bg-cream/5 p-5">
+        <div className="grid items-center gap-8 md:grid-cols-2">
+          <div className="flex min-w-0 flex-col gap-4 md:sticky md:top-28 md:self-center">
+            <div>
               <p className="meta-label text-sand">{contact.emailLabel}</p>
               <a
                 href={`mailto:${contactEmail}`}
@@ -67,16 +66,15 @@ export default function ContactCTA({
                 {contactEmail}
               </a>
               <p className="mt-3 text-sm text-sand">{REPLY_PROMISE[locale]}</p>
-              <p className="meta-label mt-4 text-sand">{contact.addressLabel}</p>
-              <p className="mt-2 text-sm text-sand">{postalAddressLine}</p>
             </div>
 
-            <Suspense fallback={<AgendaSkeleton />}>
-              <AgendaWidget dict={dict} locale={locale} />
-            </Suspense>
+            {calendarOn && (
+              <Suspense fallback={null}>
+                <AgendaWidget dict={dict} locale={locale} />
+              </Suspense>
+            )}
           </div>
 
-          {/* Høyre: skjema */}
           <div className="h-full min-w-0">
             <ContactForm dict={dict} locale={locale} fields={fields} />
           </div>

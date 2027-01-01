@@ -311,12 +311,12 @@ export const no: Dictionary = {
     closedNow: "Utenfor kontortid",
   },
   footer: {
-    tagline: "Eventfoto og film for bedrifter",
+    tagline: "Chen Media er et innholdsbyrå som hjelper bedrifter og merkevarer å bli sett, gjennom profesjonell fotografering, filmproduksjon og innholdsproduksjon.",
     rights: "Alle rettigheter forbeholdt.",
     orgLabel: "Chen Media AS",
     pagesLabel: "Sider",
     followLabel: "Følg oss",
-    location: "Base i Oslo. Oppdrag i Norge og internasjonalt.",
+    location: "Basert i Oslo, på oppdrag i hele Norge og internasjonalt.",
   },
   filmPage: {
     kicker: "Eventfilm",

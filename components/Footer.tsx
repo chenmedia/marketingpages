@@ -3,7 +3,7 @@ import { localeBase, localePath, type Dictionary, type Locale } from "@/lib/i18n
 import { PHOTO_BASE_PATH, PHOTO_UI } from "@/lib/photography";
 import { VIDEO_BASE_PATH, VIDEO_UI } from "@/lib/video";
 import { CONTENT_BASE_PATH, CONTENT_UI } from "@/lib/content";
-import { aiPolicyPath, contactEmail, newsPath, postalAddressLine, privacyPath, socialLinks } from "@/lib/site";
+import { aiPolicyPath, CLIENT_PORTAL_URL, contactEmail, newsPath, postalAddressLine, privacyPath, socialLinks } from "@/lib/site";
 import { SHOW_NEWS } from "@/lib/public-flags";
 import Logo from "./Logo";
 
@@ -47,12 +47,12 @@ export default function Footer({
   // Samme som Nav: ankre peker på forsiden, så de virker fra alle sider
   const home = localePath(locale, "/");
   return (
-    <footer className="bg-ink text-cream">
+    <footer className="border-t border-cream/15 bg-ink text-cream">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
         <div className="space-y-4">
           <Logo className="text-cream" />
-          <p className="text-sm text-sand">{dict.footer.tagline}</p>
-          <p className="max-w-xs text-sm leading-relaxed text-sand">{dict.footer.location}</p>
+          <p className="max-w-sm text-base leading-relaxed text-cream">{dict.footer.tagline}</p>
+          <p className="max-w-sm text-sm leading-relaxed text-sand">{dict.footer.location}</p>
           <p className="max-w-xs text-sm leading-relaxed text-sand">
             {locale === "no" ? "Stolt medlem av " : "Proud member of "}
             <a
@@ -141,6 +141,13 @@ export default function Footer({
                 </Link>
               </li>
             ))}
+            {CLIENT_PORTAL_URL && (
+              <li>
+                <a href={CLIENT_PORTAL_URL} className="hover:text-butter">
+                  {locale === "no" ? "Kundeportaler" : "Client portals"}
+                </a>
+              </li>
+            )}
           </ul>
         </div>
       </div>

@@ -312,12 +312,12 @@ export const en: Dictionary = {
     closedNow: "Outside office hours",
   },
   footer: {
-    tagline: "Event photography and film for businesses",
+    tagline: "Chen Media is a content agency that helps businesses and brands get noticed through professional photography, film production and content production.",
     rights: "All rights reserved.",
     orgLabel: "Chen Media AS",
     pagesLabel: "Pages",
     followLabel: "Follow us",
-    location: "Based in Oslo. Working in Norway and abroad.",
+    location: "Based in Oslo, working across Norway and internationally.",
   },
   filmPage: {
     kicker: "Event film",
