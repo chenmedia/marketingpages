@@ -48,7 +48,7 @@ export default function Footer({
 }) {
   const base = localeBase(locale);
   return (
-    <footer className="border-t border-cream/15 bg-ink pb-24 text-cream md:pb-0">
+    <footer data-tone="dark" className="border-t border-cream/15 bg-ink pb-24 text-cream md:pb-0">
       <div className="mx-auto grid max-w-5xl grid-cols-2 gap-x-8 gap-y-12 px-4 py-14 sm:px-6 md:gap-x-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-x-16">
         <div className="col-span-2 md:col-span-1">
           <div className="flex h-10 items-center">

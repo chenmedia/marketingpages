@@ -9,12 +9,16 @@ export default function CtaButton({
   children,
   variant = "primary",
   size = "default",
+  className = "",
+  tabIndex,
 }: {
   href: string;
   children: React.ReactNode;
-  variant?: "primary" | "outline";
+  variant?: "primary" | "outline" | "inverted";
   /** «nav» er den kompakte varianten i toppmenyen, så teksten ikke brekker på mobil. */
   size?: "default" | "nav";
+  className?: string;
+  tabIndex?: number;
 }) {
   if (variant === "outline") {
     return (
@@ -27,17 +31,25 @@ export default function CtaButton({
     );
   }
   const nav = size === "nav";
+  const inverted = variant === "inverted";
   return (
     <Link
       href={href}
-      className={`meta-label group inline-flex shrink-0 items-center whitespace-nowrap rounded-full bg-ink text-cream transition-colors hover:bg-smoke ${
+      tabIndex={tabIndex}
+      className={`meta-label group inline-flex shrink-0 items-center whitespace-nowrap rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 motion-reduce:transition-none ${
+        inverted
+          ? "bg-cream text-ink hover:bg-bone focus-visible:outline-cream"
+          : "bg-ink text-cream hover:bg-smoke focus-visible:outline-ink"
+      } ${
         nav ? "gap-1.5 py-1.5 pl-3 pr-1 lg:gap-3 lg:py-2 lg:pl-5 lg:pr-2" : "gap-2 py-2 pl-4 pr-1.5 sm:gap-3 sm:pl-6 sm:pr-2"
-      }`}
+      } ${className}`}
     >
       {children}
       <span
         aria-hidden
-        className={`flex items-center justify-center rounded-full bg-cream text-ink transition-transform group-hover:rotate-45 ${
+        className={`flex items-center justify-center rounded-full transition-transform group-hover:rotate-45 motion-reduce:transition-none motion-reduce:group-hover:rotate-0 ${
+          inverted ? "bg-ink text-cream" : "bg-cream text-ink"
+        } ${
           nav ? "size-6 lg:size-7" : "size-7"
         }`}
       >

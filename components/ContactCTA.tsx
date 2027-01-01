@@ -43,7 +43,7 @@ export default async function ContactCTA({
       : [];
 
   return (
-    <section id="kontakt" className="scroll-mt-24 relative overflow-hidden bg-ink text-cream">
+    <section id="kontakt" data-tone="dark" className="scroll-mt-24 relative overflow-hidden bg-ink text-cream">
       {/* Bakgrunnsfoto i opacity-20 med overlay, jf. TONs kontaktseksjon */}
       <div aria-hidden className="absolute inset-0 opacity-20">
         <PlaceholderImage

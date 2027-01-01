@@ -294,7 +294,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         </div>
       </section>
 
-      <section className="bg-ink text-cream">
+      <section data-tone="dark" className="bg-ink text-cream">
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 pb-24 pt-20 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:pb-28 lg:pt-24">
           <div className="lg:col-span-5">
             <SectionLabel tone="light" number="03">
@@ -512,7 +512,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         </div>
       </section>
 
-      <div id="prosess" className="scroll-mt-24 bg-ink">
+      <div id="prosess" data-tone="dark" className="scroll-mt-24 bg-ink">
         <ProcessTimeline dict={dict} number="06" ctaHref={`${base}#kontakt`} />
       </div>
 

@@ -52,7 +52,7 @@ export default async function PhotographyPage({
         })}
       />
       {/* Toppbilde med tekst oppå */}
-      <section className="relative isolate overflow-hidden bg-ink text-cream">
+      <section data-tone="dark" className="relative isolate overflow-hidden bg-ink text-cream">
         <div className="absolute inset-0 -z-10">
           <PlaceholderImage
             slot="fotografering-hero"
@@ -84,7 +84,7 @@ export default async function PhotographyPage({
       </section>
 
       {/* Ingressbåndet */}
-      <section className="bg-ink text-cream">
+      <section data-tone="dark" className="bg-ink text-cream">
         <div className="mx-auto grid max-w-6xl gap-8 border-t border-cream/15 px-4 py-16 sm:px-6 md:grid-cols-2 md:gap-16">
           <div>
             <SectionLabel tone="light" number="01">
@@ -106,7 +106,7 @@ export default async function PhotographyPage({
       </section>
 
       {/* Foto og video samme dag */}
-      <section className="bg-ink text-cream">
+      <section data-tone="dark" className="bg-ink text-cream">
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-20 sm:px-6 md:grid-cols-2">
           <div>
             <SectionLabel tone="light" number="02">
