@@ -13,6 +13,8 @@ import {
 import SectionLabel from "@/components/SectionLabel";
 import PlaceholderImage from "@/components/PlaceholderImage";
 import ContactCTA from "@/components/ContactCTA";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbJsonLd } from "@/lib/schema";
 import {
   VIDEO_CATEGORIES,
   publicVideoProjectsIn,
@@ -51,6 +53,11 @@ export default async function ProjectsPage({
 
   return (
     <>
+      <JsonLd
+        data={breadcrumbJsonLd(locale, [
+          { name: page.kicker, path: localePath(locale, "/prosjekter") },
+        ])}
+      />
       <section className="mx-auto max-w-6xl px-4 pb-12 pt-14 sm:px-6 sm:pt-20">
         <SectionLabel number="01">{page.kicker}</SectionLabel>
         <h1 className="display mt-6 text-4xl sm:text-5xl lg:text-6xl">

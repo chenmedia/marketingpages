@@ -15,6 +15,10 @@ import CtaButton from "@/components/CtaButton";
 import LogoWall from "@/components/LogoWall";
 import Underline from "@/components/Underline";
 import RotatingWord from "@/components/RotatingWord";
+import Faq from "@/components/Faq";
+import JsonLd from "@/components/JsonLd";
+import { HOME_FAQ } from "@/lib/home-faq";
+import { faqJsonLd } from "@/lib/schema";
 
 export async function generateMetadata({
   params,
@@ -135,7 +139,13 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
               <span aria-hidden className="size-1.5 animate-pulse rounded-full bg-ink motion-reduce:animate-none" />
               {dict.hero.badge}
             </p>
-            <h1
+            <h1 className="sr-only">
+              {locale === "no"
+                ? "Foto og film for bedrifter og arrangementer i Oslo"
+                : "Photography and film for businesses and events in Oslo"}
+            </h1>
+            <p
+              aria-hidden="true"
               className="display mt-6 text-[clamp(2rem,10.5cqw,4.5rem)] text-balance"
               style={titleFit < 1 ? {
                 fontSize: `clamp(${2 * titleFit}rem, ${10.5 * titleFit}cqw, ${4.5 * titleFit}rem)`,
@@ -156,7 +166,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
                   <RotatingWord words={dict.hero.titleAccent} />
                 </>
               )}
-            </h1>
+            </p>
             {dict.hero.lead && (
               <p className="mt-6 max-w-xl text-pretty whitespace-pre-line text-base leading-relaxed text-smoke sm:text-lg">
                 {dict.hero.lead}
@@ -571,6 +581,13 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           </ul>
         </div>
       </section>
+
+      <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+        <SectionLabel>{HOME_FAQ[locale].label}</SectionLabel>
+        <h2 className="display mb-10 mt-4 text-3xl sm:text-4xl">{HOME_FAQ[locale].heading}</h2>
+        <Faq items={HOME_FAQ[locale].items} />
+      </section>
+      <JsonLd data={faqJsonLd(HOME_FAQ[locale].items)} />
 
       <ContactCTA dict={dict} locale={locale} />
     </>

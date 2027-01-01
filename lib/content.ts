@@ -111,8 +111,8 @@ export const CONTENT_UI = {
       en: "Content production in Oslo | Chen Media",
     },
     description: {
-      no: "Vi kommer til dere hver måned og lager foto og film til kanalene deres. Chen Media i Oslo.",
-      en: "We come to you every month and create photos and films for your channels. Chen Media in Oslo.",
+      no: "Innholdsproduksjon i Oslo: Chen Media kommer til dere hver måned og lager foto og film til kanalene deres, uten å starte helt på nytt hver gang.",
+      en: "Content production in Oslo: Chen Media comes to you every month and creates photos and films for your channels, without starting over each time.",
     },
   },
   hub: {

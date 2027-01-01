@@ -10,8 +10,8 @@ const FADE_MS = 300;
   Aksentordet i heroen, med ord som byttes i fast rekkefølge.
 
   Alle ordene ligger usynlig i samme rute, så bredden følger det lengste
-  ordet og linjen ikke hopper når ordet byttes. Skjermlesere får hele
-  listen, mens det synlige ordet er skjult for dem.
+  ordet og linjen ikke hopper når ordet byttes. Ordene er presentasjon:
+  H1-en har én fast setning, så skjermlesere ikke får hele ordlisten.
 
   Serveren og brukere med redusert bevegelse ser bare første ord.
   Streken ligger i det synlige ordet, så den følger ordets bredde og
@@ -42,8 +42,7 @@ export default function RotatingWord({ words }: { words: readonly string[] }) {
   }, [words.length]);
 
   return (
-    <span className="relative inline-grid justify-items-start pb-[0.7em]">
-      <span className="sr-only">{words.join(" ")}</span>
+    <span aria-hidden className="relative inline-grid justify-items-start pb-[0.7em]">
       {words.map((word) => (
         <span key={word} aria-hidden className="invisible col-start-1 row-start-1">
           {word}

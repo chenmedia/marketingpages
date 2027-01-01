@@ -20,6 +20,8 @@ import PhotoProject from "@/components/PhotoProject";
 import CategoryGrid from "@/components/CategoryGrid";
 import ContactCTA from "@/components/ContactCTA";
 import { enquiryFormFields } from "@/lib/enquiry-prompt";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbJsonLd, serviceJsonLd } from "@/lib/schema";
 
 /*
   Én fotokategori med sine utvalgte prosjekter. Alle seks bygges statisk;
@@ -44,7 +46,7 @@ export async function generateMetadata({
           ? `${category.title[locale]} i Oslo | Chen Media`
           : `${category.title[locale]} in Oslo | Chen Media`,
     },
-    description: category.teaser[locale],
+    description: category.metaDescription[locale],
     alternates: alternatesFor(locale, categoryPath(category)),
   };
 }
@@ -62,6 +64,19 @@ export default async function PhotoCategoryPage({
 
   return (
     <>
+      <JsonLd
+        data={breadcrumbJsonLd(locale, [
+          { name: PHOTO_UI.nav[locale], path: localePath(locale, PHOTO_BASE_PATH) },
+          { name: category.title[locale], path: localePath(locale, categoryPath(category)) },
+        ])}
+      />
+      <JsonLd
+        data={serviceJsonLd({
+          name: category.title[locale],
+          description: category.metaDescription[locale],
+          path: localePath(locale, categoryPath(category)),
+        })}
+      />
       {/* Toppen: tekst og leveransepunkter til venstre, bilde til høyre */}
       <section className="mx-auto max-w-6xl px-4 pb-16 pt-10 sm:px-6 sm:pt-14">
         <nav aria-label={locale === "no" ? "Brødsmuler" : "Breadcrumbs"} className="meta-label text-smoke">

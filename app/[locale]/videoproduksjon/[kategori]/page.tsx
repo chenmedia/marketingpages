@@ -21,6 +21,8 @@ import PlaceholderImage from "@/components/PlaceholderImage";
 import CategoryGrid from "@/components/CategoryGrid";
 import ContactCTA from "@/components/ContactCTA";
 import { enquiryFormFields } from "@/lib/enquiry-prompt";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbJsonLd, serviceJsonLd, videoObjectJsonLd } from "@/lib/schema";
 
 /*
   Én videokategori med filmene sine. Alle bygges statisk; en ukjent
@@ -46,7 +48,7 @@ export async function generateMetadata({
           ? `${category.title[locale]} i Oslo | Chen Media`
           : `${category.title[locale]} in Oslo | Chen Media`,
     },
-    description: category.teaser[locale],
+    description: category.metaDescription[locale],
     alternates: alternatesFor(locale, videoCategoryPath(category)),
     robots: hasFilm ? undefined : { index: false, follow: true },
   };
@@ -67,6 +69,23 @@ export default async function VideoCategoryPage({
 
   return (
     <>
+      <JsonLd
+        data={breadcrumbJsonLd(locale, [
+          { name: VIDEO_UI.nav[locale], path: localePath(locale, VIDEO_BASE_PATH) },
+          { name: category.title[locale], path: localePath(locale, videoCategoryPath(category)) },
+        ])}
+      />
+      <JsonLd
+        data={serviceJsonLd({
+          name: category.title[locale],
+          description: category.metaDescription[locale],
+          path: localePath(locale, videoCategoryPath(category)),
+        })}
+      />
+      {projects.map((project) => {
+        const video = videoObjectJsonLd(project, locale);
+        return video ? <JsonLd key={project.id} data={video} /> : null;
+      })}
       <section className="mx-auto max-w-6xl px-4 pb-16 pt-10 sm:px-6 sm:pt-14">
         <nav aria-label={locale === "no" ? "Brødsmuler" : "Breadcrumbs"} className="meta-label text-smoke">
           <Link href={localePath(locale, VIDEO_BASE_PATH)} className="hover:text-ink hover:underline">

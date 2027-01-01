@@ -34,7 +34,7 @@ export const aiPolicyCopy: Record<Locale, AiPolicyCopy> = {
   no: {
     title: "Vår AI-Policy",
     metaTitle: "AI-policy | Chen Media",
-    description: "Slik bruker Chen Media AI i foto, film og kundedialog.",
+    description: "Slik bruker Chen Media AI i foto, film og kundedialog. Et menneske tar de kreative valgene, og eventbildene vi leverer videre er fotograferte.",
     sections: [
       {
         heading: "1. Utforsk muligheter",
@@ -82,7 +82,7 @@ export const aiPolicyCopy: Record<Locale, AiPolicyCopy> = {
   en: {
     title: "Our AI Policy",
     metaTitle: "AI policy | Chen Media",
-    description: "How Chen Media uses AI in photo, film and client communication.",
+    description: "How Chen Media uses AI in photo, film and client communication. A person makes the creative choices, and delivered event photos are photographed.",
     sections: [
       {
         heading: "1. Explore possibilities",

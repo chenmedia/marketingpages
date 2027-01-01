@@ -4,6 +4,8 @@ import { isLocale } from "@/lib/i18n";
 import { alternatesForPaths, privacyPath } from "@/lib/site";
 import { privacyCopy } from "@/lib/privacy";
 import PrivacyPolicy from "@/components/PrivacyPolicy";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbJsonLd } from "@/lib/schema";
 
 /*
   Personvernerklæring, norsk. Kai har bekreftet teksten i lib/privacy.ts.
@@ -39,5 +41,14 @@ export default async function PersonvernPage({
 }: PageProps<"/[locale]/personvern">) {
   const { locale } = await params;
   if (locale !== "no") notFound();
-  return <PrivacyPolicy locale="no" />;
+  return (
+    <>
+      <JsonLd
+        data={breadcrumbJsonLd("no", [
+          { name: privacyCopy.no.title, path: privacyPath("no") },
+        ])}
+      />
+      <PrivacyPolicy locale="no" />
+    </>
+  );
 }

@@ -23,6 +23,8 @@ import PhotoProject from "@/components/PhotoProject";
 import CategoryGrid from "@/components/CategoryGrid";
 import ContactCTA from "@/components/ContactCTA";
 import VideoEmbed from "@/components/VideoEmbed";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbJsonLd, serviceJsonLd, videoObjectJsonLd } from "@/lib/schema";
 
 export const dynamicParams = false;
 
@@ -62,6 +64,22 @@ export default async function ContentAreaPage({
 
   return (
     <>
+      <JsonLd
+        data={breadcrumbJsonLd(locale, [
+          { name: CONTENT_UI.nav[locale], path: localePath(locale, CONTENT_BASE_PATH) },
+          { name: area.title[locale], path: localePath(locale, contentAreaPath(area)) },
+        ])}
+      />
+      <JsonLd
+        data={serviceJsonLd({
+          name: area.title[locale],
+          description: area.lead[locale],
+          path: localePath(locale, contentAreaPath(area)),
+        })}
+      />
+      {film && videoObjectJsonLd(film, locale) ? (
+        <JsonLd data={videoObjectJsonLd(film, locale)} />
+      ) : null}
       <section className="mx-auto max-w-6xl px-4 pb-16 pt-10 sm:px-6 sm:pt-14">
         <nav aria-label={locale === "no" ? "Brødsmuler" : "Breadcrumbs"} className="meta-label text-smoke">
           <Link href={localePath(locale, CONTENT_BASE_PATH)} className="hover:text-ink hover:underline">

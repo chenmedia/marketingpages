@@ -18,6 +18,8 @@ import CategoryGrid from "@/components/CategoryGrid";
 import ContactCTA from "@/components/ContactCTA";
 import Faq from "@/components/Faq";
 import Underline from "@/components/Underline";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbJsonLd, serviceJsonLd } from "@/lib/schema";
 
 /*
   Oversikten over videoproduksjon. Samme oppbygning som /fotografering:
@@ -51,6 +53,18 @@ export default async function VideoProductionPage({
 
   return (
     <>
+      <JsonLd
+        data={breadcrumbJsonLd(locale, [
+          { name: VIDEO_UI.nav[locale], path: localePath(locale, VIDEO_BASE_PATH) },
+        ])}
+      />
+      <JsonLd
+        data={serviceJsonLd({
+          name: ui.title[locale],
+          description: VIDEO_UI.meta.description[locale],
+          path: localePath(locale, VIDEO_BASE_PATH),
+        })}
+      />
       {/* Toppbilde med tekst oppå */}
       <section className="relative isolate overflow-hidden bg-ink text-cream">
         <div className="absolute inset-0 -z-10">

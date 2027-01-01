@@ -14,6 +14,9 @@ import PlaceholderImage from "@/components/PlaceholderImage";
 import CategoryGrid from "@/components/CategoryGrid";
 import ContactCTA from "@/components/ContactCTA";
 import CtaButton from "@/components/CtaButton";
+import JsonLd from "@/components/JsonLd";
+import { localePath } from "@/lib/i18n";
+import { breadcrumbJsonLd, serviceJsonLd } from "@/lib/schema";
 
 export async function generateMetadata({
   params,
@@ -38,6 +41,18 @@ export default async function ContentProductionPage({
 
   return (
     <>
+      <JsonLd
+        data={breadcrumbJsonLd(locale, [
+          { name: CONTENT_UI.nav[locale], path: localePath(locale, CONTENT_BASE_PATH) },
+        ])}
+      />
+      <JsonLd
+        data={serviceJsonLd({
+          name: ui.title[locale],
+          description: CONTENT_UI.meta.description[locale],
+          path: localePath(locale, CONTENT_BASE_PATH),
+        })}
+      />
       <section className="mx-auto max-w-6xl px-4 pb-16 pt-10 sm:px-6 sm:pt-14">
         <div className="grid items-start gap-10 md:grid-cols-[1.2fr_1fr]">
           <div className="min-w-0">

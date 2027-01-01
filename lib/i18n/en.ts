@@ -17,7 +17,7 @@ export const en: Dictionary = {
     projects: {
       title: "Photography and film projects | Chen Media",
       description:
-        "Selected photography and film assignments for businesses and events, from Chen Media in Oslo.",
+        "Selected photography and film assignments from Chen Media in Oslo for businesses and events. See studio, runway, conferences, cars and sport.",
     },
     news: {
       title: "News | Chen Media",

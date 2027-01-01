@@ -33,6 +33,8 @@ export interface PhotoCategory {
   title: Text;
   /** Én linje under flisen på oversiktssiden */
   teaser: Text;
+  /** Metabeskrivelse, 140–160 tegn. Flisteksten blir den korte teaseren. */
+  metaDescription: Text;
   /** Ingress på kategorisiden */
   lead: Text;
   /** Tre korte punkter om hva vi leverer */
@@ -66,6 +68,10 @@ export const PHOTO_CATEGORIES: PhotoCategory[] = [
       no: "Konferanser, messer, kick-offs og festivaler. Øyeblikkene som forteller hvordan det var.",
       en: "Conferences, trade shows, kick-offs and festivals. The moments that show what it was like.",
     },
+    metaDescription: {
+      no: "Eventfotografering i Oslo for konferanser, messer, kick-offs og festivaler. Chen Media tar bildene som forteller hvordan arrangementet faktisk var.",
+      en: "Event photography in Oslo for conferences, trade shows, kick-offs and festivals. Chen Media photographs the moments that show what it was like.",
+    },
     lead: {
       no: "Fra frokostmøter til konferanser og festivaler. Vi jobber etter en bildeliste vi har avtalt på forhånd, beveger oss uten å forstyrre, og leverer til tiden vi har avtalt.",
       en: "From breakfast meetings to conferences and festivals. We work from a shot list agreed in advance, move without getting in the way, and deliver at the time we agreed.",
@@ -86,6 +92,10 @@ export const PHOTO_CATEGORIES: PhotoCategory[] = [
       no: "Pressebilder, kampanjer og personlig merkevare. Kontrollert lys, tydelig uttrykk.",
       en: "Press images, campaigns and personal branding. Controlled light, a clear look.",
     },
+    metaDescription: {
+      no: "Portrett og studio i Oslo: pressebilder, kampanjer og personlig merkevare. Chen Media jobber med kontrollert lys og et tydelig fotografisk uttrykk.",
+      en: "Portrait and studio photography in Oslo for press images, campaigns and personal branding. Controlled light and a clear look from Chen Media.",
+    },
     lead: {
       no: "Når bildet skal bære en kampanje, en lansering eller en person, tar vi kontroll over lyset. Vi planlegger uttrykket sammen med dere, rigger studio der det passer, og leverer en serie som fungerer på nett, i presse og på trykk.",
       en: "When an image has to carry a campaign, a launch or a person, we take control of the light. We plan the look with you, set up a studio where it suits, and deliver a series that works online, in the press and in print.",
@@ -102,6 +112,10 @@ export const PHOTO_CATEGORIES: PhotoCategory[] = [
     teaser: {
       no: "Lookbook, kampanje, runway og produktbilder for nettbutikk.",
       en: "Lookbooks, campaigns, runway and product images for online stores.",
+    },
+    metaDescription: {
+      no: "Mote og netthandel i Oslo: lookbook, kampanje, runway og produktbilder for nettbutikk. Chen Media fotograferer klær for mote, kampanjer og merkevarer.",
+      en: "Fashion and online retail photography in Oslo: lookbooks, campaigns, runway and product images for online stores, photographed by Chen Media.",
     },
     lead: {
       no: "Klær skal se ut som de kjennes. Vi fotograferer kolleksjoner, kampanjer og visninger med blikk for snitt, stoff og bevegelse, og leverer bilder som passer både sosiale medier og nettbutikken.",
@@ -120,6 +134,10 @@ export const PHOTO_CATEGORIES: PhotoCategory[] = [
       no: "Rom, materialer og atmosfære. For hotell, restaurant, eiendom og interiør.",
       en: "Space, materials and atmosphere. For hotels, restaurants, property and interiors.",
     },
+    metaDescription: {
+      no: "Interiør og eiendom i Oslo: rom, materialer og atmosfære for hotell, restaurant, eiendom og interiør. Foto fra Chen Media til nett og prospekt.",
+      en: "Interior and real estate photography in Oslo: space, materials and atmosphere for hotels, restaurants, property and interiors, by Chen Media.",
+    },
     lead: {
       no: "Et rom skal se like godt ut på bildet som når du står i det. Vi jobber med rette linjer, naturlig lys og detaljene som gir stedet karakter, for hotell, restauranter, eiendom og interiørleverandører.",
       en: "A room should look as good in the picture as it does in person. We work with straight lines, natural light and the details that give a place its character, for hotels, restaurants, property and interior suppliers.",
@@ -137,6 +155,10 @@ export const PHOTO_CATEGORIES: PhotoCategory[] = [
       no: "Bilen i miljø, i detalj og i bruk. For importører, forhandlere og lanseringer.",
       en: "The car in context, in detail and in use. For importers, dealers and launches.",
     },
+    metaDescription: {
+      no: "Bilfotografering i Oslo: bilen i miljø, i detalj og i bruk. Chen Media fotograferer for importører, forhandlere og lanseringer av nye biler.",
+      en: "Automotive photography in Oslo: the car in context, in detail and in use. Chen Media photographs cars for importers, dealers and car launches.",
+    },
     lead: {
       no: "Bilbilder handler om linjer, refleksjoner og stemning. Vi fotograferer biler på lokasjon og på lanseringer, med bilder som viser både design og hvordan bilen passer inn i livet til kjøperen.",
       en: "Car photography is about lines, reflections and mood. We photograph cars on location and at launches, with images that show both the design and how the car fits into the buyer's life.",
@@ -153,6 +175,10 @@ export const PHOTO_CATEGORIES: PhotoCategory[] = [
     teaser: {
       no: "Kamp, trening og utøvere. Fart og intensitet, fanget i riktig øyeblikk.",
       en: "Games, training and athletes. Speed and intensity, caught at the right moment.",
+    },
+    metaDescription: {
+      no: "Sportsfotografering i Oslo: kamp, trening og utøvere. Chen Media fanger fart og intensitet i riktig øyeblikk for forbund, ligaer og merkevarer.",
+      en: "Sports photography in Oslo: games, training and athletes. Chen Media catches speed and intensity at the right moment for federations and brands.",
     },
     lead: {
       no: "Sport skjer fort, og det beste bildet varer et brøkdels sekund. Vi fotograferer kamper, treninger og utøvere for forbund, ligaer og merkevarer, og leverer bilder som får frem intensiteten.",

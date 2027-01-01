@@ -72,9 +72,9 @@ export default function PhotoProject({
           {kind && (
             <p className="meta-label [overflow-wrap:anywhere] text-smoke">{kind}</p>
           )}
-          <h3 className="display text-2xl [overflow-wrap:anywhere] sm:text-3xl">
+          <h2 className="display text-2xl [overflow-wrap:anywhere] sm:text-3xl">
             {project.client}
-          </h3>
+          </h2>
           <p className="display text-lg text-smoke [overflow-wrap:anywhere]">
             {project.project[locale]}
           </p>

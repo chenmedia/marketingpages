@@ -32,6 +32,8 @@ export interface VideoCategory {
   slug: string;
   title: Text;
   teaser: Text;
+  /** Metabeskrivelse, 140–160 tegn. Flisteksten blir den korte teaseren. */
+  metaDescription: Text;
   lead: Text;
   points: Record<Locale, string[]>;
 }
@@ -68,6 +70,10 @@ export const VIDEO_CATEGORIES: VideoCategory[] = [
       no: "Konferanser, kick-offs og prisutdelinger. Filmer som får frem stemningen og budskapet.",
       en: "Conferences, kick-offs and award shows. Films that carry the atmosphere and the message.",
     },
+    metaDescription: {
+      no: "Eventfilm i Oslo for konferanser, kick-offs og prisutdelinger. Chen Media lager filmer som får frem stemningen i rommet og budskapet fra dagen.",
+      en: "Event film in Oslo for conferences, kick-offs and award shows. Chen Media makes films that carry the atmosphere in the room and the message.",
+    },
     lead: {
       no: "En eventfilm skal gjøre mer enn å bevise at arrangementet fant sted. Vi fanger energien i rommet, intervjuer de rette folkene og klipper en film dere kan bruke lenge etter at lyset er slått av.",
       en: "An event film should do more than prove the event happened. We capture the energy in the room, interview the right people and cut a film you can use long after the lights go down.",
@@ -85,6 +91,10 @@ export const VIDEO_CATEGORIES: VideoCategory[] = [
       no: "Merkevare- og produktfilm til nett, butikk og sosiale medier.",
       en: "Brand and product films for web, retail and social media.",
     },
+    metaDescription: {
+      no: "Merkevarefilm i Oslo: merkevare- og produktfilm til nett, butikk og sosiale medier. Chen Media planlegger formatene, filmer og klipper innholdet.",
+      en: "Brand film in Oslo: brand and product films for web, retail and social media. Chen Media plans the formats, then films and edits the content.",
+    },
     lead: {
       no: "Vi lager innhold som viser frem merkevaren der kundene faktisk ser den, fra skjermene i butikken til feeden på mobilen. Vi planlegger formatene på forhånd, så ett opptak gir mange flater.",
       en: "We make content that shows your brand where customers actually see it, from the screens in the store to the feed on their phone. We plan the formats up front, so one shoot covers many surfaces.",
@@ -101,6 +111,10 @@ export const VIDEO_CATEGORIES: VideoCategory[] = [
     teaser: {
       no: "Promofilmer for restauranter, barer og mathaller.",
       en: "Promo films for restaurants, bars and food halls.",
+    },
+    metaDescription: {
+      no: "Promofilm for mat og drikke i Oslo: restauranter, barer og mathaller. Chen Media filmer retter, folk og stemning, og klipper korte filmer til bruk.",
+      en: "Food and drink promo films in Oslo for restaurants, bars and food halls. Chen Media films dishes, people and atmosphere in short promo films.",
     },
     lead: {
       no: "Mat og drikke skal se like godt ut på skjermen som på bordet. Vi filmer retter, folk og stemning, og klipper korte filmer som får folk til å ville komme innom.",
@@ -486,7 +500,7 @@ export const VIDEO_UI = {
       en: "Video production for businesses and events | Chen Media",
     },
     description: {
-      no: "Eventfilm, merkevarefilm og promofilm for mat og drikke. Idé, opptak og klipp fra ett team i Oslo.",
+      no: "Videoproduksjon i Oslo: eventfilm, merkevarefilm og promofilm for mat og drikke. Idé, opptak og klipp fra ett og samme team hos Chen Media i Oslo.",
       en: "Event films, brand films and promo films for food and drink. Concept, filming and editing from one team in Oslo.",
     },
   },

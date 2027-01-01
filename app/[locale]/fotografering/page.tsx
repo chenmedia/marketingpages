@@ -9,6 +9,8 @@ import SectionLabel from "@/components/SectionLabel";
 import PlaceholderImage from "@/components/PlaceholderImage";
 import CategoryGrid from "@/components/CategoryGrid";
 import ContactCTA from "@/components/ContactCTA";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbJsonLd, serviceJsonLd } from "@/lib/schema";
 
 /*
   Oversikten over fotograferingstjenestene, bygget etter samme mønster som
@@ -37,6 +39,18 @@ export default async function PhotographyPage({
 
   return (
     <>
+      <JsonLd
+        data={breadcrumbJsonLd(locale, [
+          { name: PHOTO_UI.nav[locale], path: localePath(locale, PHOTO_BASE_PATH) },
+        ])}
+      />
+      <JsonLd
+        data={serviceJsonLd({
+          name: ui.title[locale],
+          description: PHOTO_UI.hubMeta.description[locale],
+          path: localePath(locale, PHOTO_BASE_PATH),
+        })}
+      />
       {/* Toppbilde med tekst oppå */}
       <section className="relative isolate overflow-hidden bg-ink text-cream">
         <div className="absolute inset-0 -z-10">

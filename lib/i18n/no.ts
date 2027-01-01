@@ -17,7 +17,7 @@ export const no: Dictionary = {
     projects: {
       title: "Prosjekter innen foto og film | Chen Media",
       description:
-        "Utvalgte foto- og filmoppdrag for bedrifter og arrangementer, fra Chen Media i Oslo.",
+        "Utvalgte foto- og filmoppdrag fra Chen Media i Oslo for bedrifter og arrangementer. Se studio, runway, konferanser, biler og sport på prosjektsiden.",
     },
     news: {
       title: "Nyheter | Chen Media",

@@ -45,7 +45,7 @@ export const privacyCopy: Record<Locale, PrivacyCopy> = {
   no: {
     title: "Personvernerklæring",
     description:
-      "Slik behandler Chen Media personopplysninger som sendes inn via kontaktskjemaet på nettstedet.",
+      "Slik behandler Chen Media AS i Oslo personopplysninger fra kontaktskjemaet på nettstedet. Erklæringen gjelder besøkende og deg som tar kontakt.",
     intro:
       "Her står det hvordan Chen Media behandler personopplysninger når du bruker nettstedet og kontaktskjemaet. Erklæringen gjelder deg som besøker siden, og deg som tar kontakt med oss.",
     sections: [
@@ -110,7 +110,7 @@ export const privacyCopy: Record<Locale, PrivacyCopy> = {
   en: {
     title: "Privacy policy",
     description:
-      "How Chen Media handles personal data submitted through the contact form on this website.",
+      "How Chen Media in Oslo handles personal data from the contact form on this website. The policy applies to visitors and to people who get in touch.",
     intro:
       "This page explains how Chen Media handles personal data when you use the website and the contact form. It applies to people who visit the site and to people who get in touch.",
     sections: [

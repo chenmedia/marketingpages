@@ -4,6 +4,8 @@ import { isLocale } from "@/lib/i18n";
 import { alternatesForPaths } from "@/lib/site";
 import { aiPolicyCopy } from "@/lib/ai-policy";
 import AiPolicy from "@/components/AiPolicy";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbJsonLd } from "@/lib/schema";
 
 /*
   AI-policy. Norsk på /ai-policy, engelsk på /en/ai-policy.
@@ -30,5 +32,14 @@ export default async function AiPolicyPage({
 }: PageProps<"/[locale]/ai-policy">) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-  return <AiPolicy locale={locale} />;
+  return (
+    <>
+      <JsonLd
+        data={breadcrumbJsonLd(locale, [
+          { name: aiPolicyCopy[locale].title, path: paths[locale] },
+        ])}
+      />
+      <AiPolicy locale={locale} />
+    </>
+  );
 }
