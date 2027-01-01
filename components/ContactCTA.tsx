@@ -3,7 +3,7 @@ import PlaceholderImage from "./PlaceholderImage";
 import ContactForm, { type ContactFormFields } from "./ContactForm";
 import { Suspense } from "react";
 import AgendaWidget, { AgendaSkeleton } from "./AgendaWidget";
-import { contactEmail } from "@/lib/site";
+import { contactEmail, postalAddressLine } from "@/lib/site";
 import { REPLY_PROMISE } from "@/lib/claims";
 
 /*
@@ -67,6 +67,8 @@ export default function ContactCTA({
                 {contactEmail}
               </a>
               <p className="mt-3 text-sm text-sand">{REPLY_PROMISE[locale]}</p>
+              <p className="meta-label mt-4 text-sand">{contact.addressLabel}</p>
+              <p className="mt-2 text-sm text-sand">{postalAddressLine}</p>
             </div>
 
             <Suspense fallback={<AgendaSkeleton />}>

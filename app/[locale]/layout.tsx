@@ -3,7 +3,7 @@ import { Plus_Jakarta_Sans } from "next/font/google";
 import { notFound } from "next/navigation";
 import "../globals.css";
 import { getDictionary, isLocale, locales } from "@/lib/i18n";
-import { contactEmail, defaultOgImage, logoPath, organisationNumber, siteUrl, socialLinks } from "@/lib/site";
+import { contactEmail, defaultOgImage, logoPath, organisationNumber, postalAddress, siteUrl, socialLinks } from "@/lib/site";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import StickyBar from "@/components/StickyBar";
@@ -78,6 +78,13 @@ export default async function LocaleLayout({
               legalName: "Chen Media AS",
               url: origin,
               email: contactEmail,
+              address: {
+                "@type": "PostalAddress",
+                streetAddress: postalAddress.streetAddress,
+                postalCode: postalAddress.postalCode,
+                addressLocality: postalAddress.addressLocality,
+                addressCountry: postalAddress.addressCountry,
+              },
               logo: new URL(logoPath, origin).href,
               image: new URL(defaultOgImage.path, origin).href,
               identifier: {

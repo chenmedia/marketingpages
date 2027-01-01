@@ -217,6 +217,7 @@ export interface Dictionary {
     direct: string;
     reply: string;
     emailLabel: string;
+    addressLabel: string;
   };
   sticky: {
     available: string;

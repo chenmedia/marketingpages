@@ -30,8 +30,18 @@ function resolveSiteUrl(): URL {
 
 export const siteUrl = resolveSiteUrl();
 
-/** E-post som allerede står på nettstedet. Ingen postadresse er avklart. */
+/** E-post som allerede står på nettstedet. */
 export const contactEmail = "kai@chenmedia.no";
+
+/** Besøks- og postadresse for Chen Media AS. Ingen telefon publiseres. */
+export const postalAddress = {
+  streetAddress: "Østerdalsgata 1B",
+  postalCode: "0658",
+  addressLocality: "Oslo",
+  addressCountry: "NO",
+} as const;
+
+export const postalAddressLine = `${postalAddress.streetAddress}, ${postalAddress.postalCode} ${postalAddress.addressLocality}`;
 
 /** Organisasjonsnummer uten mellomrom, til JSON-LD. Ingen telefon. */
 export const organisationNumber = "830162232";

@@ -3,7 +3,7 @@ import { localeBase, localePath, type Dictionary, type Locale } from "@/lib/i18n
 import { PHOTO_BASE_PATH, PHOTO_UI } from "@/lib/photography";
 import { VIDEO_BASE_PATH, VIDEO_UI } from "@/lib/video";
 import { CONTENT_BASE_PATH, CONTENT_UI } from "@/lib/content";
-import { contactEmail, newsPath, privacyPath, socialLinks } from "@/lib/site";
+import { contactEmail, newsPath, postalAddressLine, privacyPath, socialLinks } from "@/lib/site";
 import { SHOW_NEWS } from "@/lib/public-flags";
 import Logo from "./Logo";
 
@@ -63,6 +63,9 @@ export default function Footer({
           >
             {contactEmail}
           </a>
+
+          <p className="meta-label pt-4 text-sand">{dict.contact.addressLabel}</p>
+          <p className="text-sm text-sand">{postalAddressLine}</p>
 
           <p className="meta-label pt-4 text-sand">{dict.footer.followLabel}</p>
           <ul className="space-y-1.5 text-sm">

@@ -6,7 +6,7 @@ import type { Locale } from "./i18n";
 
   Bekreftet av Kai:
     - Behandlingsansvarlig: Chen Media AS, org.nr. 830 162 232
-      (kilde: Proff/Brønnøysundregistrene). Ingen postadresse.
+      (kilde: Proff/Brønnøysundregistrene). Adresse: Østerdalsgata 1B, 0658 Oslo.
     - Kontakt: kai@chenmedia.no
     - Lagring: henvendelser beholdes uten fast slettefrist, som kundehistorikk.
       IP slettes etter 30 dager. Den registrerte kan be om sletting, med mindre

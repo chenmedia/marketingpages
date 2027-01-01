@@ -301,6 +301,7 @@ export const no: Dictionary = {
     direct: "Eller send e-post direkte:",
     reply: `${REPLY_PROMISE.no}.`,
     emailLabel: "E-post",
+    addressLabel: "Adresse",
   },
   sticky: {
     available: "Ledig for arrangementet ditt",

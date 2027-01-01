@@ -1,5 +1,5 @@
 import { privacyCopy, PRIVACY_POLICY_IS_DRAFT } from "@/lib/privacy";
-import { contactEmail } from "@/lib/site";
+import { contactEmail, postalAddressLine } from "@/lib/site";
 import type { Locale } from "@/lib/i18n";
 
 /*
@@ -43,6 +43,7 @@ export default function PrivacyPolicy({ locale }: { locale: Locale }) {
             </a>
             .
           </p>
+          <p className="mt-3 text-base leading-relaxed text-smoke">{postalAddressLine}</p>
         </section>
       </div>
     </article>

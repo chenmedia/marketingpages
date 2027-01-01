@@ -302,6 +302,7 @@ export const en: Dictionary = {
     direct: "Or email directly:",
     reply: `${REPLY_PROMISE.en}.`,
     emailLabel: "Email",
+    addressLabel: "Address",
   },
   sticky: {
     available: "Available for your event",
