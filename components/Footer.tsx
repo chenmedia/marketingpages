@@ -49,8 +49,8 @@ export default function Footer({
   const base = localeBase(locale);
   return (
     <footer className="border-t border-cream/15 bg-ink pb-24 text-cream md:pb-0">
-      <div className="mx-auto grid max-w-5xl grid-cols-2 gap-x-8 gap-y-12 px-4 py-14 sm:px-6 md:gap-x-12 lg:grid-cols-12 lg:gap-x-8">
-        <div className="col-span-2 md:col-span-1 lg:col-span-4 lg:pr-10">
+      <div className="mx-auto grid max-w-5xl grid-cols-2 gap-x-8 gap-y-12 px-4 py-14 sm:px-6 md:gap-x-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-x-16">
+        <div className="col-span-2 md:col-span-1">
           <div className="flex h-10 items-center">
             <Logo className="text-cream" />
           </div>
@@ -68,7 +68,8 @@ export default function Footer({
           </p>
         </div>
 
-        <div className="col-span-2 md:col-span-1 lg:col-span-2 lg:col-start-6">
+        <div className="col-span-2 grid grid-cols-2 gap-x-8 gap-y-12 md:col-span-1 md:grid-cols-1 md:gap-y-12 lg:grid-cols-3 lg:gap-x-10">
+        <div className="col-span-2 md:col-span-1">
           <p className="meta-label flex h-10 items-center text-sand">{dict.contact.label}</p>
           <div className="mt-5 space-y-2 text-sm leading-relaxed text-sand">
             <p>{dict.footer.orgLabel}</p>
@@ -92,7 +93,7 @@ export default function Footer({
           </ul>
         </div>
 
-        <div className="lg:col-span-2 lg:col-start-8">
+        <div>
           <p className="meta-label flex h-10 items-center text-sand">{dict.services.label}</p>
           <ul className="mt-5 space-y-2 text-sm leading-relaxed">
             <li>
@@ -118,7 +119,7 @@ export default function Footer({
           </ul>
         </div>
 
-        <div className="lg:col-span-2 lg:col-start-10">
+        <div>
           <p className="meta-label flex h-10 items-center text-sand">{locale === "no" ? "Ressurser" : "Resources"}</p>
           <ul className="mt-5 space-y-2 text-sm leading-relaxed">
             {CLIENT_PORTAL_URL && (
@@ -147,6 +148,7 @@ export default function Footer({
               </li>
             )}
           </ul>
+        </div>
         </div>
       </div>
 
