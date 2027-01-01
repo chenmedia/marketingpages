@@ -99,7 +99,9 @@ export async function proxy(request: NextRequest) {
   // /no/ finnes ikke utad
   if (pathname === "/no" || pathname.startsWith("/no/")) {
     const stripped = pathname.slice(3) || "/";
-    return NextResponse.redirect(new URL(stripped, request.url), 308);
+    const target = new URL(stripped, request.url);
+    target.search = request.nextUrl.search;
+    return NextResponse.redirect(target, 308);
   }
 
   if (pathname === "/en" || pathname.startsWith("/en/")) {
@@ -109,7 +111,9 @@ export async function proxy(request: NextRequest) {
   // Alt annet er norsk innhold. Førstegangsbesøkende med engelsk nettleser
   // sendes til /en; ellers serveres den norske siden på den rene URL-en.
   if (resolveLocale(request) === "en") {
-    return NextResponse.redirect(new URL(`/en${pathname === "/" ? "" : pathname}`, request.url));
+    const target = new URL(`/en${pathname === "/" ? "" : pathname}`, request.url);
+    target.search = request.nextUrl.search;
+    return NextResponse.redirect(target);
   }
 
   return NextResponse.rewrite(new URL(`/no${pathname === "/" ? "" : pathname}`, request.url));

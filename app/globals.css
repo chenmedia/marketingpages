@@ -104,13 +104,11 @@ body {
 /*
   Rullende fototicker og logostripe.
 
-  iOS Safari maler ikke alltid et transform-animert spor inne i overflow:hidden
-  når starttilstanden er transform: none, og translateX uten eget lag kan stå
-  stille på mobil. translate3d tvinger et kompositorlag, og klippeboksen får
-  samme grep så overflow faktisk klipper mens sporet flytter seg.
-
-  Prosenten i translate3d er av sporets egen bredde. Innholdet ligger to like
-  kopier etter hverandre, så -50 % lander kopi to der kopi én startet.
+  Animasjonen er ren CSS og starter uten JavaScript. Sporet flyttes med
+  translate3d, og innholdet ligger to like kopier etter hverandre, så -50 %
+  lander kopi to der kopi én startet. Klippeboksen har bare overflow: hidden.
+  Stripene pauses ikke ved hover eller trykk. Bare redusert bevegelse slår
+  animasjonen av.
 */
 @keyframes ticker {
   from {
@@ -125,17 +123,6 @@ body {
 
 .marquee-viewport {
   overflow: hidden;
-  -webkit-transform: translateZ(0);
-  transform: translateZ(0);
-}
-
-.ticker-track,
-.logo-ticker {
-  -webkit-transform: translate3d(0, 0, 0);
-  transform: translate3d(0, 0, 0);
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
-  will-change: transform;
 }
 
 .ticker-track {
@@ -146,19 +133,10 @@ body {
 /*
   Logoveggen ruller på samme keyframes, men egen fart: sporet er kortere enn
   fotostripens, og 46s ville gjort logoene merkbart tregere enn bildene over.
-  Pause under musepekeren gjelder bare ekte pekere. På iPhone blir :hover
-  ofte stående etter et trykk, og da ville stripen blitt stående stille.
 */
 .logo-ticker {
   -webkit-animation: ticker 40s linear infinite;
   animation: ticker 40s linear infinite;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .logo-ticker:hover {
-    -webkit-animation-play-state: paused;
-    animation-play-state: paused;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -166,7 +144,6 @@ body {
   .logo-ticker {
     -webkit-animation: none;
     animation: none;
-    will-change: auto;
   }
 }
 
