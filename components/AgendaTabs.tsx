@@ -13,7 +13,7 @@ type TabId = "upcoming" | "year" | "availability";
 const CONTACT_FORM_ID = "kontaktskjema";
 
 export const AGENDA_CARD =
-  "h-full rounded-2xl border border-cream/[0.12] bg-ink/80 p-5 shadow-2xl shadow-black/40 backdrop-blur-md";
+  "h-full rounded-2xl border border-cream/[0.12] bg-ink/80 px-4 py-5 shadow-2xl shadow-black/40 backdrop-blur-md";
 
 export default function AgendaTabs({
   copy,
