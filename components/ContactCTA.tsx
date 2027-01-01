@@ -1,5 +1,6 @@
 import type { Dictionary, Locale } from "@/lib/i18n";
 import PlaceholderImage from "./PlaceholderImage";
+import { LogoMark } from "./Logo";
 import ContactForm, { type ContactFormFields } from "./ContactForm";
 import { Suspense } from "react";
 import AgendaWidget, { AgendaSkeleton } from "./AgendaWidget";
@@ -42,7 +43,7 @@ export default async function ContactCTA({
       : [];
 
   return (
-    <section id="kontakt" className="scroll-mt-24 relative overflow-hidden bg-ink text-cream">
+    <section id="kontakt" data-tone="dark" className="scroll-mt-24 relative overflow-hidden bg-ink text-cream">
       {/* Bakgrunnsfoto i opacity-20 med overlay, jf. TONs kontaktseksjon */}
       <div aria-hidden className="absolute inset-0 opacity-20">
         <PlaceholderImage
@@ -71,22 +72,21 @@ export default async function ContactCTA({
           <div className="flex min-w-0 flex-col gap-4 lg:h-full">
             {calendarOn ? (
               <>
-                <figure className="relative aspect-[4/3] overflow-hidden rounded-2xl">
-                  <PlaceholderImage
-                    slot="kontakt-portrett"
-                    locale={locale}
-                    label={dict.about.portraitAlt}
-                    sizes="(max-width: 768px) 100vw, 40vw"
-                    className="h-full w-full"
+                <figure className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-cream/10 bg-ink">
+                  <div
+                    aria-hidden
+                    className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_42%,rgba(232,220,196,0.16),transparent_58%)]"
                   />
                   <div
                     aria-hidden
-                    className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-ink/85 to-transparent"
+                    className="pointer-events-none absolute inset-0 opacity-[0.18] mix-blend-soft-light [background-image:radial-gradient(rgba(255,255,255,0.55)_0.6px,transparent_0.7px)] [background-size:3px_3px]"
                   />
+                  <div className="absolute inset-0 flex items-center justify-center pb-10 text-cream/90">
+                    <LogoMark className="size-28 sm:size-32" />
+                  </div>
                   <figcaption className="absolute inset-x-4 bottom-4 text-cream">
                     <p className="text-lg font-bold leading-tight">
-                      {contact.portraitName}{" "}
-                      <span className="text-sand">{contact.portraitAccent}</span>
+                      {contact.portraitName} {contact.portraitAccent}
                     </p>
                     <p className="mt-0.5 text-sm text-cream/90">{contact.portraitRole}</p>
                   </figcaption>
@@ -119,9 +119,8 @@ export default async function ContactCTA({
             )}
           </div>
 
-          <div className="flex h-full min-w-0 flex-col gap-4">
+          <div className="flex h-full min-w-0 flex-col">
             <ContactForm dict={dict} locale={locale} fields={fields} />
-            {calendarOn ? <ContactCard dict={dict} /> : null}
           </div>
         </div>
       </div>

@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import type { Dictionary } from "@/lib/i18n";
 import { isOfficeHours } from "@/lib/office-hours";
+import CtaButton from "./CtaButton";
 import LiveDot from "./LiveDot";
 
 /*
@@ -39,8 +39,10 @@ export default function StickyBar({
   showAvailability: boolean;
 }) {
   const pathname = usePathname();
+  const bar = useRef<HTMLDivElement>(null);
   const [shown, setShown] = useState(false);
   const [inBottom, setInBottom] = useState(false);
+  const [onDark, setOnDark] = useState(false);
   const [open, setOpen] = useState(false);
   const visible = shown && !inBottom;
 
@@ -74,6 +76,36 @@ export default function StickyBar({
   }, [pathname]);
 
   useEffect(() => {
+    const dark = [...document.querySelectorAll("[data-tone='dark']")];
+    if (dark.length === 0) return;
+
+    const update = () => {
+      const node = bar.current;
+      if (!node) return;
+      const box = node.getBoundingClientRect();
+      const x = box.left + box.width / 2;
+      const y = box.top + box.height / 2;
+      setOnDark(
+        dark.some((section) => {
+          const rect = section.getBoundingClientRect();
+          return x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom;
+        })
+      );
+    };
+
+    update();
+    const observer = new IntersectionObserver(update, { threshold: [0, 0.01, 1] });
+    for (const section of dark) observer.observe(section);
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, [pathname, visible]);
+
+  useEffect(() => {
     // Hvert minutt, så en fane som står åpen ikke lyser grønt etter 16.00
     const tick = () => setOpen(isOfficeHours(new Date()));
     tick();
@@ -82,29 +114,20 @@ export default function StickyBar({
   }, []);
 
   return (
-    <>
-    <Link
-      href="#kontakt"
-      tabIndex={visible ? undefined : -1}
-      className={`meta-label fixed inset-x-4 bottom-4 z-40 flex items-center justify-center whitespace-nowrap rounded-full bg-ink px-5 py-3 text-cream shadow-lg transition-all duration-300 motion-reduce:transition-none md:hidden ${
-        visible
-          ? "translate-y-0 opacity-100"
-          : "pointer-events-none translate-y-3 opacity-0"
-      }`}
-    >
-      {dict.sticky.cta}
-    </Link>
     <div
-      className={`fixed bottom-4 right-4 z-40 hidden items-center gap-3 rounded-full border border-ink/10 bg-ink text-cream shadow-lg transition-all duration-300 motion-reduce:transition-none md:flex ${
-        showAvailability ? "py-2 pl-5 pr-2" : "p-2"
-      } ${
+      ref={bar}
+      className={`fixed bottom-4 right-4 z-40 flex items-center gap-3 transition-all duration-300 motion-reduce:transition-none ${
         visible
           ? "translate-y-0 opacity-100"
           : "pointer-events-none translate-y-3 opacity-0"
       }`}
     >
       {showAvailability && (
-        <span className="meta-label flex items-center gap-2">
+        <span
+          className={`meta-label hidden items-center gap-2 rounded-full px-4 py-2 shadow-lg md:flex ${
+            onDark ? "bg-cream text-ink" : "bg-ink text-cream"
+          }`}
+        >
           <LiveDot live={open} />
           {/*
             Fargen alene kan ikke bære informasjonen, jf. WCAG 1.4.1. Prikken er
@@ -117,17 +140,18 @@ export default function StickyBar({
         </span>
       )}
       {/*
-        Rent fragment med vilje: ContactCTA ligger på alle fem sider, og
-        lenken skal peke på sidens egen kontaktseksjon.
+        Samme knapp som i toppmenyen. Over mørke seksjoner inverteres den,
+        så den fortsatt synes.
       */}
-      <Link
+      <CtaButton
         href="#kontakt"
+        size="nav"
+        variant={onDark ? "inverted" : "primary"}
         tabIndex={visible ? undefined : -1}
-        className="meta-label rounded-full bg-cream px-4 py-2 text-ink transition-colors hover:bg-bone"
+        className="shadow-lg"
       >
-        {dict.sticky.cta} →
-      </Link>
+        {dict.sticky.cta}
+      </CtaButton>
     </div>
-    </>
   );
 }

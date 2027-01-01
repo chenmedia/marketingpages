@@ -52,6 +52,9 @@ hendelser vises ikke som rader. De telles øverst, for eksempel
 **✓ 3 bekreftet** og **◔ 2 forespurt**. Tittel, lokale og beskrivelse for et
 forespurt oppdrag sendes ikke til nettleseren.
 
+Et oppdrag over flere dager vises som én rad per dag, med samme tittel,
+by, team og status. Tellerne og tallflisene teller oppdrag, ikke dager.
+
 Tittelen vises slik den står i kalenderen. Konvensjonen er
 **Arrangement årstall — Lokale**, for eksempel `Aktiv kick-off 2027 — Oslo Spektrum`.
 Sted-feltet skal ha hele Google-adressen. På nettstedet vises bare byen,

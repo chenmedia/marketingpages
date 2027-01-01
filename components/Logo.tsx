@@ -29,6 +29,10 @@ function Mark({ className = "" }: { className?: string }) {
   );
 }
 
+export function LogoMark({ className = "" }: { className?: string }) {
+  return <Mark className={className} />;
+}
+
 export default function Logo({
   variant = "lockup",
   className = "",

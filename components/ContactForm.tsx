@@ -176,7 +176,7 @@ export default function ContactForm({
           className={field}
         />
       </div>
-      <div className="flex min-h-[120px] flex-1 flex-col">
+      <div className="flex min-h-[180px] flex-1 flex-col">
         <label htmlFor="contact-message" className="mb-1.5 block text-sm font-medium text-cream">
           {messageLabel}{" "}
           <span className="text-sand">{messageHint}</span>
@@ -187,7 +187,8 @@ export default function ContactForm({
           required
           maxLength={5000}
           placeholder={messagePh}
-          className={`${field} flex-1 resize-none`}
+          rows={6}
+          className={`${field} min-h-[180px] flex-1 resize-none`}
         />
       </div>
 

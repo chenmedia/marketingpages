@@ -3,6 +3,7 @@ import { getAgendaData } from "@/lib/agenda/queries";
 import { publicAgendaView } from "@/lib/agenda/public";
 import { publicCalendarVisible } from "@/lib/public-flags";
 import { todayInOslo, yearOf } from "@/lib/agenda/date";
+import { expandAgendaDays } from "@/lib/agenda/days";
 import AgendaTabs, { AGENDA_CARD } from "./AgendaTabs";
 
 /*
@@ -33,7 +34,8 @@ export default async function AgendaWidget({
     return null;
   }
 
-  const year = yearOf(todayInOslo());
+  const today = todayInOslo();
+  const year = yearOf(today);
 
   return (
     <AgendaTabs
@@ -41,9 +43,11 @@ export default async function AgendaWidget({
       locale={locale}
       year={year}
       teamSize={data.teamSize}
-      upcoming={upcoming.confirmed}
+      upcoming={expandAgendaDays(upcoming.confirmed, today)}
+      confirmedCount={upcoming.confirmed.length}
       requestedCount={upcoming.requestedCount}
-      completed={completed.confirmed}
+      completed={expandAgendaDays(completed.confirmed)}
+      completedCount={completed.confirmed.length}
     />
   );
 }

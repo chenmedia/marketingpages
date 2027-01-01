@@ -13,6 +13,8 @@ import {
   publicCalendarVisible,
 } from "../public-flags.ts";
 import { publicAgendaView } from "./public.ts";
+import { expandAgendaDays } from "./days.ts";
+import { teamMarkColor } from "./team-colors.ts";
 import { PREVIEW_AGENDA_ICS } from "./preview-fixture.ts";
 import { agendaStats, cityFromAddress, clientFromTitle, countryKey, formatAgendaPlace } from "./stats.ts";
 import { resolveStatTiles, storedStatValue } from "../stats/tiles.ts";
@@ -445,6 +447,32 @@ test("preview-eksempelet brukes bare på Vercel-preview uten feed", () => {
     published.confirmed.find((row) => row.title_no.startsWith("Partnerdag"))?.location_en,
     "Barcelona, Spain"
   );
+});
+
+test("kjente initialer har fast farge, og ukjente får samme farge hver gang", () => {
+  assert.equal(teamMarkColor("KC"), teamMarkColor("kc"));
+  assert.notEqual(teamMarkColor("KC"), teamMarkColor("NP"));
+  assert.notEqual(teamMarkColor("NP"), teamMarkColor("TW"));
+  assert.equal(teamMarkColor("ZZ"), teamMarkColor("zz"));
+  assert.match(teamMarkColor("AB"), /^#[0-9a-f]{6}$/i);
+});
+
+test("flerdagers oppdrag blir én rad per dag, og telleren følger oppdraget", () => {
+  const events: AgendaEvent[] = [
+    event("aktiv", "2027-01-07", "2027-01-09"),
+    event("obf", "2027-09-22", "2027-09-23"),
+    { ...event("hemmelig", "2027-02-04", "2027-02-05"), status: "requested", title_no: "Hemmelig" },
+  ];
+  const published = publicAgendaView(events);
+  const rows = expandAgendaDays(published.confirmed, "2027-01-01");
+  assert.equal(published.confirmed.length, 2);
+  assert.equal(published.requestedCount, 1);
+  assert.deepEqual(
+    rows.map((row) => row.starts_on),
+    ["2027-01-07", "2027-01-08", "2027-01-09", "2027-09-22", "2027-09-23"]
+  );
+  assert.equal(rows.every((row) => row.starts_on === row.ends_on), true);
+  assert.equal(JSON.stringify(rows).includes("Hemmelig"), false);
 });
 
 test("partitionAgenda deler kommende og levert i år", () => {

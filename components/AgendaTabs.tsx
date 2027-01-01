@@ -5,6 +5,7 @@ import type { Dictionary, Locale } from "@/lib/i18n";
 import type { AgendaEvent } from "@/lib/agenda/types";
 import { chipLabel, shortDate, yearOf } from "@/lib/agenda/date";
 import LiveDot from "./LiveDot";
+import { teamMarkColor } from "@/lib/agenda/team-colors";
 
 type AgendaCopy = Dictionary["contact"]["agenda"];
 type TabId = "upcoming" | "year" | "availability";
@@ -20,16 +21,20 @@ export default function AgendaTabs({
   year,
   teamSize,
   upcoming,
+  confirmedCount,
   requestedCount,
   completed,
+  completedCount,
 }: {
   copy: AgendaCopy;
   locale: Locale;
   year: number;
   teamSize: number | null;
   upcoming: AgendaEvent[];
+  confirmedCount: number;
   requestedCount: number;
   completed: AgendaEvent[];
+  completedCount: number;
 }) {
   const [tab, setTab] = useState<TabId>("upcoming");
   const baseId = useId();
@@ -95,11 +100,18 @@ export default function AgendaTabs({
             year={year}
             teamSize={teamSize}
             rows={upcoming}
+            confirmedCount={confirmedCount}
             requestedCount={requestedCount}
           />
         )}
         {tab === "year" && (
-          <YearPanel copy={copy} locale={locale} year={year} rows={completed} />
+          <YearPanel
+            copy={copy}
+            locale={locale}
+            year={year}
+            rows={completed}
+            eventCount={completedCount}
+          />
         )}
         {tab === "availability" && <AvailabilityPanel copy={copy} />}
       </div>
@@ -113,6 +125,7 @@ function UpcomingPanel({
   year,
   teamSize,
   rows,
+  confirmedCount,
   requestedCount,
 }: {
   copy: AgendaCopy;
@@ -120,9 +133,10 @@ function UpcomingPanel({
   year: number;
   teamSize: number | null;
   rows: AgendaEvent[];
+  confirmedCount: number;
   requestedCount: number;
 }) {
-  const confirmed = rows.length;
+  const confirmed = confirmedCount;
 
   return (
     <>
@@ -179,23 +193,25 @@ function YearPanel({
   locale,
   year,
   rows,
+  eventCount,
 }: {
   copy: AgendaCopy;
   locale: Locale;
   year: number;
   rows: AgendaEvent[];
+  eventCount: number;
 }) {
   const delivered = rows.filter((row) => row.status === "confirmed");
 
   return (
     <>
-      {delivered.length > 0 && (
+      {eventCount > 0 && (
         <div className="mb-3 flex items-end gap-3 border-b border-cream/10 pb-3">
           <p className="text-4xl font-extrabold leading-none tabular-nums">
-            {delivered.length}
+            {eventCount}
           </p>
           <p className="pb-0.5 text-sm leading-snug text-sand">
-            {(delivered.length === 1 ? copy.yearSummaryOne : copy.yearSummary).replace(
+            {(eventCount === 1 ? copy.yearSummaryOne : copy.yearSummary).replace(
               "{year}",
               String(year)
             )}
@@ -351,7 +367,7 @@ function EventRow({
       <div className="flex items-start gap-3">
         <div
           className="w-12 shrink-0 rounded-lg border border-cream/10 bg-cream/[0.07] py-1 text-center tabular-nums"
-          aria-label={`${row.starts_on} til ${row.ends_on}`}
+          aria-label={row.starts_on}
         >
           <div
             className={`font-extrabold leading-none ${
@@ -397,13 +413,12 @@ function TeamMarks({
   if (assigned.length === 0) return null;
   return (
     <span className="inline-flex shrink-0 items-center -space-x-1">
-      {assigned.map((person, index) => (
+      {assigned.map((person) => (
         <span
           key={person.initials + person.name}
           title={person.name}
-          className={`inline-flex size-5 items-center justify-center rounded-full text-[9px] font-bold text-ink ring-1 ring-ink ${
-            index % 2 === 0 ? "bg-bone" : "bg-sand"
-          }`}
+          className="inline-flex size-5 items-center justify-center rounded-full text-[9px] font-bold text-ink ring-1 ring-ink"
+          style={{ backgroundColor: teamMarkColor(person.initials) }}
         >
           {person.initials}
         </span>
