@@ -68,7 +68,7 @@ export default function Footer({
           </p>
         </div>
 
-        <div className="col-span-2 grid grid-cols-2 gap-x-8 gap-y-12 md:contents lg:grid lg:grid-cols-3 lg:gap-x-10">
+        <div className="col-span-2 grid grid-cols-2 gap-x-8 gap-y-12 md:contents lg:col-span-1 lg:grid lg:grid-cols-3 lg:gap-x-10">
         <div className="col-span-2 md:col-span-1">
           <p className="meta-label flex h-10 items-center text-sand">{dict.contact.label}</p>
           <div className="mt-5 space-y-2 text-sm leading-relaxed text-sand">
