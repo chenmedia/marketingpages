@@ -187,7 +187,8 @@ export default function ContactForm({
           required
           maxLength={5000}
           placeholder={messagePh}
-          className={`${field} flex-1 resize-none`}
+          rows={6}
+          className={`${field} min-h-[180px] flex-1 resize-none`}
         />
       </div>
 
