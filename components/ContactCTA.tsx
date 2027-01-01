@@ -2,14 +2,12 @@ import type { Dictionary, Locale } from "@/lib/i18n";
 import PlaceholderImage from "./PlaceholderImage";
 import ContactForm, { type ContactFormFields } from "./ContactForm";
 import { Suspense } from "react";
-import AgendaWidget from "./AgendaWidget";
-import { SHOW_CALENDAR } from "@/lib/public-flags";
+import AgendaWidget, { AgendaSkeleton } from "./AgendaWidget";
+import { contactEmail, postalAddressLine } from "@/lib/site";
 
 /*
-  Kontaktseksjonen har én handling: skjemaet. Venstre kolonne har
-  overskrift og ingress. Kalenderen vises bare når den er slått på,
-  og tar ingen plass når den er tom.
-  Mørk avslutning på alle sider (id="kontakt").
+  Booking-seksjonen à la TON: kontaktkort og kommende kalender til
+  venstre, skjema til høyre. Mørk avslutning på alle sider (id="kontakt").
 */
 export default function ContactCTA({
   dict,
@@ -25,7 +23,6 @@ export default function ContactCTA({
   fields?: ContactFormFields;
 }) {
   const { contact } = dict;
-  const calendarOn = SHOW_CALENDAR && Boolean(process.env.AGENDA_ICS_URL?.trim());
 
   return (
     <section id="kontakt" className="scroll-mt-24 relative overflow-hidden bg-ink text-cream">
@@ -41,27 +38,43 @@ export default function ContactCTA({
       </div>
       <div aria-hidden className="absolute inset-0 bg-ink/80" />
       <div className="relative mx-auto max-w-5xl px-4 py-24 sm:px-6">
-        <div className="grid items-center gap-10 md:grid-cols-2 md:gap-14 lg:gap-16">
-          <div className="min-w-0 max-w-md md:sticky md:top-28 md:self-center">
-            <h2 className="text-4xl font-bold leading-tight text-balance sm:text-5xl">
-              {heading ?? (
-                <>
-                  {contact.heading}{" "}
-                  <span className="text-sand">{contact.headingAccent}</span>
-                </>
-              )}
-            </h2>
-            <p className="mt-5 max-w-sm text-lg leading-relaxed text-sand">{lead ?? contact.lead}</p>
-
-            {calendarOn && (
-              <div className="mt-8">
-                <Suspense fallback={null}>
-                  <AgendaWidget dict={dict} locale={locale} />
-                </Suspense>
-              </div>
+        <div className="mb-12 text-center">
+          <h2 className="mb-4 text-4xl font-bold leading-tight sm:text-5xl">
+            {heading ?? (
+              <>
+                {contact.heading}{" "}
+                <span className="text-sand">{contact.headingAccent}</span>
+              </>
             )}
+          </h2>
+          <p className="text-xl text-sand">{lead ?? contact.lead}</p>
+        </div>
+
+        <div className="grid items-stretch gap-8 md:grid-cols-2">
+          {/* Venstre: kontaktkort og agenda */}
+          <div className="flex min-w-0 flex-col gap-4">
+            {/*
+              Kortet «Kai Chen / Eventfotograf» er skjult til et portrett
+              finnes. Kontaktinformasjonen står som tekst.
+            */}
+            <div className="rounded-2xl border border-cream/15 bg-cream/5 p-5">
+              <p className="meta-label text-sand">{contact.emailLabel}</p>
+              <a
+                href={`mailto:${contactEmail}`}
+                className="mt-2 block text-lg font-bold leading-tight underline decoration-sand underline-offset-4"
+              >
+                {contactEmail}
+              </a>
+              <p className="meta-label mt-4 text-sand">{contact.addressLabel}</p>
+              <p className="mt-2 text-sm text-sand">{postalAddressLine}</p>
+            </div>
+
+            <Suspense fallback={<AgendaSkeleton />}>
+              <AgendaWidget dict={dict} locale={locale} />
+            </Suspense>
           </div>
 
+          {/* Høyre: skjema */}
           <div className="h-full min-w-0">
             <ContactForm dict={dict} locale={locale} fields={fields} />
           </div>

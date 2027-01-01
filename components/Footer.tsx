@@ -49,12 +49,12 @@ export default function Footer({
   const base = localeBase(locale);
   return (
     <footer className="border-t border-cream/15 bg-ink pb-24 text-cream md:pb-0">
-      <div className="mx-auto grid max-w-6xl grid-cols-2 gap-x-8 gap-y-12 px-4 py-14 sm:gap-x-12 sm:px-6 lg:grid-cols-4 lg:gap-x-16">
-        <div className="col-span-2 lg:col-span-1">
+      <div className="mx-auto grid max-w-5xl grid-cols-2 gap-x-8 gap-y-12 px-4 py-14 sm:px-6 md:gap-x-12 lg:grid-cols-12 lg:gap-x-8">
+        <div className="col-span-2 md:col-span-1 lg:col-span-4 lg:pr-10">
           <div className="flex h-10 items-center">
             <Logo className="text-cream" />
           </div>
-          <p className="mt-5 max-w-sm text-base font-medium leading-relaxed text-cream">{dict.footer.tagline}</p>
+          <p className="mt-5 max-w-xs text-base font-medium leading-relaxed text-cream">{dict.footer.tagline}</p>
           <p className="mt-3 max-w-xs text-sm leading-relaxed text-sand">
             {locale === "no" ? "Medlem av " : "Member of "}
             <a
@@ -68,7 +68,7 @@ export default function Footer({
           </p>
         </div>
 
-        <div className="col-span-2 lg:col-span-1">
+        <div className="col-span-2 md:col-span-1 lg:col-span-2 lg:col-start-6">
           <p className="meta-label flex h-10 items-center text-sand">{dict.contact.label}</p>
           <div className="mt-5 space-y-2 text-sm leading-relaxed text-sand">
             <p>{dict.footer.orgLabel}</p>
@@ -92,7 +92,7 @@ export default function Footer({
           </ul>
         </div>
 
-        <div>
+        <div className="lg:col-span-2 lg:col-start-8">
           <p className="meta-label flex h-10 items-center text-sand">{dict.services.label}</p>
           <ul className="mt-5 space-y-2 text-sm leading-relaxed">
             <li>
@@ -118,7 +118,7 @@ export default function Footer({
           </ul>
         </div>
 
-        <div>
+        <div className="lg:col-span-2 lg:col-start-10">
           <p className="meta-label flex h-10 items-center text-sand">{locale === "no" ? "Ressurser" : "Resources"}</p>
           <ul className="mt-5 space-y-2 text-sm leading-relaxed">
             {CLIENT_PORTAL_URL && (
@@ -151,7 +151,7 @@ export default function Footer({
       </div>
 
       <div className="border-t border-cream/15">
-        <p className="mx-auto max-w-6xl px-4 py-5 text-sm text-sand sm:px-6">
+        <p className="mx-auto max-w-5xl px-4 py-5 text-sm text-sand sm:px-6">
           © {new Date().getFullYear()} {dict.footer.orgLabel}
         </p>
       </div>
