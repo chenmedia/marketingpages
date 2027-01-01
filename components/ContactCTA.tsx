@@ -62,7 +62,7 @@ export default async function ContactCTA({
         />
       </div>
       <div aria-hidden className="absolute inset-0 bg-ink/80" />
-      <div className="relative mx-auto max-w-5xl px-4 py-24 sm:px-6">
+      <div className="relative mx-auto max-w-[75rem] px-4 py-24 sm:px-6">
         <div className="mb-12 text-center">
           <h2 className="mb-4 text-4xl font-bold leading-tight sm:text-5xl">
             {heading ?? (
@@ -90,7 +90,7 @@ export default async function ContactCTA({
                             : "Kai Chen in front of Colosseum cinema with a camera on a tripod"
                         }
                         fill
-                        sizes="(max-width: 768px) 100vw, 40vw"
+                        sizes="(max-width: 768px) 100vw, 560px"
                         className="object-cover"
                         style={{ objectPosition: "57% 52%" }}
                       />

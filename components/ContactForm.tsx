@@ -106,7 +106,7 @@ export default function ContactForm({
   const sourcePath = publicPath(usePathname());
 
   const card =
-    "flex flex-col gap-4 rounded-2xl border border-cream/[0.12] bg-ink/80 p-8 shadow-2xl shadow-black/40 backdrop-blur-md";
+    "flex flex-col gap-5 rounded-2xl border border-cream/[0.12] bg-ink/80 p-8 shadow-2xl shadow-black/40 backdrop-blur-md md:gap-8";
 
   const field =
     "w-full rounded-lg border border-cream/20 bg-cream/10 px-4 py-3 text-sm text-cream placeholder:text-sand focus:border-transparent focus:outline-none focus:ring-2 focus:ring-cream";
@@ -131,9 +131,9 @@ export default function ContactForm({
       <input type="hidden" name="formKey" value="contact" />
       <input type="hidden" name="attribution" ref={attribution} defaultValue="" />
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-5 sm:grid-cols-2 md:gap-8">
         <div>
-          <label htmlFor="contact-name" className="mb-1.5 block text-sm font-medium text-cream">
+          <label htmlFor="contact-name" className="mb-2 block text-sm font-medium text-cream">
             {form.name}
           </label>
           <input
@@ -147,7 +147,7 @@ export default function ContactForm({
           />
         </div>
         <div>
-          <label htmlFor="contact-org" className="mb-1.5 block text-sm font-medium text-cream">
+          <label htmlFor="contact-org" className="mb-2 block text-sm font-medium text-cream">
             {form.org}
           </label>
           <input
@@ -162,7 +162,7 @@ export default function ContactForm({
         </div>
       </div>
       <div>
-        <label htmlFor="contact-email" className="mb-1.5 block text-sm font-medium text-cream">
+        <label htmlFor="contact-email" className="mb-2 block text-sm font-medium text-cream">
           {form.email}
         </label>
         <input
@@ -177,7 +177,7 @@ export default function ContactForm({
         />
       </div>
       <div className="flex flex-col">
-        <label htmlFor="contact-message" className="mb-1.5 block text-sm font-medium text-cream">
+        <label htmlFor="contact-message" className="mb-2 block text-sm font-medium text-cream">
           {messageLabel}{" "}
           <span className="text-sand">{messageHint}</span>
         </label>
@@ -188,7 +188,7 @@ export default function ContactForm({
           maxLength={5000}
           placeholder={messagePh}
           rows={6}
-          className={`${field} h-[180px] resize-none`}
+          className={`${field} h-[180px] resize-none md:h-[252px]`}
         />
       </div>
 
@@ -206,7 +206,7 @@ export default function ContactForm({
         className="hidden"
       />
 
-      <div className="flex flex-wrap items-center justify-center gap-4 pt-1 text-xs text-sand">
+      <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 pt-1 text-xs text-sand md:pt-2">
         {form.points.map((point) => (
           <span key={point} className="flex items-center gap-1">
             <span className="text-green-400">✓</span> {point}
@@ -248,7 +248,7 @@ export default function ContactForm({
         {pending ? form.sending : `${form.submit} →`}
       </button>
 
-      <div className="-mt-1 flex flex-col items-center gap-1.5">
+      <div className="flex flex-col items-center gap-2 pt-1">
         <p className="text-center text-xs leading-snug text-sand">
           {dict.contact.direct}{" "}
           <a
