@@ -292,7 +292,7 @@ export const en: Dictionary = {
       message: "Tell us about your event",
       messageHint: "(date, venue and times are enough)",
       messagePh: "E.g. annual conference on 12 March 2027, Oslo, 9am to 5pm",
-      points: ["No obligation", REPLY_PROMISE.en, "Photo and film together"],
+      points: ["No obligation", "Reply usually within 4 hours", "Photo and film together"],
       submit: "Request a no obligation quote",
       sending: "Sending …",
       consent:
@@ -308,7 +308,7 @@ export const en: Dictionary = {
           "Something went wrong on our end and the enquiry was not sent. Please try again, or email us directly.",
       },
     },
-    direct: "Kai replies personally, as quickly as we can. Or email directly:",
+    direct: "Kai replies personally, usually within 4 hours. Or email directly:",
     reply: `${REPLY_PROMISE.en}.`,
     emailLabel: "Email",
     addressLabel: "Address",

@@ -291,7 +291,7 @@ export const no: Dictionary = {
       message: "Fortell oss om arrangementet",
       messageHint: "(dato, sted og tidspunkt er nok)",
       messagePh: "F.eks. årskonferanse 12. mars 2027, Oslo kongressenter, kl. 09 til 17",
-      points: ["Uforpliktende", REPLY_PROMISE.no, "Foto og film samlet"],
+      points: ["Uforpliktende", "Svar normalt innen 4 timer", "Foto og film samlet"],
       submit: "Be om et uforpliktende tilbud",
       sending: "Sender …",
       consent:
@@ -307,7 +307,7 @@ export const no: Dictionary = {
           "Noe gikk galt hos oss, og henvendelsen ble ikke sendt. Prøv igjen, eller send en e-post direkte.",
       },
     },
-    direct: "Kai svarer personlig, så raskt vi kan. Eller send e-post direkte:",
+    direct: "Kai svarer personlig, normalt innen 4 timer. Eller send e-post direkte:",
     reply: `${REPLY_PROMISE.no}.`,
     emailLabel: "E-post",
     addressLabel: "Adresse",
