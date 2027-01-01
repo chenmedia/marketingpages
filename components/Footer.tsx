@@ -53,6 +53,17 @@ export default function Footer({
           <Logo className="text-cream" />
           <p className="text-sm text-sand">{dict.footer.tagline}</p>
           <p className="max-w-xs text-sm leading-relaxed text-sand">{dict.footer.location}</p>
+          <p className="max-w-xs text-sm leading-relaxed text-sand">
+            {locale === "no" ? "Stolt medlem av " : "Proud member of "}
+            <a
+              href="https://fotografforbundet.no"
+              target="_blank"
+              rel="noopener"
+              className="underline decoration-sand underline-offset-4 hover:text-butter"
+            >
+              Norges Fotografforbund
+            </a>
+          </p>
         </div>
 
         <div className="space-y-2">

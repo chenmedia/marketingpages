@@ -27,6 +27,21 @@ export default function AiPolicy({ locale }: { locale: Locale }) {
                   {paragraph}
                 </p>
               ))}
+              {section.listLead ? (
+                <p className="text-base leading-relaxed text-smoke">{section.listLead}</p>
+              ) : null}
+              {section.list ? (
+                <ul className="list-disc space-y-2 pl-5 text-base leading-relaxed text-smoke">
+                  {section.list.map((item) => (
+                    <li key={item.label}>
+                      <strong className="font-medium text-ink">{item.label}</strong> {item.text}
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+              {section.closing ? (
+                <p className="text-base leading-relaxed text-smoke">{section.closing}</p>
+              ) : null}
               {index === last ? (
                 <p className="text-base leading-relaxed text-smoke">
                   {copy.privacyBefore}

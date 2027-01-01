@@ -94,6 +94,11 @@ export default async function LocaleLayout({
                 value: organisationNumber,
               },
               founder: { "@type": "Person", name: "Kai Chen" },
+              memberOf: {
+                "@type": "Organization",
+                name: "Norges Fotografforbund",
+                url: "https://fotografforbundet.no",
+              },
               sameAs: socialLinks.map((social) => social.href),
               description:
                 locale === "no"
