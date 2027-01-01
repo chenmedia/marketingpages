@@ -3,13 +3,12 @@ import PlaceholderImage from "./PlaceholderImage";
 import ContactForm, { type ContactFormFields } from "./ContactForm";
 import { Suspense } from "react";
 import AgendaWidget from "./AgendaWidget";
-import { REPLY_PROMISE } from "@/lib/claims";
 import { SHOW_CALENDAR } from "@/lib/public-flags";
 
 /*
   Kontaktseksjonen har én handling: skjemaet. Venstre kolonne har
-  overskrift, ingress og svarteksten. Kalenderen vises bare når den er
-  slått på, og tar ingen plass når den er tom.
+  overskrift og ingress. Kalenderen vises bare når den er slått på,
+  og tar ingen plass når den er tom.
   Mørk avslutning på alle sider (id="kontakt").
 */
 export default function ContactCTA({
@@ -42,9 +41,9 @@ export default function ContactCTA({
       </div>
       <div aria-hidden className="absolute inset-0 bg-ink/80" />
       <div className="relative mx-auto max-w-5xl px-4 py-24 sm:px-6">
-        <div className="grid items-center gap-8 md:grid-cols-2">
-          <div className="min-w-0 md:sticky md:top-28 md:self-center">
-            <h2 className="text-4xl font-bold leading-tight sm:text-5xl">
+        <div className="grid items-center gap-10 md:grid-cols-2 md:gap-14 lg:gap-16">
+          <div className="min-w-0 max-w-md md:sticky md:top-28 md:self-center">
+            <h2 className="text-4xl font-bold leading-tight text-balance sm:text-5xl">
               {heading ?? (
                 <>
                   {contact.heading}{" "}
@@ -52,8 +51,7 @@ export default function ContactCTA({
                 </>
               )}
             </h2>
-            <p className="mt-4 text-xl text-sand">{lead ?? contact.lead}</p>
-            <p className="mt-4 text-sm text-sand">{REPLY_PROMISE[locale]}</p>
+            <p className="mt-5 max-w-sm text-lg leading-relaxed text-sand">{lead ?? contact.lead}</p>
 
             {calendarOn && (
               <div className="mt-8">

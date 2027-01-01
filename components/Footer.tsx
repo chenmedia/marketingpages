@@ -7,6 +7,9 @@ import { aiPolicyPath, CLIENT_PORTAL_URL, newsPath, postalAddressLine, privacyPa
 import { SHOW_NEWS } from "@/lib/public-flags";
 import Logo from "./Logo";
 
+const footerLink =
+  "text-sm leading-relaxed text-sand transition-colors hover:text-cream focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cream";
+
 /* Enkle strekikoner. Lenken har aria-label, så ikonet er dekorativt. */
 function SocialIcon({ name }: { name: (typeof socialLinks)[number]["name"] }) {
   return (
@@ -45,32 +48,34 @@ export default function Footer({
 }) {
   const base = localeBase(locale);
   return (
-    <footer className="border-t border-cream/15 bg-ink text-cream">
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
-        <div className="space-y-4">
-          <Logo className="text-cream" />
-          <p className="max-w-sm text-base font-medium leading-relaxed text-cream">{dict.footer.tagline}</p>
-          <p className="max-w-xs text-sm leading-relaxed text-sand">
+    <footer className="border-t border-cream/15 bg-ink pb-24 text-cream md:pb-0">
+      <div className="mx-auto grid max-w-6xl grid-cols-2 gap-x-8 gap-y-12 px-4 py-14 sm:gap-x-12 sm:px-6 lg:grid-cols-4 lg:gap-x-16">
+        <div className="col-span-2 lg:col-span-1">
+          <div className="flex h-10 items-center">
+            <Logo className="text-cream" />
+          </div>
+          <p className="mt-5 max-w-sm text-base font-medium leading-relaxed text-cream">{dict.footer.tagline}</p>
+          <p className="mt-3 max-w-xs text-sm leading-relaxed text-sand">
             {locale === "no" ? "Medlem av " : "Member of "}
             <a
               href="https://fotografforbundet.no"
               target="_blank"
               rel="noopener"
-              className="underline decoration-sand underline-offset-4 hover:text-butter focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cream"
+              className="underline decoration-sand underline-offset-4 transition-colors hover:text-cream focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cream"
             >
               Norges Fotografforbund
             </a>
           </p>
         </div>
 
-        <div className="space-y-2">
-          <p className="meta-label text-sand">{dict.contact.label}</p>
-          <p className="text-sm text-sand">{dict.footer.orgLabel}</p>
-          <p className="text-sm text-sand">
-            {locale === "no" ? "org.nr. 830 162 232" : "org. no. 830 162 232"}
-          </p>
-          <p className="text-sm text-sand">{postalAddressLine}</p>
-          <ul className="flex gap-3 pt-2">
+        <div className="col-span-2 lg:col-span-1">
+          <p className="meta-label flex h-10 items-center text-sand">{dict.contact.label}</p>
+          <div className="mt-5 space-y-2 text-sm leading-relaxed text-sand">
+            <p>{dict.footer.orgLabel}</p>
+            <p>{locale === "no" ? "org.nr. 830 162 232" : "org. no. 830 162 232"}</p>
+            <p>{postalAddressLine}</p>
+          </div>
+          <ul className="mt-4 flex gap-4">
             {socialLinks.map((social) => (
               <li key={social.name}>
                 <a
@@ -78,7 +83,7 @@ export default function Footer({
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={social.name}
-                  className="inline-flex rounded-sm hover:text-butter focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cream"
+                  className="inline-flex size-8 items-center justify-center rounded-sm text-sand transition-colors hover:text-cream focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cream"
                 >
                   <SocialIcon name={social.name} />
                 </a>
@@ -87,56 +92,56 @@ export default function Footer({
           </ul>
         </div>
 
-        <div className="space-y-2">
-          <p className="meta-label text-sand">{dict.services.label}</p>
-          <ul className="space-y-1 text-sm">
+        <div>
+          <p className="meta-label flex h-10 items-center text-sand">{dict.services.label}</p>
+          <ul className="mt-5 space-y-2 text-sm leading-relaxed">
             <li>
-              <Link href={`${base}${PHOTO_BASE_PATH}`} className="hover:text-butter">
+              <Link href={`${base}${PHOTO_BASE_PATH}`} className={footerLink}>
                 {PHOTO_UI.nav[locale]}
               </Link>
             </li>
             <li>
-              <Link href={`${base}${VIDEO_BASE_PATH}`} className="hover:text-butter">
+              <Link href={`${base}${VIDEO_BASE_PATH}`} className={footerLink}>
                 {VIDEO_UI.nav[locale]}
               </Link>
             </li>
             <li>
-              <Link href={`${base}${CONTENT_BASE_PATH}`} className="hover:text-butter">
+              <Link href={`${base}${CONTENT_BASE_PATH}`} className={footerLink}>
                 {CONTENT_UI.nav[locale]}
               </Link>
             </li>
             <li>
-              <Link href={`${base}/prosjekter`} className="hover:text-butter">
+              <Link href={`${base}/prosjekter`} className={footerLink}>
                 {dict.nav.projects}
               </Link>
             </li>
           </ul>
         </div>
 
-        <div className="space-y-2">
-          <p className="meta-label text-sand">{locale === "no" ? "Ressurser" : "Resources"}</p>
-          <ul className="space-y-1 text-sm">
+        <div>
+          <p className="meta-label flex h-10 items-center text-sand">{locale === "no" ? "Ressurser" : "Resources"}</p>
+          <ul className="mt-5 space-y-2 text-sm leading-relaxed">
             {CLIENT_PORTAL_URL && (
               <li>
-                <a href={CLIENT_PORTAL_URL} className="hover:text-butter">
+                <a href={CLIENT_PORTAL_URL} className={footerLink}>
                   {locale === "no" ? "Kundeportal" : "Client portal"}
                   <span aria-hidden> ↗</span>
                 </a>
               </li>
             )}
             <li>
-              <Link href={privacyPath(locale)} className="hover:text-butter">
+              <Link href={privacyPath(locale)} className={footerLink}>
                 {locale === "no" ? "Personvern" : "Privacy"}
               </Link>
             </li>
             <li>
-              <Link href={aiPolicyPath(locale)} className="hover:text-butter">
+              <Link href={aiPolicyPath(locale)} className={footerLink}>
                 {locale === "no" ? "AI-policy" : "AI policy"}
               </Link>
             </li>
             {SHOW_NEWS && (
               <li>
-                <Link href={newsPath(locale)} className="hover:text-butter">
+                <Link href={newsPath(locale)} className={footerLink}>
                   {dict.nav.news}
                 </Link>
               </li>
@@ -146,7 +151,7 @@ export default function Footer({
       </div>
 
       <div className="border-t border-cream/15">
-        <p className="meta-label mx-auto max-w-6xl px-4 py-4 text-sand sm:px-6">
+        <p className="mx-auto max-w-6xl px-4 py-5 text-sm text-sand sm:px-6">
           © {new Date().getFullYear()} {dict.footer.orgLabel}
         </p>
       </div>
