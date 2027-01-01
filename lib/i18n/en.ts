@@ -245,7 +245,7 @@ export const en: Dictionary = {
     label: "Contact",
     heading: "Get a quote tailored to",
     headingAccent: "your event",
-    lead: "Date, venue and times are enough. We'll sort out the rest in a conversation.",
+    lead: "Date, venue and times are enough.",
     photographerRole: "Event photographer · Chen Media",
     agenda: {
       label: "Upcoming agenda",
@@ -312,7 +312,7 @@ export const en: Dictionary = {
     closedNow: "Outside office hours",
   },
   footer: {
-    tagline: "Chen Media is a content agency that helps businesses and brands get noticed through professional photography, film production and content production.",
+    tagline: "Content agency in Oslo. Photo, film and content for businesses and brands.",
     rights: "All rights reserved.",
     orgLabel: "Chen Media AS",
     pagesLabel: "Pages",
