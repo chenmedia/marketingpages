@@ -20,9 +20,10 @@ skal ikke brukes.
 3. Deploy på nytt. Etter det kan du trykke **Synkroniser kalender nå** på
    `/admin/arrangementer`. Kalenderen hentes ellers på nytt hvert 15. minutt.
 
-`SHOW_CALENDAR` er `false` som standard. Uten bryteren vises ikke widgeten,
-selv om feeden har oppdrag. Widgeten vises heller ikke når `AGENDA_ICS_URL`
-mangler.
+`SHOW_CALENDAR` er `false` som standard. Uten bryteren vises ikke widgeten
+på produksjon, selv om feeden har oppdrag. Widgeten vises heller ikke når
+`AGENDA_ICS_URL` mangler. På Vercel-preview vises kalenderen når feeden er
+satt, slik at den ekte kalenderen kan kontrolleres før produksjon slås på.
 
 ## Hva som vises
 
@@ -49,8 +50,15 @@ beskrivelsen, telles som **Forespurt**.
 Listen under **Kommende** viser bare bekreftede oppdrag. Forespurte
 hendelser vises ikke som rader. De telles øverst, for eksempel
 **✓ 3 bekreftet** og **◔ 2 forespurt**. Tittel, lokale og beskrivelse for et
-forespurt oppdrag sendes ikke til nettleseren. Kai skriver fortsatt full
-tittel i Google Calendar.
+forespurt oppdrag sendes ikke til nettleseren.
+
+Tittelen vises slik den står i kalenderen. Konvensjonen er
+**Arrangement årstall — Lokale**, for eksempel `Aktiv kick-off 2027 — Oslo Spektrum`.
+Sted-feltet skal ha hele Google-adressen. På nettstedet vises bare byen,
+slik som `Oslo` eller `Lillestrøm`. Postnummer foran byen, som
+`2004 Lillestrøm` og `08001 Barcelona`, tas bort. Landet vises bare når det
+ikke er Norge: `Barcelona, Spania` på norsk og `Barcelona, Spain` på engelsk.
+Gateadresse og postnummer sendes ikke til nettleseren.
 
 Heldagshendelser bruker Googles eksklusive sluttdato. En hendelse fra 12. til
 14. mars lagres i iCal med `DTEND` 15. mars, og vises som 12.–14.
@@ -100,7 +108,9 @@ satt.
 Hvis `AGENDA_ICS_URL` ikke er satt, vises ikke kalenderen på nettstedet.
 Unntaket er Vercel-preview (`VERCEL_ENV=preview`): der vises en fast
 eksempelkalender slik at statusene kan ses før feeden er koblet til.
-Produksjon bruker aldri eksempeldata.
+Når preview har `AGENDA_ICS_URL`, leses den ekte feeden. Eksempelet brukes
+ikke da. Produksjon bruker aldri eksempeldata, og viser kalenderen bare når
+`SHOW_CALENDAR` er på.
 Admin kan fortsatt lese Supabase `agenda_public` for kommende oppdrag.
 Fanen **I år** kommer bare fra iCal-feeden.
 

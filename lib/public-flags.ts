@@ -25,11 +25,17 @@ export function previewCalendarFixtureEnabled(
   return env.VERCEL_ENV === "preview" && !env.AGENDA_ICS_URL?.trim();
 }
 
-/** Offentlig kalender: ekte feed når bryteren er på, ellers bare preview-eksempelet. */
+/**
+ * Offentlig kalender.
+ * Preview med AGENDA_ICS_URL leser den ekte feeden, også når SHOW_CALENDAR
+ * er av. Eksempelet brukes bare når preview mangler feeden.
+ * Produksjon viser kalenderen bare når SHOW_CALENDAR er på og feeden er satt.
+ */
 export function publicCalendarVisible(
   env: NodeJS.ProcessEnv = process.env
 ): boolean {
   if (previewCalendarFixtureEnabled(env)) return true;
+  if (env.VERCEL_ENV === "preview" && Boolean(env.AGENDA_ICS_URL?.trim())) return true;
   return calendarEnabled(env) && Boolean(env.AGENDA_ICS_URL?.trim());
 }
 

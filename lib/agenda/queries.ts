@@ -7,7 +7,7 @@ import { normalizeCalendarUrl } from "./feed";
 import { parseIcs, type IcsEvent } from "./ics";
 import { PREVIEW_AGENDA_ICS } from "./preview-fixture";
 import { partitionAgenda } from "./select";
-import { agendaStats, type AgendaStats } from "./stats";
+import { agendaStats, formatAgendaPlace, type AgendaStats } from "./stats";
 import { parseAgendaTeamSize } from "./team-size";
 import type { AgendaData, AgendaError, AgendaEvent, AgendaRow } from "./types";
 import { previewCalendarFixtureEnabled } from "@/lib/public-flags";
@@ -87,7 +87,7 @@ const loadAgenda = unstable_cache(
       error: fetched.error,
     };
   },
-  ["agenda-data-v3"],
+  ["agenda-data-v4"],
   { tags: [AGENDA_TAG], revalidate: 900 }
 );
 
@@ -199,8 +199,9 @@ function fromIcs(event: IcsEvent): AgendaEvent {
     title_no: event.summary,
     // Uten EN: viser engelsk side kalendertittelen, ikke en oppdiktet oversettelse.
     title_en: event.titleEn ?? event.summary,
-    location_no: event.location,
-    location_en: event.locationEn,
+    // COUNTRY: skal styre landlinjen. Selve visningen kortes ned igjen før klienten.
+    location_no: formatAgendaPlace(event.location, event.country, "no"),
+    location_en: formatAgendaPlace(event.locationEn || event.location, event.country, "en"),
     status: event.status,
     crew: event.crew,
     assigned: event.assigned,

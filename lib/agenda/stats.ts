@@ -227,3 +227,68 @@ export function countryKey(country: string | null, location: string): string | n
   const last = place.split(",").map((part) => part.trim()).filter(Boolean).at(-1) ?? "";
   return canonicalCountry(last) ?? "NO";
 }
+
+const COUNTRY_LABELS: Record<string, { no: string; en: string }> = {
+  NO: { no: "Norge", en: "Norway" },
+  SE: { no: "Sverige", en: "Sweden" },
+  DK: { no: "Danmark", en: "Denmark" },
+  FI: { no: "Finland", en: "Finland" },
+  IS: { no: "Island", en: "Iceland" },
+  GB: { no: "Storbritannia", en: "United Kingdom" },
+  IE: { no: "Irland", en: "Ireland" },
+  DE: { no: "Tyskland", en: "Germany" },
+  FR: { no: "Frankrike", en: "France" },
+  ES: { no: "Spania", en: "Spain" },
+  IT: { no: "Italia", en: "Italy" },
+  PT: { no: "Portugal", en: "Portugal" },
+  NL: { no: "Nederland", en: "Netherlands" },
+  BE: { no: "Belgia", en: "Belgium" },
+  CH: { no: "Sveits", en: "Switzerland" },
+  AT: { no: "Østerrike", en: "Austria" },
+  PL: { no: "Polen", en: "Poland" },
+  CZ: { no: "Tsjekkia", en: "Czechia" },
+  GR: { no: "Hellas", en: "Greece" },
+  HR: { no: "Kroatia", en: "Croatia" },
+  HU: { no: "Ungarn", en: "Hungary" },
+  RO: { no: "Romania", en: "Romania" },
+  BG: { no: "Bulgaria", en: "Bulgaria" },
+  EE: { no: "Estland", en: "Estonia" },
+  LV: { no: "Latvia", en: "Latvia" },
+  LT: { no: "Litauen", en: "Lithuania" },
+  US: { no: "USA", en: "United States" },
+  CA: { no: "Canada", en: "Canada" },
+  AU: { no: "Australia", en: "Australia" },
+  NZ: { no: "New Zealand", en: "New Zealand" },
+  ZA: { no: "Sør-Afrika", en: "South Africa" },
+  AE: { no: "De forente arabiske emirater", en: "United Arab Emirates" },
+  QA: { no: "Qatar", en: "Qatar" },
+  JP: { no: "Japan", en: "Japan" },
+  SG: { no: "Singapore", en: "Singapore" },
+};
+
+/*
+  Kalenderen lagrer hele Google-adressen. På nettstedet vises bare byen,
+  og landet bare når det ikke er Norge. «2004 Lillestrøm» og
+  «08001 Barcelona» blir bynavnet uten postnummer.
+*/
+export function cityFromAddress(location: string): string {
+  const parts = location.split(",").map((part) => part.trim()).filter(Boolean);
+  if (parts.length === 0) return "";
+  if (canonicalCountry(parts[parts.length - 1] ?? "")) parts.pop();
+  const segment = parts.at(-1) ?? "";
+  const withPostcode = /^(?:\d{3,5}|[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2})\s+(.+)$/i.exec(segment);
+  return (withPostcode?.[1] ?? segment).trim();
+}
+
+export function formatAgendaPlace(
+  location: string,
+  country: string | null,
+  locale: "no" | "en"
+): string {
+  const city = cityFromAddress(location);
+  if (!city) return "";
+  const key = countryKey(country, location);
+  if (!key || key === "NO") return city;
+  const label = COUNTRY_LABELS[key]?.[locale] ?? country?.trim() ?? key;
+  return `${city}, ${label}`;
+}

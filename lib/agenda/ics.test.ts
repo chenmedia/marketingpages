@@ -14,7 +14,7 @@ import {
 } from "../public-flags.ts";
 import { publicAgendaView } from "./public.ts";
 import { PREVIEW_AGENDA_ICS } from "./preview-fixture.ts";
-import { agendaStats, clientFromTitle, countryKey } from "./stats.ts";
+import { agendaStats, cityFromAddress, clientFromTitle, countryKey, formatAgendaPlace } from "./stats.ts";
 import { resolveStatTiles, storedStatValue } from "../stats/tiles.ts";
 import type { AgendaEvent } from "./types.ts";
 
@@ -386,6 +386,27 @@ test("preview-eksempelet brukes bare på Vercel-preview uten feed", () => {
   assert.equal(previewCalendarFixtureEnabled({ VERCEL_ENV: "preview" }), true);
   assert.equal(publicCalendarVisible({ VERCEL_ENV: "production" }), false);
   assert.equal(publicCalendarVisible({ VERCEL_ENV: "preview" }), true);
+  assert.equal(
+    previewCalendarFixtureEnabled({
+      VERCEL_ENV: "preview",
+      AGENDA_ICS_URL: "https://calendar.google.com/calendar/ical/x/basic.ics",
+    }),
+    false
+  );
+  assert.equal(
+    publicCalendarVisible({
+      VERCEL_ENV: "preview",
+      AGENDA_ICS_URL: "https://calendar.google.com/calendar/ical/x/basic.ics",
+    }),
+    true
+  );
+  assert.equal(
+    publicCalendarVisible({
+      VERCEL_ENV: "production",
+      AGENDA_ICS_URL: "https://calendar.google.com/calendar/ical/x/basic.ics",
+    }),
+    false
+  );
 
   const events = parseIcs(PREVIEW_AGENDA_ICS, { now: new Date("2027-01-01T12:00:00Z") });
   const published = publicAgendaView(
@@ -408,7 +429,22 @@ test("preview-eksempelet brukes bare på Vercel-preview uten feed", () => {
   for (const event of events.filter((item) => item.status === "requested")) {
     assert.equal(payload.includes(event.summary), false);
     assert.equal(payload.includes(event.uid), false);
+    assert.equal(payload.includes(event.location), false);
   }
+  assert.equal(payload.includes("Carrer de Mallorca"), false);
+  assert.equal(payload.includes("Sonja Henies plass"), false);
+  assert.equal(payload.includes("08001"), false);
+  assert.equal(payload.includes("0185"), false);
+  assert.deepEqual(
+    published.confirmed
+      .filter((row) => row.starts_on >= "2027-01-01")
+      .map((row) => row.location_no),
+    ["Oslo", "Oslo", "Oslo", "Barcelona, Spania", "Oslo", "Lillestrøm"]
+  );
+  assert.equal(
+    published.confirmed.find((row) => row.title_no.startsWith("Partnerdag"))?.location_en,
+    "Barcelona, Spain"
+  );
 });
 
 test("partitionAgenda deler kommende og levert i år", () => {
@@ -540,6 +576,27 @@ test("årstallene teller bekreftede oppdrag, kunder og land i kalenderåret", ()
   assert.equal(payload.includes("Madrid"), false);
   assert.equal(payload.includes("Hemmelig"), false);
   assert.equal(payload.includes("Iberia"), false);
+});
+
+test("kalenderen viser by, og land bare utenfor Norge", () => {
+  assert.equal(cityFromAddress("Oslo Spektrum, Sonja Henies plass 2, 0185 Oslo, Norge"), "Oslo");
+  assert.equal(cityFromAddress("Nova Spektrum, 2004 Lillestrøm, Norge"), "Lillestrøm");
+  assert.equal(cityFromAddress("Carrer de Mallorca 1, 08001 Barcelona, Spain"), "Barcelona");
+  assert.equal(cityFromAddress("Oslo"), "Oslo");
+  assert.equal(
+    formatAgendaPlace("Oslo Spektrum, Sonja Henies plass 2, 0185 Oslo, Norge", null, "no"),
+    "Oslo"
+  );
+  assert.equal(
+    formatAgendaPlace("Carrer de Mallorca 1, 08001 Barcelona, Spain", null, "no"),
+    "Barcelona, Spania"
+  );
+  assert.equal(
+    formatAgendaPlace("Carrer de Mallorca 1, 08001 Barcelona, Spain", null, "en"),
+    "Barcelona, Spain"
+  );
+  assert.equal(formatAgendaPlace("Barcelona", "Spain", "no"), "Barcelona, Spania");
+  assert.equal(formatAgendaPlace("Oslo, Norway", null, "en"), "Oslo");
 });
 
 test("kunde og land leses fra tittel og adresse", () => {
