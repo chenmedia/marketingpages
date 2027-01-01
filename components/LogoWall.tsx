@@ -26,9 +26,11 @@ import { getLogoFiles } from "@/lib/logos/files";
 export default async function LogoWall({
   label,
   scrollLabel,
+  swipeHint,
 }: {
   label: string;
   scrollLabel: string;
+  swipeHint: string;
 }) {
   const logos = publicLogos();
   if (logos.length === 0) return null;
@@ -104,6 +106,12 @@ export default async function LogoWall({
           ))}
         </div>
       </div>
+      <p
+        aria-hidden
+        className="marquee-swipe-hint meta-label mt-2.5 px-4 text-smoke sm:px-6"
+      >
+        {swipeHint}
+      </p>
     </div>
   );
 }

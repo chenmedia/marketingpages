@@ -128,6 +128,11 @@ body {
   overflow: hidden;
 }
 
+/* Skjult for vanlige besøk. Vises bare ved redusert bevegelse, se under. */
+.marquee-swipe-hint {
+  display: none;
+}
+
 .marquee-viewport:focus-visible {
   outline: 2px solid var(--color-ink);
   outline-offset: -2px;
@@ -172,6 +177,33 @@ body {
 
   .marquee-copy > * {
     scroll-snap-align: start;
+  }
+
+  /*
+    Høyre kant tones ut, så det synes at stripen fortsetter. Masken ligger
+    bare på når stripen står stille og kan sveipes.
+  */
+  .marquee-viewport {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      #000 0,
+      #000 calc(100% - 2.75rem),
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      #000 0,
+      #000 calc(100% - 2.75rem),
+      transparent 100%
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) and (max-width: 767px),
+  (prefers-reduced-motion: reduce) and (hover: none),
+  (prefers-reduced-motion: reduce) and (pointer: coarse) {
+  .marquee-swipe-hint {
+    display: block;
   }
 }
 

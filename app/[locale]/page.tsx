@@ -198,7 +198,11 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         </div>
       </section>
 
-      <PhotoTicker scrollLabel={dict.ticker.scrollLabel} locale={locale} />
+      <PhotoTicker
+        scrollLabel={dict.ticker.scrollLabel}
+        swipeHint={dict.work.swipeHint}
+        locale={locale}
+      />
 
       <section className="mx-auto max-w-6xl px-4 pb-24 pt-20 sm:px-6">
         <div className="grid gap-x-12 gap-y-4 md:grid-cols-[1fr_1fr] md:items-end">
@@ -430,6 +434,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         <LogoWall
           label={dict.clients.label}
           scrollLabel={dict.clients.scrollLabel}
+          swipeHint={dict.work.swipeHint}
         />
       </section>
 
