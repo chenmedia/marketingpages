@@ -149,7 +149,7 @@ export default async function ContactCTA({
             )}
           </div>
 
-          <div className="flex h-full min-w-0 flex-col">
+          <div className="flex min-w-0 flex-col lg:h-full">
             <ContactForm dict={dict} locale={locale} fields={fields} />
           </div>
         </div>
