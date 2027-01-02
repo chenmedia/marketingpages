@@ -70,8 +70,8 @@ export const SERVICE_PAGES: ServicePage[] = [
       en: "Conference and trade show photography | Chen Media",
     },
     metaDescription: {
-      no: "Konferansefotograf og messefotograf i Oslo. Bildene kan leveres underveis eller til avtalt tid.",
-      en: "Conference and trade show photographer in Oslo. Images can be delivered during the event or at the agreed time.",
+      no: "Konferansefotograf og messefotograf i Oslo, også til frokostmøte og seminar. Bildene kan leveres underveis eller til avtalt tid.",
+      en: "Conference and trade show photographer in Oslo, including breakfast meetings and seminars. Images can be delivered during the event or at the agreed time.",
     },
     lead: {
       no: "En konferanse eller messe tar lang tid å planlegge, og selve dagene går fort. Vi fotograferer konferanser og messer i Oslo og resten av landet, etter en avtalt bildeliste.",
@@ -110,8 +110,8 @@ export const SERVICE_PAGES: ServicePage[] = [
             en: "As a trade show organiser you need images that show both the hall and the meetings between people. As an exhibitor we follow your stand, from setup before the doors open to a conversation with a visitor. We work for organisers covering the whole show and for individual exhibitors.",
           },
           {
-            no: "For messe og stand tilbyr vi 1–2 timer, halv dag eller hel dag. Vi tar også oppdrag over flere dager, når dere bare skal dekke egen stand.",
-            en: "For trade shows and stands we offer 1–2 hours, half a day or a full day. We also take assignments over several days, when you only need coverage of your own stand.",
+            no: "Vi tilbyr 1–2 timer, halv dag, hel dag eller flere dager, også når dere bare vil ha dekket egen stand.",
+            en: "We offer 1–2 hours, half a day, a full day or several days, including when you only want your own stand covered.",
           },
         ],
         image: img(
@@ -283,8 +283,8 @@ export const SERVICE_PAGES: ServicePage[] = [
           en: "Can you photograph only our stand at the trade show?",
         },
         a: {
-          no: "Ja. Vi tar oppdrag for arrangører som vil dekke hele messen, og for enkeltutstillere. Pakkene er 1–2 timer, halv dag eller hel dag, og vi dekker også flere dager.",
-          en: "Yes. We work for organisers covering the whole trade show, and for individual exhibitors. Packages are 1–2 hours, half a day or a full day, and we also cover several days.",
+          no: "Ja. Vi tar oppdrag for arrangører som vil dekke hele messen, og for enkeltutstillere. Vi tilbyr 1–2 timer, halv dag, hel dag eller flere dager, også når dere bare vil ha dekket egen stand.",
+          en: "Yes. We work for organisers covering the whole trade show, and for individual exhibitors. We offer 1–2 hours, half a day, a full day or several days, including when you only want your own stand covered.",
         },
       },
       {
@@ -316,12 +316,12 @@ export const SERVICE_PAGES: ServicePage[] = [
       en: "Corporate event photographer for kick-offs and parties | Chen Media",
     },
     metaDescription: {
-      no: "Fotograf til firmaevent i Oslo. Stemning fra dag til kveld, med avtalt samtykke og levering til avtalt tid.",
-      en: "Photographer for corporate events in Oslo. Atmosphere from day to night, with agreed consent and delivery at the agreed time.",
+      no: "Fotograf til firmaevent, kick-off, jubileum og julebord i Oslo. Stemning fra dag til kveld, med avtalt samtykke og levering til avtalt tid.",
+      en: "Photographer for corporate events, kick-offs, anniversaries and Christmas parties in Oslo. Atmosphere from day to night, with agreed consent and delivery at the agreed time.",
     },
     lead: {
-      no: "Firmaevent handler om menneskene i bedriften og stemningen dere skaper sammen. Vi fotograferer firmaevent i Oslo og omegn, fra den faglige delen på dagtid til festen om kvelden.",
-      en: "A corporate event is about the people in your company and the atmosphere you create together. We photograph corporate events in Oslo and the surrounding area, from the daytime programme to the evening party.",
+      no: "Firmaevent, som kick-off og julebord, handler om menneskene i bedriften og stemningen dere skaper sammen. Vi fotograferer i Oslo og omegn, fra den faglige delen på dagtid til festen om kvelden.",
+      en: "A corporate event, such as a kick-off or Christmas party, is about the people in your company and the atmosphere you create together. We photograph in Oslo and the surrounding area, from the daytime programme to the evening party.",
     },
     hero: img(
       "/portfolio/event/obf-vip-kveld.webp",
