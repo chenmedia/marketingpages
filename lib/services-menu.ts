@@ -28,10 +28,6 @@ function videoHref(locale: Locale, key: (typeof VIDEO_CATEGORIES)[number]["key"]
   return localePath(locale, videoCategoryPath(category));
 }
 
-function eventCase(locale: Locale, id: string) {
-  return `${photoHref(locale, "event")}#${id}`;
-}
-
 export function servicesMenu(locale: Locale): MenuColumn[] {
   const event = photoHref(locale, "event");
   if (locale === "en") {
@@ -39,10 +35,10 @@ export function servicesMenu(locale: Locale): MenuColumn[] {
       {
         label: "Events",
         items: [
-          { href: eventCase(locale, "snap-focus"), emoji: "🎤", title: "Conferences", detail: "Congresses · Keynotes · Forums" },
-          { href: eventCase(locale, "obf"), emoji: "🏛️", title: "Trade shows and expo", detail: "Stands · Exhibitors · Audiences" },
-          { href: eventCase(locale, "snap-session-carls"), emoji: "🥂", title: "Corporate events", detail: "Kick-offs · Launches · Anniversaries" },
-          { href: eventCase(locale, "slottsfjell"), emoji: "🎪", title: "Festivals", detail: "Slottsfjell · KarpeWorld" },
+          { href: localePath(locale, "/fotografering/konferanse-og-messe"), emoji: "🎤", title: "Conferences", detail: "Congresses · Keynotes · Forums" },
+          { href: localePath(locale, "/fotografering/konferanse-og-messe"), emoji: "🏛️", title: "Trade shows and expo", detail: "Stands · Exhibitors · Audiences" },
+          { href: localePath(locale, "/fotografering/firmaevent"), emoji: "🥂", title: "Corporate events", detail: "Kick-offs · Launches · Anniversaries" },
+          { href: localePath(locale, "/fotografering/musikkfestival"), emoji: "🎪", title: "Festivals", detail: "Slottsfjell · KarpeWorld" },
         ],
         moreHref: event,
         moreLabel: "See all events",
@@ -77,10 +73,10 @@ export function servicesMenu(locale: Locale): MenuColumn[] {
     {
       label: "Arrangementer",
       items: [
-        { href: eventCase(locale, "snap-focus"), emoji: "🎤", title: "Konferanser", detail: "Kongresser · Keynotes · Forum" },
-        { href: eventCase(locale, "obf"), emoji: "🏛️", title: "Messer og expo", detail: "Stands · Utstillere · Publikum" },
-        { href: eventCase(locale, "snap-session-carls"), emoji: "🥂", title: "Firmaevents", detail: "Kick-offs · Lanseringer · Jubileer" },
-        { href: eventCase(locale, "slottsfjell"), emoji: "🎪", title: "Festivaler", detail: "Slottsfjell · KarpeWorld" },
+        { href: localePath(locale, "/fotografering/konferanse-og-messe"), emoji: "🎤", title: "Konferanser", detail: "Kongresser · Keynotes · Forum" },
+        { href: localePath(locale, "/fotografering/konferanse-og-messe"), emoji: "🏛️", title: "Messer og expo", detail: "Stands · Utstillere · Publikum" },
+        { href: localePath(locale, "/fotografering/firmaevent"), emoji: "🥂", title: "Firmaevents", detail: "Kick-offs · Lanseringer · Jubileer" },
+        { href: localePath(locale, "/fotografering/musikkfestival"), emoji: "🎪", title: "Festivaler", detail: "Slottsfjell · KarpeWorld" },
       ],
       moreHref: event,
       moreLabel: "Se alle arrangementer",

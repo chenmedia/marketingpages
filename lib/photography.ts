@@ -83,7 +83,7 @@ export const PHOTO_CATEGORIES: PhotoCategory[] = [
   },
   {
     key: "studio",
-    slug: "kampanje-og-studio",
+    slug: "bedriftsportrett",
     title: {
       no: "Portrett og studio",
       en: "Portrait and studio",

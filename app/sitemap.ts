@@ -7,6 +7,7 @@ import {
   PHOTO_CATEGORIES,
   categoryPath,
 } from "@/lib/photography";
+import { SERVICE_PAGES, servicePagePath } from "@/lib/service-pages";
 import {
   VIDEO_BASE_PATH,
   VIDEO_CATEGORIES,
@@ -53,6 +54,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/",
     PHOTO_BASE_PATH,
     ...PHOTO_CATEGORIES.map((category) => categoryPath(category)),
+    ...SERVICE_PAGES.filter(
+      (page) => !PHOTO_CATEGORIES.some((category) => category.slug === page.slug)
+    ).map((page) => servicePagePath(page)),
     VIDEO_BASE_PATH,
     ...VIDEO_CATEGORIES.filter((category) => publicVideoProjectsIn(category.key).length > 0).map(
       (category) => videoCategoryPath(category)

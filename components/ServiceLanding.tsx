@@ -1,0 +1,145 @@
+import Link from "next/link";
+import type { Locale } from "@/lib/i18n";
+import { localePath } from "@/lib/i18n";
+import { PHOTO_BASE_PATH, PHOTO_UI } from "@/lib/photography";
+import type { ServicePage } from "@/lib/service-pages";
+import { servicePagePath } from "@/lib/service-pages";
+import SectionLabel from "@/components/SectionLabel";
+import PlaceholderImage from "@/components/PlaceholderImage";
+
+export default function ServiceLanding({
+  page,
+  locale,
+}: {
+  page: ServicePage;
+  locale: Locale;
+}) {
+  return (
+    <>
+      <section className="relative isolate overflow-hidden bg-ink text-cream">
+        <div className="absolute inset-0 -z-10">
+          <PlaceholderImage
+            src={page.hero.src}
+            locale={locale}
+            label={page.hero.alt[locale]}
+            sizes="100vw"
+            priority
+            className="h-full w-full"
+          />
+        </div>
+        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-ink/85 via-ink/45 to-ink/25" />
+        <div className="mx-auto flex min-h-[62svh] max-w-6xl flex-col justify-end px-4 pb-12 pt-28 sm:px-6 sm:pb-16">
+          <nav aria-label={locale === "no" ? "Brødsmuler" : "Breadcrumbs"} className="meta-label text-bone">
+            <Link href={localePath(locale, PHOTO_BASE_PATH)} className="hover:text-cream hover:underline">
+              {PHOTO_UI.category.breadcrumb[locale]}
+            </Link>
+            <span aria-hidden className="mx-2">/</span>
+            <span>{page.h1[locale]}</span>
+          </nav>
+          <h1 className="display mt-6 max-w-3xl text-4xl sm:text-5xl lg:text-6xl">{page.h1[locale]}</h1>
+          <p className="mt-6 max-w-2xl text-base leading-relaxed text-bone sm:text-lg">{page.lead[locale]}</p>
+        </div>
+      </section>
+
+      {page.sections.map((section, index) => (
+        <section
+          key={section.heading.no}
+          className={index % 2 === 1 ? "bg-shell" : undefined}
+        >
+          <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 sm:px-6 md:grid-cols-2 md:gap-16">
+            <div className={section.image && index % 2 === 1 ? "md:order-2" : undefined}>
+              <SectionLabel number={String(index + 1).padStart(2, "0")}>
+                {locale === "no" ? "Tjenesten" : "The service"}
+              </SectionLabel>
+              <h2 className="display mt-4 text-3xl sm:text-4xl">{section.heading[locale]}</h2>
+              {section.paragraphs.map((paragraph) => (
+                <p key={paragraph.no} className="mt-5 text-base leading-relaxed text-smoke">
+                  {paragraph[locale]}
+                </p>
+              ))}
+            </div>
+            {section.image && (
+              <PlaceholderImage
+                src={section.image.src}
+                locale={locale}
+                label={section.image.alt[locale]}
+                sizes="(max-width: 768px) 100vw, 45vw"
+                className="aspect-[3/2] w-full rounded-lg"
+              />
+            )}
+          </div>
+        </section>
+      ))}
+
+      {page.video && (
+        <section className="bg-ink text-cream">
+          <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+            <SectionLabel tone="light">{locale === "no" ? "Recap-film" : "Recap film"}</SectionLabel>
+            <h2 className="display mt-4 text-3xl sm:text-4xl">{page.video.label[locale]}</h2>
+            <video
+              className="mt-8 aspect-video w-full rounded-lg bg-black"
+              controls
+              preload="metadata"
+              poster={page.video.poster}
+              aria-label={page.video.label[locale]}
+            >
+              <source src={page.video.src} type="video/mp4" />
+            </video>
+          </div>
+        </section>
+      )}
+
+      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+        <SectionLabel>{page.casesHeading[locale]}</SectionLabel>
+        <div className="mt-8 grid gap-8 md:grid-cols-2">
+          {page.cases.map((item) => (
+            <article key={item.title.no} className="min-w-0">
+              {item.image && (
+                <PlaceholderImage
+                  src={item.image.src}
+                  locale={locale}
+                  label={item.image.alt[locale]}
+                  sizes="(max-width: 768px) 100vw, 45vw"
+                  className="mb-4 aspect-[3/2] w-full rounded-lg"
+                />
+              )}
+              <h3 className="text-lg font-medium">{item.title[locale]}</h3>
+              <p className="mt-2 text-base leading-relaxed text-smoke">{item.body[locale]}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="bg-shell">
+        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+          <h2 className="display text-3xl sm:text-4xl">{page.faqHeading[locale]}</h2>
+          <div className="mt-8 divide-y divide-ink/10">
+            {page.faq.map((item) => (
+              <details key={item.q.no} className="py-5">
+                <summary className="cursor-pointer text-lg font-medium">{item.q[locale]}</summary>
+                <p className="mt-3 max-w-3xl text-base leading-relaxed text-smoke">{item.a[locale]}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+        <SectionLabel>{locale === "no" ? "Se også" : "See also"}</SectionLabel>
+        <ul className="mt-6 flex flex-wrap gap-3">
+          {page.related.map((item) => (
+            <li key={item.href}>
+              <Link
+                href={localePath(locale, item.href)}
+                className="meta-label inline-flex rounded-full border border-ink px-4 py-2 hover:bg-ink hover:text-cream"
+              >
+                {item.label[locale]}
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <p className="sr-only">{servicePagePath(page)}</p>
+      </section>
+    </>
+  );
+}
