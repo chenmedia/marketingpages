@@ -15,7 +15,7 @@ import {
   contentPhotoCases,
   contentTiles,
 } from "@/lib/content";
-import { parseVimeo, videoPosterSlot } from "@/lib/video";
+import { bunnyPlayer, videoPosterSlot } from "@/lib/video";
 import { enquiryFormFields } from "@/lib/enquiry-prompt";
 import SectionLabel from "@/components/SectionLabel";
 import PlaceholderImage from "@/components/PlaceholderImage";
@@ -137,7 +137,7 @@ export default async function ContentAreaPage({
                 <article className="min-w-0">
                   {film.poster && (
                     <VideoEmbed
-                      video={parseVimeo(film.vimeo)}
+                      video={bunnyPlayer(film, locale)}
                       title={`${film.client}: ${film.project[locale]}`}
                       playLabel={ui.play[locale]}
                       width={film.frame?.width ?? film.poster.width}

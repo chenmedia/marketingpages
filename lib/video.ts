@@ -1,4 +1,7 @@
 import { localePath, type Locale } from "@/lib/i18n";
+import { BUNNY_LIBRARY_ID, bunnyPlayer, isPublicFilm } from "./bunny";
+
+export { BUNNY_LIBRARY_ID, bunnyPlayer, isPublicFilm };
 import { imageRef } from "@/lib/photography";
 import type { ProjectImage } from "@/lib/photography-images";
 import type { EnquiryPrompt } from "@/lib/enquiry-prompt";
@@ -11,11 +14,10 @@ import { REPLY_PROMISE } from "@/lib/claims";
   /videoproduksjon/[kategori] og lenkene rundt omkring på siden.
 
   SLIK LEGGER DU INN EN FILM
-  Lim inn Vimeo-lenken i feltet `vimeo` på prosjektet, for eksempel
-    vimeo: "https://vimeo.com/123456789"
-  eller for en ulistet video, med koden etter siste skråstrek:
-    vimeo: "https://vimeo.com/123456789/abcdef1234"
-  Uten lenke vises bare stillbildet, uten play-knapp.
+  Sett `bunny` på prosjektet med bibliotek-ID og filmens GUID:
+    bunny: { libraryId: BUNNY_LIBRARY_ID, guid: "…" }
+  Uten `bunny` vises bare stillbildet, uten play-knapp.
+  Private filmer skal ikke få GUID i dette repoet.
 
   Stillbildet (plakaten) har sin egen slot, video-<id>, og byttes i
   /admin/bilder. Filmer med eget stillbilde bruker det. Andre låner et
@@ -44,8 +46,13 @@ export interface VideoProject {
   client: string;
   project: Text;
   context: Text;
-  /** Vimeo-lenken. Tom til filmen er lagt inn. Ikke bruk andres lenker. */
-  vimeo?: string;
+  /** Bunny Stream. Uten dette vises bare stillbildet. */
+  bunny?: { libraryId: string; guid: string };
+  /**
+   * Offentlig film uten kundeside. Bare for filmer Kai har godkjent å vise
+   * uten en https-lenke hos kunden.
+   */
+  allowWithoutClientUrl?: boolean;
   /** Kunden har sagt ja til visning. false skjuler filmen. */
   rightsCleared: boolean;
   /** Egen plakat fra filmen, ikke et lånt stillbilde fra et annet oppdrag. */
@@ -138,7 +145,6 @@ export const VIDEO_PROJECTS: VideoProject[] = [
       no: "Film fra arrangementet, med stemning, scene og folkene som var der.",
       en: "A film from the event, with the atmosphere, the stage and the people who were there.",
     },
-    vimeo: "",
     rightsCleared: false,
     ownPoster: false,
     posterFallback: ["obf", 3],
@@ -152,10 +158,37 @@ export const VIDEO_PROJECTS: VideoProject[] = [
       no: "Kick-off-film som samler energien fra dagen i én film til hele organisasjonen.",
       en: "A kick-off film that gathers the energy of the day into one film for the whole organisation.",
     },
-    vimeo: "",
     rightsCleared: false,
     ownPoster: false,
     posterFallback: ["obf", 2],
+  },
+  {
+    id: "varner-levis-kickoff",
+    category: "event",
+    client: "Varner og Levi's",
+    project: {
+      no: "Nordic store manager kick-off",
+      en: "Nordic store manager kick-off",
+    },
+    context: {
+      no: "Recap fra kick-off for Varner Brand Stores og Levi's, med ankomst, aktiviteter og kveldsprogram.",
+      en: "A recap from the Varner Brand Stores and Levi's kick-off, covering arrival, activities and the evening programme.",
+    },
+    bunny: { libraryId: BUNNY_LIBRARY_ID, guid: "e95739e4-c8ce-4721-8cd6-6ef0ad49f2ce" },
+    rightsCleared: true,
+    allowWithoutClientUrl: true,
+    ownPoster: true,
+    posterFallback: ["obf", 1],
+    frame: { width: 1280, height: 720 },
+    poster: {
+      src: "/portfolio/video/varner-levis-kickoff.webp",
+      width: 1920,
+      height: 1080,
+      alt: {
+        no: "Stillbilde fra recap-filmen for Varner og Levi's",
+        en: "Still from the Varner and Levi's recap film",
+      },
+    },
   },
   {
     id: "av-og-til",
@@ -166,7 +199,7 @@ export const VIDEO_PROJECTS: VideoProject[] = [
       no: "Konferansefilm fra Energikonferansen 2025. Kunden har publisert oppsummeringen på YouTube.",
       en: "A conference film from Energikonferansen 2025. The client has published the recap on YouTube.",
     },
-    vimeo: "https://vimeo.com/1103470655/e4d64b449e",
+    bunny: { libraryId: BUNNY_LIBRARY_ID, guid: "06205cb2-a28b-4a61-9af6-c7c50cd83024" },
     rightsCleared: true,
     ownPoster: true,
     posterFallback: ["snap-focus", 3],
@@ -191,7 +224,6 @@ export const VIDEO_PROJECTS: VideoProject[] = [
       no: "Film fra Career Day for Internationals in Oslo.",
       en: "Film from Career Day for Internationals in Oslo.",
     },
-    vimeo: "",
     rightsCleared: true,
     ownPoster: true,
     posterFallback: ["osloco-careerd", 1],
@@ -219,7 +251,6 @@ export const VIDEO_PROJECTS: VideoProject[] = [
       no: "Intervjufilmer der folkene forteller med egne ord.",
       en: "Interview films where people tell the story in their own words.",
     },
-    vimeo: "",
     rightsCleared: false,
     ownPoster: false,
     posterFallback: ["snap-focus", 4],
@@ -233,7 +264,6 @@ export const VIDEO_PROJECTS: VideoProject[] = [
       no: "Film som viser frem partnerne i ODA-nettverket.",
       en: "A film showcasing the partners in the ODA network.",
     },
-    vimeo: "",
     rightsCleared: false,
     ownPoster: false,
     posterFallback: ["obf", 4],
@@ -247,7 +277,7 @@ export const VIDEO_PROJECTS: VideoProject[] = [
       no: "Vinnerfilmer til ODA Awards.",
       en: "Winner films for ODA Awards.",
     },
-    vimeo: "https://vimeo.com/1235329627/76b59e28ec",
+    bunny: { libraryId: BUNNY_LIBRARY_ID, guid: "1379cd29-b5e6-4e5a-914a-9ef3844de8f4" },
     rightsCleared: true,
     ownPoster: true,
     posterFallback: ["snap-focus", 1],
@@ -272,7 +302,7 @@ export const VIDEO_PROJECTS: VideoProject[] = [
       no: "Film på OBOS sin artikkel om Living Lab og Bo Kompakt.",
       en: "A film on OBOS's article about Living Lab and Bo Kompakt.",
     },
-    vimeo: "https://vimeo.com/1245498268/b0aa1df426",
+    bunny: { libraryId: BUNNY_LIBRARY_ID, guid: "eb6c6271-3475-4403-a6f9-351d0315b322" },
     rightsCleared: true,
     ownPoster: true,
     posterFallback: ["obf", 1],
@@ -299,7 +329,6 @@ export const VIDEO_PROJECTS: VideoProject[] = [
       no: "Innhold til Bergans' shop-in-shop-flater i butikk.",
       en: "Content for Bergans' shop-in-shop displays in stores.",
     },
-    vimeo: "",
     rightsCleared: false,
     ownPoster: false,
     posterFallback: ["awan", 1],
@@ -314,7 +343,7 @@ export const VIDEO_PROJECTS: VideoProject[] = [
       no: "Kort promovideo for viavillage.no, laget via Urban Jungle Agency. Filmen ligger på kundens forside.",
       en: "A short promo video for viavillage.no, made through Urban Jungle Agency. The film is on the client's front page.",
     },
-    vimeo: "https://vimeo.com/1071380936/1616bca759",
+    bunny: { libraryId: BUNNY_LIBRARY_ID, guid: "0eceabe4-1656-4305-a42d-934f401c14a0" },
     rightsCleared: true,
     ownPoster: true,
     posterFallback: ["via-vika", 2],
@@ -348,15 +377,6 @@ export function videoProjectsIn(key: VideoCategoryKey): VideoProject[] {
   return VIDEO_PROJECTS.filter((p) => p.category === key);
 }
 
-/*
-  Offentlig film krever klarert rett og en https-lenke hos kunden.
-  Spilleren vises bare når `vimeo` også er satt. Norway Unlocked og
-  Aktiv kick-off blir liggende med rightsCleared: false.
-*/
-export function isPublicFilm(project: VideoProject): boolean {
-  return project.rightsCleared && Boolean(project.clientUrl?.startsWith("https://"));
-}
-
 export function publicVideoProjectsIn(key: VideoCategoryKey): VideoProject[] {
   return videoProjectsIn(key).filter(isPublicFilm);
 }
@@ -382,30 +402,6 @@ export function videoPosterFallback(project: VideoProject): ProjectImage | undef
     };
   }
   return imageRef(project.posterFallback[0], project.posterFallback[1]);
-}
-
-/*
-  Leser en Vimeo-lenke. Godtar vimeo.com/123, vimeo.com/123/hash,
-  player.vimeo.com/video/123?h=hash og varianter med /showcase eller
-  /channels foran. Gir undefined for alt annet, så en feilskrevet lenke
-  bare betyr «ingen play-knapp» i stedet for en ødelagt side.
-*/
-export function parseVimeo(url: string | undefined): { id: string; hash?: string } | undefined {
-  if (!url) return undefined;
-  let parsed: URL;
-  try {
-    parsed = new URL(url.trim());
-  } catch {
-    return undefined;
-  }
-  if (!/(^|\.)vimeo\.com$/.test(parsed.hostname)) return undefined;
-  const parts = parsed.pathname.split("/").filter(Boolean);
-  const index = parts.findIndex((p) => /^\d+$/.test(p));
-  if (index === -1) return undefined;
-  const id = parts[index];
-  const next = parts[index + 1];
-  const hash = parsed.searchParams.get("h") ?? (next && /^[a-f0-9]+$/i.test(next) ? next : undefined);
-  return { id, hash: hash ?? undefined };
 }
 
 /** Kategoriene som fliser, klare for CategoryGrid. */

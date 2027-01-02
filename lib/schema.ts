@@ -1,7 +1,8 @@
 import type { Locale } from "@/lib/i18n";
 import { localePath } from "@/lib/i18n";
 import { siteUrl } from "@/lib/site";
-import { parseVimeo, type VideoProject } from "@/lib/video";
+import { bunnyPlayer, isPublicFilm } from "@/lib/bunny";
+import type { VideoProject } from "@/lib/video";
 
 const origin = siteUrl.origin;
 
@@ -50,19 +51,17 @@ export function serviceJsonLd({
   };
 }
 
-/** Bare filmer som allerede ligger offentlig på siden, med Vimeo-lenke. */
+/** Bare filmer som allerede ligger offentlig på siden, med Bunny-spiller. */
 export function videoObjectJsonLd(project: VideoProject, locale: Locale) {
-  const video = parseVimeo(project.vimeo);
-  if (!project.rightsCleared || !video || !project.poster) return null;
-  const embed = new URL(`https://player.vimeo.com/video/${video.id}`);
-  if (video.hash) embed.searchParams.set("h", video.hash);
+  const video = bunnyPlayer(project, locale);
+  if (!isPublicFilm(project) || !video || !project.poster) return null;
   return {
     "@context": "https://schema.org",
     "@type": "VideoObject",
     name: `${project.client}: ${project.project[locale]}`,
     description: project.context[locale],
     thumbnailUrl: absoluteUrl(project.poster.src),
-    embedUrl: embed.href,
+    embedUrl: video.src,
   };
 }
 

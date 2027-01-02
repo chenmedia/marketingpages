@@ -17,7 +17,7 @@ import { SHOW_NEWS } from "./lib/public-flags";
     form-action      hindrer at et skjema postes til et fremmed domene
     connect-src      låser fetch/XHR til vårt eget og Supabase
     object-src       stenger <object> og <embed> helt
-    frame-src        kun Vimeo-spilleren, som lastes først når noen trykker play
+    frame-src        kun Bunny-spilleren, som lastes først når noen trykker play
 
   blob: og data: på img-src trengs av next/image.
 */
@@ -27,7 +27,7 @@ const csp = [
   "form-action 'self'",
   "frame-ancestors 'none'",
   "object-src 'none'",
-  "frame-src https://player.vimeo.com",
+  "frame-src https://player.mediadelivery.net",
   "img-src 'self' data: blob:",
   "font-src 'self' data:",
   "style-src 'self' 'unsafe-inline'",

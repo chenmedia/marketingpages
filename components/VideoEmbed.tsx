@@ -3,14 +3,14 @@
 import { useState } from "react";
 
 /*
-  Lett Vimeo-spiller: plakaten vises først, og selve spilleren lastes først
-  når noen trykker play. Da hentes verken Vimeo-skript eller -cookies for
-  besøkende som bare blar forbi, og siden forblir rask.
+  Lett Bunny-spiller: plakaten vises først, og selve spilleren lastes først
+  når noen trykker play. Da hentes verken Bunny-spilleren eller dens cookies
+  for besøkende som bare blar forbi, og siden forblir rask.
 
   Plakaten kommer inn som children, rendret på serveren med
   PlaceholderImage, så den kan byttes i /admin/bilder.
 
-  Uten video (lenken er ikke lagt inn ennå) vises bare plakaten.
+  Uten video vises bare plakaten.
 */
 export default function VideoEmbed({
   video,
@@ -20,7 +20,7 @@ export default function VideoEmbed({
   height = 9,
   children,
 }: {
-  video?: { id: string; hash?: string };
+  video?: { src: string };
   title: string;
   playLabel: string;
   width?: number;
@@ -31,22 +31,14 @@ export default function VideoEmbed({
   const frameStyle = { aspectRatio: `${width} / ${height}` };
 
   if (video && playing) {
-    const params = new URLSearchParams({
-      autoplay: "1",
-      dnt: "1",
-      title: "0",
-      byline: "0",
-      portrait: "0",
-      playsinline: "1",
-    });
-    if (video.hash) params.set("h", video.hash);
     return (
       <div className="relative w-full overflow-hidden rounded-lg bg-ink" style={frameStyle}>
         <iframe
-          src={`https://player.vimeo.com/video/${video.id}?${params}`}
+          src={video.src}
           title={title}
           allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
           allowFullScreen
+          referrerPolicy="strict-origin-when-cross-origin"
           className="absolute inset-0 h-full w-full"
         />
       </div>
