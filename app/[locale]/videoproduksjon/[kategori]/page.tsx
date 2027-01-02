@@ -13,7 +13,7 @@ import {
   publicVideoProjectsIn,
   videoPosterSlot,
   videoTiles,
-  parseVimeo,
+  bunnyPlayer,
 } from "@/lib/video";
 import VideoEmbed from "@/components/VideoEmbed";
 import SectionLabel from "@/components/SectionLabel";
@@ -139,7 +139,7 @@ export default async function VideoCategoryPage({
                 <article key={project.id} className="min-w-0">
                   {project.poster && (
                     <VideoEmbed
-                      video={parseVimeo(project.vimeo)}
+                      video={bunnyPlayer(project, locale)}
                       title={`${project.client}: ${project.project[locale]}`}
                       playLabel={ui.play[locale]}
                       width={project.frame?.width ?? project.poster.width}
