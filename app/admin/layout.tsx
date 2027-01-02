@@ -32,9 +32,8 @@ export const dynamic = "force-dynamic";
 */
 const nav = [
   { href: "/admin", label: "Oversikt" },
-  { href: "/admin/arrangementer", label: "Arrangementer" },
+  { href: "/admin/arrangementer", label: "Kalender" },
   { href: "/admin/henvendelser", label: "Henvendelser" },
-  { href: "/admin/fotografer", label: "Fotografer" },
   { href: "/admin/bilder", label: "Bilder" },
   { href: "/admin/statistikk", label: "Statistikk" },
   { href: "/admin/innstillinger", label: "Innstillinger" },
@@ -94,7 +93,7 @@ export default async function AdminLayout({
         </main>
 
         <footer className="border-t border-ink/10 px-4 py-4 text-center text-xs text-smoke">
-          Endringer her slår gjennom på nettsiden uten ny publisering.
+          Kalenderen leses fra Google Calendar. Andre endringer her slår gjennom uten ny publisering.
         </footer>
       </body>
     </html>

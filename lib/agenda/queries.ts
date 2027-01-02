@@ -1,7 +1,6 @@
 import "server-only";
 import { createHash } from "node:crypto";
 import { unstable_cache } from "next/cache";
-import { createAnonClient } from "@/lib/supabase/anon";
 import { todayInOslo } from "./date";
 import { normalizeCalendarUrl } from "./feed";
 import { parseIcs, type IcsEvent } from "./ics";
@@ -9,7 +8,8 @@ import { PREVIEW_AGENDA_ICS } from "./preview-fixture";
 import { partitionAgenda } from "./select";
 import { agendaStats, formatAgendaPlace, type AgendaStats } from "./stats";
 import { parseAgendaTeamSize } from "./team-size";
-import type { AgendaData, AgendaError, AgendaEvent, AgendaRow } from "./types";
+import type { AgendaData, AgendaError, AgendaEvent } from "./types";
+import type { AdminFeedEvent } from "./admin-view";
 import { previewCalendarFixtureEnabled } from "@/lib/public-flags";
 
 export const AGENDA_TAG = "agenda";
@@ -18,101 +18,73 @@ const ICS_TIMEOUT_MS = 5000;
 const ICS_MAX_CHARS = 2_000_000;
 const EMPTY_STATS: AgendaStats = { assignments: 0, clients: 0, countries: 0 };
 
+export type AdminAgendaData = {
+  source: AgendaData["source"];
+  events: AdminFeedEvent[];
+  stats: AgendaStats;
+  teamSize: number | null;
+  error: AgendaError | null;
+  connected: boolean;
+};
+
+type CachedFeed = {
+  source: AgendaData["source"];
+  events: AdminFeedEvent[];
+  stats: AgendaStats;
+  error: AgendaError | null;
+};
+
 /*
-  Offentlig kalender for widgeten.
-
-  revalidate er sikkerhetsnettet: listen filtreres på dagens dato, så uten en
-  tidsbasert revalidering ville et arrangement hengt igjen etter at det
-  passerte. 15 minutter er intervallet for Google-synken.
-
+  Kalenderen leser bare den godkjente iCal-feeden, eller eksempeldata på
+  preview når feeden mangler. Supabase-tabellene brukes ikke lenger.
   Kaster aldri. Widgeten står på fem sider, og en feil skal ikke gi 500.
 */
-async function fetchPublicRows(): Promise<AgendaRow[]> {
-  const sb = createAnonClient();
-  if (!sb) return [];
-
-  const { data, error } = await sb.rpc("agenda_public", { p_limit: 20 });
-  if (error) {
-    console.error("[agenda] agenda_public feilet:", error.message);
-    return [];
-  }
-  return (data ?? []) as unknown as AgendaRow[];
-}
-
-export const getAgenda = unstable_cache(fetchPublicRows, ["agenda-public-v1"], {
-  tags: [AGENDA_TAG],
-  revalidate: 3600,
-});
-
-type CachedAgenda = Omit<AgendaData, "teamSize">;
-
-const loadAgenda = unstable_cache(
-  async (sourceKey: string): Promise<CachedAgenda> => {
-    const today = todayInOslo();
-    if (sourceKey === "supabase") {
-      const rows = await fetchPublicRows();
-      const events = rows.map(fromSupabase);
-      const split = partitionAgenda(events, today);
-      return {
-        source: "supabase",
-        upcoming: split.upcoming,
-        // Supabase-fallbacken har bare kommende rader. Årstallene kommer fra iCal.
-        completedThisYear: [],
-        stats: statsFromAgenda(events, today),
-        error: null,
-      };
+const loadFeed = unstable_cache(
+  async (sourceKey: string): Promise<CachedFeed> => {
+    if (sourceKey === "none") {
+      return { source: "none", events: [], stats: EMPTY_STATS, error: null };
     }
 
     if (sourceKey === "preview-fixture") {
       const parsed = parseIcs(PREVIEW_AGENDA_ICS);
-      const events = parsed.map(fromIcs);
-      const split = partitionAgenda(events, today);
       return {
         source: "ics",
-        upcoming: split.upcoming,
-        completedThisYear: split.completedThisYear,
-        stats: statsFromIcs(parsed, today),
+        events: parsed.map(fromIcs),
+        stats: statsFromIcs(parsed, todayInOslo()),
         error: null,
       };
     }
 
     const url = process.env.AGENDA_ICS_URL?.trim() ?? "";
     const fetched = await readIcsFeed(url);
-    const split = partitionAgenda(fetched.events, today);
     return {
       source: "ics",
-      upcoming: split.upcoming,
-      completedThisYear: split.completedThisYear,
+      events: fetched.events,
       stats: fetched.stats,
       error: fetched.error,
     };
   },
-  ["agenda-data-v4"],
+  ["agenda-data-v5"],
   { tags: [AGENDA_TAG], revalidate: 900 }
 );
 
-/*
-  Når AGENDA_ICS_URL er satt, leses bare den kalenderen. Vi faller ikke
-  tilbake til Supabase, fordi den offentlige kalenderen da skal være den
-  ene godkjente feeden.
-*/
-export async function getAgendaData(): Promise<AgendaData> {
+function sourceKey(): string {
+  const url = process.env.AGENDA_ICS_URL?.trim() ?? "";
+  if (url) return `ics:${hashUrl(url)}`;
+  if (previewCalendarFixtureEnabled()) return "preview-fixture";
+  return "none";
+}
+
+async function readFeed(): Promise<CachedFeed & { teamSize: number | null }> {
   const teamSize = parseAgendaTeamSize(process.env.AGENDA_TEAM_SIZE);
   try {
-    const url = process.env.AGENDA_ICS_URL?.trim() ?? "";
-    const key = url
-      ? `ics:${hashUrl(url)}`
-      : previewCalendarFixtureEnabled()
-        ? "preview-fixture"
-        : "supabase";
-    const data = await loadAgenda(key);
+    const data = await loadFeed(sourceKey());
     return { ...data, teamSize };
   } catch {
     console.error("[agenda] kalenderen kunne ikke leses");
     return {
       source: "none",
-      upcoming: [],
-      completedThisYear: [],
+      events: [],
       stats: EMPTY_STATS,
       teamSize,
       error: "unavailable",
@@ -120,9 +92,35 @@ export async function getAgendaData(): Promise<AgendaData> {
   }
 }
 
+export async function getAgendaData(): Promise<AgendaData> {
+  const data = await readFeed();
+  const split = partitionAgenda(data.events, todayInOslo());
+  return {
+    source: data.source,
+    upcoming: split.upcoming,
+    completedThisYear: split.completedThisYear,
+    stats: data.stats,
+    teamSize: data.teamSize,
+    error: data.error,
+  };
+}
+
+/** Admin ser hele feeden, også forespurte navn. Bare bak requireAdmin(). */
+export async function getAdminAgendaData(): Promise<AdminAgendaData> {
+  const data = await readFeed();
+  return {
+    source: data.source,
+    events: data.events,
+    stats: data.stats,
+    teamSize: data.teamSize,
+    error: data.error,
+    connected: Boolean(process.env.AGENDA_ICS_URL?.trim()),
+  };
+}
+
 async function readIcsFeed(
   rawUrl: string
-): Promise<{ events: AgendaEvent[]; stats: AgendaStats; error: AgendaError | null }> {
+): Promise<{ events: AdminFeedEvent[]; stats: AgendaStats; error: AgendaError | null }> {
   const url = normalizeCalendarUrl(rawUrl);
   if (!url) return { events: [], stats: EMPTY_STATS, error: "invalid-url" };
 
@@ -176,55 +174,25 @@ function statsFromIcs(events: IcsEvent[], today: string): AgendaStats {
   );
 }
 
-function statsFromAgenda(events: AgendaEvent[], today: string): AgendaStats {
-  return agendaStats(
-    events.map((event) => ({
-      status: event.status,
-      startsOn: event.starts_on,
-      endsOn: event.ends_on,
-      title: event.title_no,
-      location: event.location_no,
-      client: null,
-      country: null,
-    })),
-    today
-  );
-}
-
-function fromIcs(event: IcsEvent): AgendaEvent {
+function fromIcs(event: IcsEvent): AdminFeedEvent {
   return {
     id: `${event.uid}#${event.startsOn}`,
     starts_on: event.startsOn,
     ends_on: event.endsOn,
     title_no: event.summary,
-    // Uten EN: viser engelsk side kalendertittelen, ikke en oppdiktet oversettelse.
     title_en: event.titleEn ?? event.summary,
-    // COUNTRY: skal styre landlinjen. Selve visningen kortes ned igjen før klienten.
     location_no: formatAgendaPlace(event.location, event.country, "no"),
     location_en: formatAgendaPlace(event.locationEn || event.location, event.country, "en"),
     status: event.status,
     crew: event.crew,
     assigned: event.assigned,
+    client: event.client,
+    country: event.country,
   };
-}
-
-function fromSupabase(row: AgendaRow): AgendaEvent {
-  const assigned = Array.isArray(row.assigned) ? row.assigned : [];
-  const event: AgendaEvent = {
-    id: row.id,
-    starts_on: row.starts_on,
-    ends_on: row.ends_on,
-    title_no: row.title_no,
-    title_en: row.title_en || row.title_no,
-    location_no: row.location_no,
-    location_en: row.location_en,
-    status: row.status === "confirmed" ? "confirmed" : "requested",
-    crew: assigned.length > 0 ? assigned.length : null,
-    assigned,
-  };
-  return event;
 }
 
 function hashUrl(url: string): string {
   return createHash("sha256").update(url).digest("hex").slice(0, 16);
 }
+
+export type { AgendaEvent };
