@@ -10,6 +10,12 @@ ikke slettet, men admin og nettsiden bruker dem ikke lenger til kalenderen:
 `app_settings` og `site_stats`. `profiles`, `enquiries` og `site_images`
 brukes fortsatt.
 
+`/admin/fotografer` er fjernet. Siden leste og skrev `photographers`
+(`display_name`, `initials`, `role_no`, `role_en`, `is_active`,
+`counts_toward_capacity`, `sort_order`) og `app_settings.team_size`.
+Initialer og farger på nettsiden kommer fra `TEAM:` i Google Calendar og
+`lib/agenda/team-colors.ts`, ikke fra `photographers`.
+
 Resten av dokumentet beskriver den gamle Supabase-kalenderen.
 
 ## Supabase

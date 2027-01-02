@@ -100,8 +100,9 @@ viser de samme beregnede tallene. Overstyring i `site_stats` brukes ikke.
 
 `TEAM: KC, TW` viser initialene. `TEAM: Kai Chen, Tim Werner` blir `KC` og
 `TW`, og navnet vises når man holder over initialene. Uten `TEAM` står raden
-uten initialer. Hver initial har en fast farge. `/admin/arrangementer` viser
-fargeforklaringen.
+uten initialer. Hver initial har en fast farge i `lib/agenda/team-colors.ts`.
+`/admin/arrangementer` viser fargeforklaringen. Fotografsiden i admin er
+fjernet, og fargene kommer ikke fra Supabase.
 
 `CREW` brukes bare sammen med `AGENDA_TEAM_SIZE`. Da viser raden hvor mange
 som fortsatt er ledige. Uten `CREW` vises status, også når teamstørrelsen er
