@@ -2,6 +2,7 @@
 
 import { createClient } from "@/lib/supabase/server";
 import { recoveryOrigin } from "@/lib/auth/origin";
+import { recoveryRedirectTo } from "@/lib/auth/recovery";
 
 export type ResetState = { sent?: boolean; error?: string };
 
@@ -19,7 +20,7 @@ export async function requestReset(
     const origin = await recoveryOrigin();
     const supabase = await createClient();
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: `${origin}/auth/confirm?next=/auth/nytt-passord`,
+      redirectTo: recoveryRedirectTo(origin),
     });
     if (error) {
       console.error("[auth] resetPasswordForEmail feilet:", error.message);

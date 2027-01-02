@@ -3,6 +3,7 @@ import { LOCALE_COOKIE } from "@/lib/i18n";
 import type { Locale } from "@/lib/i18n";
 import { updateSession, withSessionCookies } from "@/lib/supabase/proxy";
 import { SHOW_NEWS } from "@/lib/public-flags";
+import { shouldForwardAuthCode } from "@/lib/auth/recovery";
 
 /*
   Språkruting. Filstrukturen er app/[locale]/, men utad har norsk ingen prefiks:
@@ -57,6 +58,7 @@ function resolveLocale(request: NextRequest): Locale {
  * Stier som ikke skal gjennom språk-rewriten. Admin krever session.
  * Innlogging og passordflyten må også slippe gjennom uten å bli skrevet om
  * til /no/..., og /auth/confirm må kunne åpnes uten session.
+ * PKCE-koder som lander utenfor confirm-rutene fanges øverst i proxy().
  */
 function isAuthPath(pathname: string) {
   return (
@@ -69,6 +71,20 @@ function isAuthPath(pathname: string) {
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+
+  /*
+    Hvis Supabase ikke får matche redirectTo, faller den tilbake til Site URL
+    og sender PKCE-koden til forsiden. Fang koden før språkruting og rewrite,
+    ellers blir ?code= liggende på en side som ikke kan bytte den mot session.
+  */
+  const code = request.nextUrl.searchParams.get("code");
+  if (shouldForwardAuthCode(pathname, code)) {
+    const target = request.nextUrl.clone();
+    target.pathname = "/auth/confirm/recovery";
+    target.search = "";
+    target.searchParams.set("code", code);
+    return NextResponse.redirect(target);
+  }
 
   if (!SHOW_NEWS) {
     if (pathname === "/nyheter" || pathname === "/news") {

@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --experimental-strip-types --test lib/agenda/ics.test.ts",
+    "test": "node --experimental-strip-types --test lib/agenda/ics.test.ts lib/auth/recovery.test.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
