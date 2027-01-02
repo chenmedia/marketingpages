@@ -193,7 +193,7 @@ export const no: Dictionary = {
         number: "04",
         when: "Etter arrangementet",
         title: "Levering",
-        body: "Du får et ferdig redigert utvalg i et nettgalleri som er enkelt å dele. Én tilbakemeldingsrunde er inkludert.",
+        body: "Du får et ferdig redigert utvalg i et nettgalleri som er enkelt å dele.",
         promise: "Levering til avtalt tid",
       },
     ],

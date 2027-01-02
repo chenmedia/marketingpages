@@ -1,4 +1,5 @@
 import { PHOTO_BASE_PATH, PHOTO_CATEGORIES, categoryPath } from "@/lib/photography";
+import { SERVICE_PAGES, servicePagePath } from "@/lib/service-pages";
 import { VIDEO_BASE_PATH, VIDEO_CATEGORIES, videoCategoryPath } from "@/lib/video";
 import { CONTENT_AREAS, CONTENT_BASE_PATH, contentAreaPath } from "@/lib/content";
 
@@ -39,6 +40,9 @@ const PAGE_LABELS: Record<string, string> = {
   ),
   ...Object.fromEntries(
     PHOTO_CATEGORIES.map((c) => [categoryPath(c), `Fotografering, ${c.title.no}`])
+  ),
+  ...Object.fromEntries(
+    SERVICE_PAGES.map((page) => [servicePagePath(page), `Fotografering, ${page.h1.no}`])
   ),
 };
 

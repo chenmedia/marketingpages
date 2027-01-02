@@ -21,7 +21,16 @@ import CategoryGrid from "@/components/CategoryGrid";
 import ContactCTA from "@/components/ContactCTA";
 import { enquiryFormFields } from "@/lib/enquiry-prompt";
 import JsonLd from "@/components/JsonLd";
-import { breadcrumbJsonLd, serviceJsonLd } from "@/lib/schema";
+import { breadcrumbJsonLd, faqJsonLd, serviceJsonLd, videoObjectJsonLd } from "@/lib/schema";
+import { VIDEO_PROJECTS } from "@/lib/video";
+import ServiceLanding from "@/components/ServiceLanding";
+import {
+  EVENT_HUB_LINKS,
+  SERVICE_PAGES,
+  servicePageBySlug,
+  servicePagePath,
+} from "@/lib/service-pages";
+import { REPLY_PROMISE } from "@/lib/claims";
 
 /*
   Én fotokategori med sine utvalgte prosjekter. Alle seks bygges statisk;
@@ -30,15 +39,28 @@ import { breadcrumbJsonLd, serviceJsonLd } from "@/lib/schema";
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return PHOTO_CATEGORIES.map((category) => ({ kategori: category.slug }));
+  const slugs = new Set([
+    ...PHOTO_CATEGORIES.map((category) => category.slug),
+    ...SERVICE_PAGES.map((page) => page.slug),
+  ]);
+  return [...slugs].map((kategori) => ({ kategori }));
 }
 
 export async function generateMetadata({
   params,
 }: PageProps<"/[locale]/fotografering/[kategori]">): Promise<Metadata> {
   const { locale, kategori } = await params;
+  if (!isLocale(locale)) return {};
+  const service = servicePageBySlug(kategori);
+  if (service) {
+    return {
+      title: { absolute: service.metaTitle[locale] },
+      description: service.metaDescription[locale],
+      alternates: alternatesFor(locale, servicePagePath(service)),
+    };
+  }
   const category = categoryBySlug(kategori);
-  if (!isLocale(locale) || !category) return {};
+  if (!category) return {};
   return {
     title: {
       absolute:
@@ -55,8 +77,49 @@ export default async function PhotoCategoryPage({
   params,
 }: PageProps<"/[locale]/fotografering/[kategori]">) {
   const { locale, kategori } = await params;
+  if (!isLocale(locale)) notFound();
+  const service = servicePageBySlug(kategori);
+  if (service) {
+    const dict = getDictionary(locale);
+    return (
+      <>
+        <JsonLd
+          data={breadcrumbJsonLd(locale, [
+            { name: PHOTO_UI.nav[locale], path: localePath(locale, PHOTO_BASE_PATH) },
+            { name: service.h1[locale], path: localePath(locale, servicePagePath(service)) },
+          ])}
+        />
+        <JsonLd
+          data={serviceJsonLd({
+            name: service.h1[locale],
+            description: service.metaDescription[locale],
+            path: localePath(locale, servicePagePath(service)),
+          })}
+        />
+        <JsonLd
+          data={faqJsonLd(service.faq.map((item) => ({ q: item.q[locale], a: item.a[locale] })))}
+        />
+        {service.video && (() => {
+          const film = VIDEO_PROJECTS.find((project) => project.id === service.video?.filmId);
+          const data = film ? videoObjectJsonLd(film, locale) : null;
+          return data ? <JsonLd data={data} /> : null;
+        })()}
+        <ServiceLanding page={service} locale={locale} />
+        <ContactCTA
+          dict={dict}
+          locale={locale}
+          heading={service.enquiryHeading[locale]}
+          lead={`${REPLY_PROMISE[locale]}.`}
+          fields={enquiryFormFields(
+            service.slug === "bedriftsportrett" ? PHOTO_ENQUIRY.studio : PHOTO_ENQUIRY.event,
+            locale
+          )}
+        />
+      </>
+    );
+  }
   const category = categoryBySlug(kategori);
-  if (!isLocale(locale) || !category) notFound();
+  if (!category) notFound();
   const dict = getDictionary(locale);
   const ui = PHOTO_UI.category;
   const projects = publicProjectsIn(category.key);
@@ -117,6 +180,25 @@ export default async function PhotoCategoryPage({
           />
         </div>
       </section>
+
+      {category.key === "event" && (
+        <section className="mx-auto max-w-6xl px-4 pb-4 sm:px-6">
+          <SectionLabel>{locale === "no" ? "Typer arrangement" : "Types of events"}</SectionLabel>
+          <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+            {EVENT_HUB_LINKS.map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={localePath(locale, item.href)}
+                  className="flex items-center justify-between rounded-lg border border-ink/15 px-5 py-4 hover:border-ink"
+                >
+                  <span className="text-lg">{item.label[locale]}</span>
+                  <span aria-hidden>→</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {projects.length > 0 && (
       <section className="bg-shell">

@@ -194,7 +194,7 @@ export const en: Dictionary = {
         number: "04",
         when: "After the event",
         title: "Delivery",
-        body: "You get a finished, edited selection in an online gallery that is easy to share. One round of feedback is included.",
+        body: "You get a finished, edited selection in an online gallery that is easy to share.",
         promise: "Delivery at the agreed time",
       },
     ],
