@@ -20,7 +20,13 @@ export default function ServiceLanding({
   return (
     <>
       <section className="relative isolate overflow-hidden bg-ink text-cream">
-        <div className="absolute inset-0 -z-10">
+        {/*
+          Alle heltebildene er 3:2. I portrett blir et 62svh-utsnitt smalere enn
+          bildet, og object-cover kutter da sidene tvers gjennom ansikt. Der
+          vises hele bildet, og teksten ligger under. I landskap er helten minst
+          like høy som 3:2, så hoder ikke kuttes i overkant eller underkant.
+        */}
+        <div className="relative aspect-[3/2] w-full landscape:absolute landscape:inset-0 landscape:-z-10 landscape:aspect-auto">
           <PlaceholderImage
             src={page.hero.src}
             locale={locale}
@@ -28,10 +34,15 @@ export default function ServiceLanding({
             sizes="100vw"
             priority
             className="h-full w-full"
+            objectPosition={page.hero.focal}
+            objectPositionMobile={page.hero.focalMobile}
           />
         </div>
-        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-ink/85 via-ink/45 to-ink/25" />
-        <div className="mx-auto flex min-h-[62svh] max-w-6xl flex-col justify-end px-4 pb-12 pt-28 sm:px-6 sm:pb-16">
+        <div
+          aria-hidden
+          className="absolute inset-0 -z-10 hidden bg-gradient-to-t from-ink/85 via-ink/45 to-ink/25 landscape:block"
+        />
+        <div className="mx-auto flex max-w-6xl flex-col justify-end px-4 py-10 sm:px-6 sm:py-12 landscape:min-h-[max(62svh,66.67vw)] landscape:pb-12 landscape:pt-28 landscape:sm:pb-16">
           <nav aria-label={locale === "no" ? "Brødsmuler" : "Breadcrumbs"} className="meta-label text-bone">
             <Link href={localePath(locale, PHOTO_BASE_PATH)} className="hover:text-cream hover:underline">
               {PHOTO_UI.category.breadcrumb[locale]}

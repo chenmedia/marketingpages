@@ -8,6 +8,10 @@ export type ServiceImage = {
   alt: Text;
   width: number;
   height: number;
+  /** object-position for the wide hero crop */
+  focal?: string;
+  /** object-position when a landscape crop still cuts the sides */
+  focalMobile?: string;
 };
 
 export type ServiceSection = {
@@ -52,8 +56,10 @@ const img = (
   width: number,
   height: number,
   no: string,
-  en: string
-): ServiceImage => ({ src, width, height, alt: { no, en } });
+  en: string,
+  focal?: string,
+  focalMobile?: string
+): ServiceImage => ({ src, width, height, alt: { no, en }, focal, focalMobile });
 
 export const SERVICE_PAGES: ServicePage[] = [
   {
@@ -76,7 +82,9 @@ export const SERVICE_PAGES: ServicePage[] = [
       2048,
       1365,
       "Panelsamtale på scenen foran en fullsatt sal",
-      "A panel discussion on stage in front of a full room"
+      "A panel discussion on stage in front of a full room",
+      "42% 0%",
+      "0% 20%"
     ),
     sections: [
       {
@@ -320,7 +328,9 @@ export const SERVICE_PAGES: ServicePage[] = [
       1800,
       1200,
       "Fullt festlokale med discokule og lilla lys under en VIP-kveld",
-      "A full party venue with a disco ball and purple light during a VIP evening"
+      "A full party venue with a disco ball and purple light during a VIP evening",
+      "55% 42%",
+      "0% 35%"
     ),
     sections: [
       {
@@ -469,7 +479,9 @@ export const SERVICE_PAGES: ServicePage[] = [
       2048,
       1365,
       "Stort festivalpublikum foran Slottsfjell-skiltet",
-      "A large festival crowd in front of the Slottsfjell sign"
+      "A large festival crowd in front of the Slottsfjell sign",
+      "50% 62%",
+      "50% 62%"
     ),
     sections: [
       {
@@ -618,7 +630,9 @@ export const SERVICE_PAGES: ServicePage[] = [
       1800,
       1200,
       "Bedriftsportrett av Wouter fra Laiout i miljø",
-      "Corporate portrait of Wouter from Laiout on location"
+      "Corporate portrait of Wouter from Laiout on location",
+      "50% 0%",
+      "50% 12%"
     ),
     sections: [
       {
@@ -777,7 +791,9 @@ export const SERVICE_PAGES: ServicePage[] = [
       2000,
       1333,
       "Gruppebilde på stranden under en firmatur i Alicante",
-      "A group photo on the beach during a company trip in Alicante"
+      "A group photo on the beach during a company trip in Alicante",
+      "50% 0%",
+      "8% 10%"
     ),
     sections: [
       {

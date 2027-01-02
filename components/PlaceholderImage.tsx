@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import type { Locale } from "@/lib/i18n";
 import { fallbackFor } from "@/lib/images/defaults";
@@ -26,6 +27,8 @@ export default async function PlaceholderImage({
   className = "",
   sizes = "(max-width: 768px) 100vw, 50vw",
   priority,
+  objectPosition,
+  objectPositionMobile,
 }: {
   slot?: string;
   /** Brukes som alt-tekst når flaten ikke har eget bilde */
@@ -35,6 +38,10 @@ export default async function PlaceholderImage({
   className?: string;
   sizes?: string;
   priority?: boolean;
+  /** CSS object-position, for eksempel «50% 0%» */
+  objectPosition?: string;
+  /** object-position under 768px, når et sideutsnitt ellers kutter et ansikt */
+  objectPositionMobile?: string;
 }) {
   const def = slot ? SLOT_BY_KEY.get(slot) : undefined;
   const images = slot && USE_SITE_IMAGES ? await getSiteImages() : null;
@@ -62,11 +69,13 @@ export default async function PlaceholderImage({
     til seks ulike forhold, og uten dette kutter 9:16-utsnittet hodet av folk
     som ikke står midt i bildet.
   */
-  const objectPosition = image
-    ? `${image.focal_x * 100}% ${image.focal_y * 100}%`
-    : def?.fallbackFocal && resolvedSrc === def.fallback
-      ? `${def.fallbackFocal[0] * 100}% ${def.fallbackFocal[1] * 100}%`
-      : undefined;
+  const resolvedPosition =
+    objectPosition ??
+    (image
+      ? `${image.focal_x * 100}% ${image.focal_y * 100}%`
+      : def?.fallbackFocal && resolvedSrc === def.fallback
+        ? `${def.fallbackFocal[0] * 100}% ${def.fallbackFocal[1] * 100}%`
+        : undefined);
 
   return (
     <div className={`relative overflow-hidden ${className}`}>
@@ -80,8 +89,20 @@ export default async function PlaceholderImage({
         fetchPriority={priority ? "high" : undefined}
         placeholder={image?.blur_data_url ? "blur" : "empty"}
         blurDataURL={image?.blur_data_url ?? undefined}
-        style={objectPosition ? { objectPosition } : undefined}
-        className="object-cover"
+        style={
+          resolvedPosition || objectPositionMobile
+            ? ({
+                ["--focal" as string]: resolvedPosition ?? "50% 50%",
+                ["--focal-mobile" as string]:
+                  objectPositionMobile ?? resolvedPosition ?? "50% 50%",
+              } as CSSProperties)
+            : undefined
+        }
+        className={`object-cover ${
+          resolvedPosition || objectPositionMobile
+            ? "[object-position:var(--focal)] max-md:[object-position:var(--focal-mobile)]"
+            : ""
+        }`}
       />
     </div>
   );
