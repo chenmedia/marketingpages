@@ -21,7 +21,8 @@ import CategoryGrid from "@/components/CategoryGrid";
 import ContactCTA from "@/components/ContactCTA";
 import { enquiryFormFields } from "@/lib/enquiry-prompt";
 import JsonLd from "@/components/JsonLd";
-import { breadcrumbJsonLd, faqJsonLd, serviceJsonLd } from "@/lib/schema";
+import { breadcrumbJsonLd, faqJsonLd, serviceJsonLd, videoObjectJsonLd } from "@/lib/schema";
+import { VIDEO_PROJECTS } from "@/lib/video";
 import ServiceLanding from "@/components/ServiceLanding";
 import {
   EVENT_HUB_LINKS,
@@ -98,6 +99,11 @@ export default async function PhotoCategoryPage({
         <JsonLd
           data={faqJsonLd(service.faq.map((item) => ({ q: item.q[locale], a: item.a[locale] })))}
         />
+        {service.video && (() => {
+          const film = VIDEO_PROJECTS.find((project) => project.id === service.video?.filmId);
+          const data = film ? videoObjectJsonLd(film, locale) : null;
+          return data ? <JsonLd data={data} /> : null;
+        })()}
         <ServiceLanding page={service} locale={locale} />
         <ContactCTA
           dict={dict}

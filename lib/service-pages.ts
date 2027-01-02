@@ -42,8 +42,7 @@ export type ServicePage = {
   related: { href: string; label: Text }[];
   enquiryHeading: Text;
   video?: {
-    src: string;
-    poster: string;
+    filmId: string;
     label: Text;
   };
 };
@@ -910,11 +909,10 @@ export const SERVICE_PAGES: ServicePage[] = [
       en: "Planning an incentive trip or company trip?",
     },
     video: {
-      src: "/video/varner-levis-alicante-recap.mp4",
-      poster: "/portfolio/tjenester/alicante-recap-poster.webp",
+      filmId: "varner-levis-kickoff",
       label: {
-        no: "Recap-film fra Varner og Levi's sitt kick-off i Alicante",
-        en: "Recap film from the Varner and Levi's kick-off in Alicante",
+        no: "Recap-film fra Varner og Levi's sitt kick-off",
+        en: "Recap film from the Varner and Levi's kick-off",
       },
     },
   },

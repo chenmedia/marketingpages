@@ -6,6 +6,9 @@ import type { ServicePage } from "@/lib/service-pages";
 import { servicePagePath } from "@/lib/service-pages";
 import SectionLabel from "@/components/SectionLabel";
 import PlaceholderImage from "@/components/PlaceholderImage";
+import VideoEmbed from "@/components/VideoEmbed";
+import { bunnyPlayer } from "@/lib/bunny";
+import { VIDEO_PROJECTS } from "@/lib/video";
 
 export default function ServiceLanding({
   page,
@@ -71,23 +74,35 @@ export default function ServiceLanding({
         </section>
       ))}
 
-      {page.video && (
-        <section className="bg-ink text-cream">
-          <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-            <SectionLabel tone="light">{locale === "no" ? "Recap-film" : "Recap film"}</SectionLabel>
-            <h2 className="display mt-4 text-3xl sm:text-4xl">{page.video.label[locale]}</h2>
-            <video
-              className="mt-8 aspect-video w-full rounded-lg bg-black"
-              controls
-              preload="metadata"
-              poster={page.video.poster}
-              aria-label={page.video.label[locale]}
-            >
-              <source src={page.video.src} type="video/mp4" />
-            </video>
-          </div>
-        </section>
-      )}
+      {page.video && (() => {
+        const film = VIDEO_PROJECTS.find((project) => project.id === page.video?.filmId);
+        if (!film?.poster) return null;
+        return (
+          <section className="bg-ink text-cream">
+            <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+              <SectionLabel tone="light">{locale === "no" ? "Recap-film" : "Recap film"}</SectionLabel>
+              <h2 className="display mt-4 text-3xl sm:text-4xl">{page.video.label[locale]}</h2>
+              <div className="mt-8">
+                <VideoEmbed
+                  video={bunnyPlayer(film, locale)}
+                  title={page.video.label[locale]}
+                  playLabel={locale === "no" ? "Spill av" : "Play"}
+                  width={film.frame?.width ?? film.poster.width}
+                  height={film.frame?.height ?? film.poster.height}
+                >
+                  <PlaceholderImage
+                    src={film.poster.src}
+                    locale={locale}
+                    label={film.poster.alt[locale]}
+                    sizes="(max-width: 1152px) 100vw, 1152px"
+                    className="h-full w-full"
+                  />
+                </VideoEmbed>
+              </div>
+            </div>
+          </section>
+        );
+      })()}
 
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
         <SectionLabel>{page.casesHeading[locale]}</SectionLabel>
