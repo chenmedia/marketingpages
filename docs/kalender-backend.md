@@ -1,7 +1,22 @@
 # Kalender-backend
 
-Kalenderen i booking-seksjonen leser fra Supabase i stedet for en hardkodet liste.
-Kai redigerer bookinger på `/admin`, og endringene slår gjennom uten ny publisering.
+Den offentlige kalenderen og `/admin` leser den samme Google-feeden via
+`AGENDA_ICS_URL`. Oppdrag redigeres i Google Calendar, ikke i Supabase.
+Se `docs/google-calendar-sync.md`.
+
+Tabellene under ligger fortsatt i prosjekt `zxehvkfamzlqdnwdkqhw`. De er
+ikke slettet, men admin og nettsiden bruker dem ikke lenger til kalenderen:
+`events`, `event_internal`, `event_photographers`, `photographers`,
+`app_settings` og `site_stats`. `profiles`, `enquiries` og `site_images`
+brukes fortsatt.
+
+`/admin/fotografer` er fjernet. Siden leste og skrev `photographers`
+(`display_name`, `initials`, `role_no`, `role_en`, `is_active`,
+`counts_toward_capacity`, `sort_order`) og `app_settings.team_size`.
+Initialer og farger på nettsiden kommer fra `TEAM:` i Google Calendar og
+`lib/agenda/team-colors.ts`, ikke fra `photographers`.
+
+Resten av dokumentet beskriver den gamle Supabase-kalenderen.
 
 ## Supabase
 

@@ -95,12 +95,14 @@ kalenderår, både avholdte og kommende:
 
 Kundenavn, adresser og land brukes bare til tellingen. De vises ikke på
 flisene. Forespurte oppdrag telles ikke, og adressen deres sendes ikke til
-nettleseren. `SHOW_AGENDA_STATS=false` skjuler flisene. På
-`/admin/statistikk` kan en flis skjules eller overstyres med et annet tall.
+nettleseren. `SHOW_AGENDA_STATS=false` skjuler flisene. `/admin/statistikk`
+viser de samme beregnede tallene. Overstyring i `site_stats` brukes ikke.
 
 `TEAM: KC, TW` viser initialene. `TEAM: Kai Chen, Tim Werner` blir `KC` og
 `TW`, og navnet vises når man holder over initialene. Uten `TEAM` står raden
-uten initialer.
+uten initialer. Hver initial har en fast farge i `lib/agenda/team-colors.ts`.
+`/admin/arrangementer` viser fargeforklaringen. Fotografsiden i admin er
+fjernet, og fargene kommer ikke fra Supabase.
 
 `CREW` brukes bare sammen med `AGENDA_TEAM_SIZE`. Da viser raden hvor mange
 som fortsatt er ledige. Uten `CREW` vises status, også når teamstørrelsen er
@@ -114,8 +116,8 @@ eksempelkalender slik at statusene kan ses før feeden er koblet til.
 Når preview har `AGENDA_ICS_URL`, leses den ekte feeden. Eksempelet brukes
 ikke da. Produksjon bruker aldri eksempeldata, og viser kalenderen bare når
 `SHOW_CALENDAR` er på.
-Admin kan fortsatt lese Supabase `agenda_public` for kommende oppdrag.
-Fanen **I år** kommer bare fra iCal-feeden.
+Admin leser den samme iCal-feeden som nettsiden. Supabase-tabellene for
+arrangementer brukes ikke lenger.
 
 Hvis verken feeden eller Supabase gir rader, returnerer widgeten ingenting.
 Den viser ikke «0 arrangementer», og en feil i hentingen gir ikke 500 på

@@ -8,8 +8,6 @@ import AgendaWidget, { AgendaSkeleton } from "./AgendaWidget";
 import { CLIENT_PORTAL_URL, contactEmail, postalAddressLine } from "@/lib/site";
 import { agendaStatsVisible, publicCalendarVisible } from "@/lib/public-flags";
 import { getAgendaData } from "@/lib/agenda/queries";
-import { getSiteStats } from "@/lib/stats/queries";
-import { resolveStatTiles } from "@/lib/stats/tiles";
 
 /*
   Kalenderkortet. true viser fotoet av Kai foran Colosseum kino.
@@ -36,18 +34,14 @@ export default async function ContactCTA({
 }) {
   const { contact } = dict;
   const calendarOn = publicCalendarVisible();
-  const tiles =
-    calendarOn && agendaStatsVisible()
-      ? resolveStatTiles({
-          stats: (await getAgendaData()).stats,
-          labels: {
-            assignments: contact.statsAssignments,
-            clients: contact.statsClients,
-            countries: contact.statsCountries,
-          },
-          admin: await getSiteStats(),
-        })
-      : [];
+  const stats = calendarOn && agendaStatsVisible() ? (await getAgendaData()).stats : null;
+  const tiles = stats
+    ? [
+        { key: "assignments", value: String(stats.assignments), label: contact.statsAssignments },
+        { key: "clients", value: String(stats.clients), label: contact.statsClients },
+        { key: "countries", value: String(stats.countries), label: contact.statsCountries },
+      ]
+    : [];
 
   return (
     <section id="kontakt" data-tone="dark" className="scroll-mt-24 relative overflow-hidden bg-ink text-cream">

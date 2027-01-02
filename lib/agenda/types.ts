@@ -66,17 +66,6 @@ export type AgendaData = {
   error: AgendaError | null;
 };
 
-export type Photographer = {
-  id: string;
-  display_name: string;
-  initials: string;
-  role_no: string | null;
-  role_en: string | null;
-  is_active: boolean;
-  counts_toward_capacity: boolean;
-  sort_order: number;
-};
-
 export const EVENT_KINDS = ["booking", "hold", "internal"] as const;
 export const EVENT_STATUSES = ["tentative", "confirmed", "cancelled"] as const;
 

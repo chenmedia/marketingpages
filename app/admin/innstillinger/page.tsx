@@ -1,41 +1,24 @@
-import { getTeamSize, listPhotographers } from "@/lib/agenda/admin-queries";
-import { setTeamSize } from "../actions";
+import { parseAgendaTeamSize } from "@/lib/agenda/team-size";
 
-export default async function SettingsPage() {
-  const [teamSize, people] = await Promise.all([getTeamSize(), listPhotographers()]);
-  const counting = people.filter((p) => p.is_active && p.counts_toward_capacity).length;
+export default function SettingsPage() {
+  const teamSize = parseAgendaTeamSize(process.env.AGENDA_TEAM_SIZE);
 
   return (
     <>
       <h1 className="display mb-6 text-3xl">Innstillinger</h1>
 
-      <form action={setTeamSize} className="max-w-lg rounded-xl border border-ink/10 bg-cream p-5">
-        <label htmlFor="team_size" className="mb-1.5 block text-sm font-medium">
-          Teamstørrelse
-        </label>
-        <p className="mb-3 text-sm text-smoke">
-          Tallet kalenderen regner ledig kapasitet ut fra. Er det flere aktive
-          fotografer registrert enn dette, brukes det høyeste tallet. Nå er {counting}{" "}
-          registrert som tellende.
+      <section className="max-w-lg rounded-xl border border-ink/10 bg-cream p-5">
+        <h2 className="meta-label mb-2 text-smoke">Kalender</h2>
+        <p className="text-sm text-smoke">
+          Teamstørrelse styres av AGENDA_TEAM_SIZE i Vercel, ikke av Supabase.
+          {teamSize
+            ? ` Nå er den satt til ${teamSize}.`
+            : " Den er ikke satt, så kalenderen viser status i stedet for ledige plasser."}
         </p>
-        <div className="flex items-center gap-3">
-          <input
-            id="team_size"
-            name="team_size"
-            type="number"
-            min={1}
-            max={200}
-            defaultValue={teamSize}
-            className="w-24 rounded-lg border border-ink/15 bg-cream px-3 py-2.5 text-sm focus:border-transparent focus:outline-none focus:ring-2 focus:ring-ink"
-          />
-          <button
-            type="submit"
-            className="meta-label rounded-full bg-ink px-5 py-2.5 text-cream transition-colors hover:bg-smoke"
-          >
-            Lagre
-          </button>
-        </div>
-      </form>
+        <p className="mt-3 text-sm text-smoke">
+          Tabellen app_settings ligger fortsatt i databasen, men brukes ikke.
+        </p>
+      </section>
 
       <section className="mt-8 max-w-lg rounded-xl border border-ink/10 bg-cream p-5">
         <h2 className="meta-label mb-2 text-smoke">Nye brukere</h2>
